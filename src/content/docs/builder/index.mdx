@@ -18,7 +18,37 @@ The designs (Figma canvas "🔵 - v1.5 new navigation") are the source of truth 
 
 The intended flow runs top to bottom: Home, Resources, Inputs, Trials, Blocks, then Preview and Export.
 
-## Where the React builder stands (2026-12-16)
+## The rewrite, area by area (2026-12-16)
+
+[merit-builder](https://github.com/ChildMindInstitute/merit-builder), branch `alisse/2026-12-16-vite-ts-rewrite` (draft PR #2): an npm workspace of `@merit/core` (model, serializer, schema), `@merit/player` (the JS player's headless core) and the builder app.
+
+| Area | State |
+|---|---|
+| Home | Built: name, Export (validated against the schema), Import |
+| Resource Manager | Built for Fixation, Critical Stimulus and Instructions sets; Compound Stimulus and Mask sets next |
+| Input Manager | Built |
+| Trial Builder | Built; template types below |
+| Block Sequencer | Built, without CSV upload and LSL |
+| Settings, Preview | Not started |
+
+### Trial template types in the React builder
+
+The type fixes a template's trial objects; a type can be made once the builder has a resource set for each of its objects.
+
+| Type | Trial objects | Can be made |
+|---|---|---|
+| Instructions | Instructions | Yes |
+| Basic RT | Fixation, Critical Stimulus | Yes |
+| Basic Compound | Fixation, Compound Stimulus | Not yet: needs Compound Stimulus sets |
+| Cued Compound RT | Fixation, Cue, Compound Stimulus | Not yet: needs Compound Stimulus and Mask sets |
+| Masked Compound RT | Fixation, Compound Stimulus, Mask | Not yet: needs Compound Stimulus and Mask sets |
+| Complex Compound RT | Fixation, Cue, Compound Stimulus, Mask | Not yet: needs Compound Stimulus and Mask sets |
+| Cue Dual Mask RT | Fixation, Cue, Compound Stimulus, Mask, Mask 2 | Not yet: needs Compound Stimulus and Mask sets |
+| Continuous | One continuous object | No: continuous tasks have no resource mapping, in Unity either |
+
+Cues and masks are Mask resource sets in Unity. The New Trial Template list shows the types that cannot be made yet as disabled, with the reason.
+
+## Where the first React builder stood (audit, 2026-12-16)
 
 An audit of [ChildMindInstitute/merit-builder](https://github.com/ChildMindInstitute/merit-builder) at its last push (2026-03-06), before the rewrite.
 

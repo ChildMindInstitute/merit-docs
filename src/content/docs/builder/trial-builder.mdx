@@ -24,3 +24,11 @@ import FigmaFrame from '../../../components/FigmaFrame.astro';
 The designs note: *In future updates, you will be able to create and customize your own templates.*
 
 <FigmaFrame name="new-trial-template" />
+
+## In the React builder
+
+Built: the template list, **New Trial Template**, and **Resource Mapping** with **Generate Trial Types**. Which template types can be made today is in the table on [The builder](../#trial-template-types-in-the-react-builder).
+
+Beyond the frame, each trial object also has **Self-paced** (a key press while it shows ends the trial) and **Onset**. Objects may overlap: an onset can be anywhere up to the end of the objects before it plus 1000 ms, and by default is that end. The builder names an object timed to start after the critical or compound stimulus hides, since the trial ends there and the object never plays.
+
+A trial type's name is its resources' names joined with " + ", read at export, so renaming a resource renames every trial type that uses it; deleting a resource removes the trial types made from it and the blocks' entries for them.

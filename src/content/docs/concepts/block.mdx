@@ -20,9 +20,22 @@ Also called: Block Node.
 
 Created and edited in the [Block Sequencer](../../builder/block-sequencer/).
 
+## How its trials are written
+
+A block lists the <Term slug="trial-type">trial types</Term> it plays, each with a count (in the file, one trial config holder per trial type, pointing at that trial type in the library), and one or more **orders**: lists of indexes into that list. At play time the engine picks one order at random and plays it; the counts and the randomization settings are not read again.
+
+- **Max Repeat Random**: the builder writes *Number of orders* shuffled orders. Each plays every trial type its count times, never more than *Max repeat in a row* of one type in a row. The orders come from a random walk with restarts (Unity's `MaxRepeatRandomWalk`), not a shuffle, after a check that the constraint can be met at all: a single trial type needs its count within the limit, and the most frequent type needs enough of the others to break it into runs.
+- **Fixed Order**: one order, trial types in list order, each repeated by its count.
+
+Randomization happens when the file is written, not per participant: every session draws from the same orders. In Unity, if a block has several orders, the last is never picked (`Random.Range(0, Count - 1)` on integers), so *n* orders give *n* − 1 usable ones.
+
+In the Unity editor the orders are made only by **Create Iterations**, and changing a count does not clear them, so they can go stale. The React builder writes them fresh on every export from the current counts, with a seed that changes only on **Reshuffle orders**.
+
+A block whose source is a CSV writes no orders: written orders take priority over CSV sets.
+
 ## In the config file
 
-_To be linked to its type in the [data dictionary](../../reference/) once the schema from the codebase lands._
+Stored as [Task2dBlockNode](../../reference/config/task2d-block-node/): `m_listTrialConfigHolders` (the trial types and counts) and `m_listTrialIndexList` (the orders). How the engine plays them is on [How the engine plays a task](../../reference/engine/).
 
 ## Open questions
 

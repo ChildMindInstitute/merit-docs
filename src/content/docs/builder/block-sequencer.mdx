@@ -24,3 +24,11 @@ The panel explains: *Add trial types from the trial templates you created in the
 Dialogs for: an empty sequence, no stop node, no nodes connected to start, an error in iterations, a failed CSV upload.
 
 LSL nodes are not a priority for the first builder.
+
+## In the React builder
+
+Built: the palette (Block, Branch, Repeat Section Start with its End, Check, Stop), the graph on React Flow, and the Block Configuration panel. A block's **Trial Sequencer** lists its trial types with a count each, **Add Trial Types** offers the trial types of the block's type, and **Randomization** is *Max Repeat Random* (Number of orders, Max repeat in a row, Reshuffle orders) or *Fixed Order*. The panel shows the trials per session; see [Block](../../concepts/block/#how-its-trials-are-written) for what is written.
+
+Problems are listed over the canvas by node name, among them a block that plays no trials (no trial types, every count 0, or a max repeat that cannot be met). A branch or a repeat-until node with no condition cannot be exported: the engine hangs on one.
+
+Not built yet: CSV upload, LSL nodes, Preview.
