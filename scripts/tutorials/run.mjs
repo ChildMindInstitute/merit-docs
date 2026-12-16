@@ -127,7 +127,8 @@ function helpers(page, stage) {
     },
     /** Opens a labelled MUI select and picks the option by its text. */
     choose: async (label, option, scope = page) => {
-      await scope.getByRole('combobox', { name: label, exact: true }).click();
+      // A MUI select's name is its label followed by the value shown.
+      await scope.getByRole('combobox', { name: new RegExp(`^${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`) }).click();
       await page.getByRole('option', { name: option, exact: true }).click();
       await page.getByRole('listbox').waitFor({ state: 'detached' });
     },

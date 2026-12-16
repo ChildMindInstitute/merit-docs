@@ -1,14 +1,255 @@
-// Flanker, built in the MERIT builder. Each step holds its words and the clicks that perform them.
+// Flanker, built in the MERIT builder. Each step is one object: the words the how-to page shows, the clicks and
+// typing that perform them (do), and the screenshot taken after (shot). Values the words name come from the same
+// constants the clicks use, so the page and the file cannot disagree.
 export const id = 'flanker';
 export const file = 'Flanker.txt';
-export const summary = 'draft';
-export const design = [];
-export const trials = {};
+
+export const summary =
+	'The flanker task measures how well someone attends to one thing while ignoring what is next to it. Five arrows appear in a row; ' +
+	'the participant answers which way the middle one points. When the flanking arrows point the other way (incongruent), answers are ' +
+	'slower and less accurate than when all five agree (congruent), and the size of that difference is the measure.';
+
+// ---- the design ------------------------------------------------------------------------------------------------------
+
+const FIXATION_MS = 500;
+const ARROW_MS = 2000;
+const PRACTICE_EACH = 2;
+const PRACTICE_MAX_REPEAT = 2;
+const PASS_PERCENT = 75;
+const PRACTICE_PASSES = 3;
+const MAIN_EACH = 12;
+const MAIN_MAX_REPEAT = 3;
+
+/** The four trial types. The correct response is the direction of the middle arrow. */
+const ARROWS = [
+	{ name: 'Congruent left', text: '< < < < <', response: 'left' },
+	{ name: 'Congruent right', text: '> > > > >', response: 'right' },
+	{ name: 'Incongruent left', text: '> > < > >', response: 'left' },
+	{ name: 'Incongruent right', text: '< < > < <', response: 'right' },
+];
+const FIXATION = { name: 'Plus', text: '+' };
+const MESSAGES = [
+	{ name: 'Welcome', text: 'Welcome. You will see five arrows in a row. Tap the button on the side the MIDDLE arrow points to, and ignore the others. Answer as fast as you can without making mistakes. First, a short practice. Tap either button to start.' },
+	{ name: 'Ready', text: 'Practice done. The real task works the same way: tap the side the middle arrow points to. Tap either button to begin.' },
+	{ name: 'End', text: 'All done. Thank you!' },
+];
+const INPUTS = [
+	{ label: 'Left', key: 'left', slot: 4 },
+	{ label: 'Right', key: 'right', slot: 8 },
+];
+
+export const design = [
+	{ what: 'Trial types', value: '4: congruent left, congruent right, incongruent left, incongruent right', why: 'Crossing congruence with direction keeps left and right answers equally common, so a bias to one side cannot pass for accuracy.' },
+	{ what: 'Stimuli', value: 'Text arrows, e.g. < < > < <', why: 'Text needs no image files, so the task runs anywhere the file goes.' },
+	{ what: 'Fixation', value: `+ for ${FIXATION_MS} ms`, why: 'Long enough to bring the eyes to the centre, short enough that the wait does not drag.' },
+	{ what: 'Arrows', value: `Until a response, up to ${ARROW_MS} ms`, why: 'Most answers come well inside 1 s; 2 s leaves room for slow ones without letting a missed trial stall the task.' },
+	{ what: 'Practice', value: `${ARROWS.length * PRACTICE_EACH} trials (${PRACTICE_EACH} of each type)`, why: 'Enough to show every trial type twice; short enough that people who get it are not bored before the real thing.' },
+	{ what: 'Practice: max repeat in a row', value: String(PRACTICE_MAX_REPEAT), why: 'In 8 trials, a run of three of a kind would leave too few of the others.' },
+	{ what: 'Practice pass mark', value: `${PASS_PERCENT}% correct`, why: "Most people who understood the task reach it in one pass; below it, the instructions didn't land." },
+	{ what: 'Practice passes', value: `At most ${PRACTICE_PASSES}`, why: 'Someone who has not passed after three tries is unlikely to on a fourth; the task moves on so the session still ends.' },
+	{ what: 'Main block', value: `${ARROWS.length * MAIN_EACH} trials (${MAIN_EACH} of each type)`, why: 'Twelve per type gives a stable average reaction time per condition in a few minutes.' },
+	{ what: 'Main block: max repeat in a row', value: String(MAIN_MAX_REPEAT), why: 'Stops long runs of one type, which people learn to expect, while leaving the order hard to predict.' },
+	{ what: 'Messages', value: 'Welcome, Ready, End; each waits for a tap', why: 'The first tap also lets the browser player start sound and full screen.' },
+];
+
+/** Trials one session plays in each block, as the JS player builds the export. */
+export const trials = {
+	Welcome: 1,
+	Practice: ARROWS.length * PRACTICE_EACH,
+	Ready: 1,
+	Main: ARROWS.length * MAIN_EACH,
+	End: 1,
+};
+
+// ---- the steps -------------------------------------------------------------------------------------------------------
+
+const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+const goArea = async (h, area) => {
+	await h.page.getByRole('region', { name: area, exact: true }).getByRole('button', { name: 'Go', exact: true }).click();
+};
+/** In the resource editor: one new resource with a name, a text asset and, when given, a correct response. */
+const addTextResource = async (h, r) => {
+	await h.page.getByRole('region', { name: 'Resources in this set' }).getByRole('button', { name: 'Add Resource', exact: true }).click();
+	const props = h.page.getByRole('region', { name: 'Resource Properties' });
+	await h.type('Resource Name', r.name, props);
+	await props.getByRole('button', { name: 'Add Text', exact: true }).click();
+	await h.type('Text', r.text, props);
+	if (r.response) await h.type('Correct Response', r.response, props);
+};
+const newSet = async (h, name, type) => {
+	await h.click('New Resource Set');
+	await h.type('Resource Set Name', name);
+	if (type) await h.choose('Resource Set Type', type);
+};
+const mapResources = async (h, object, names) => {
+	await h.page.getByRole('region', { name: 'Trial Objects' }).getByRole('button', { name: object, exact: true }).click();
+	const dialog = h.page.getByRole('dialog');
+	for (const n of names) await h.check(n, dialog);
+	await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+	await dialog.waitFor({ state: 'detached' });
+};
+const setDuration = async (h, type, ms) => {
+	const panel = h.page.getByRole('region', { name: 'Trial Object Default Configs' });
+	await h.choose('Duration Type', type, panel);
+	await h.type('Duration (ms)', ms, panel);
+};
+
 export const steps = [
-  {
-    title: 'Name the task',
-    text: 'Open the builder. In Task Name, type Flanker.',
-    shot: 'name',
-    do: async (h) => { await h.type('Task Name', 'Flanker'); },
-  },
+	{
+		title: 'Name the task',
+		text: 'Open the builder. In Task Name, type Flanker. The exported file takes this name.',
+		shot: 'name',
+		do: async (h) => {
+			await h.type('Task Name', 'Flanker');
+		},
+	},
+	{
+		title: 'Make the arrows set',
+		text: 'Under Resource Manager, click Go, then New Resource Set. In Resource Set Name, type Arrows. Leave Resource Set Type at Critical Stimulus: these are what the participant answers.',
+		shot: 'arrows-set',
+		do: async (h) => {
+			await goArea(h, 'Resource Manager');
+			await newSet(h, 'Arrows');
+		},
+	},
+	{
+		title: 'Add the first arrow',
+		text: `Click Add Resource. In Resource Name, type ${ARROWS[0].name}. Click Add Text and type ${ARROWS[0].text} (arrows with spaces between). In Correct Response, type ${ARROWS[0].response}: the direction of the middle arrow.`,
+		shot: 'first-arrow',
+		do: async (h) => {
+			await h.click('Add Resource');
+			const props = h.page.getByRole('region', { name: 'Resource Properties' });
+			await h.type('Resource Name', ARROWS[0].name, props);
+			await props.getByRole('button', { name: 'Add Text', exact: true }).click();
+			await h.type('Text', ARROWS[0].text, props);
+			await h.type('Correct Response', ARROWS[0].response, props);
+		},
+	},
+	{
+		title: 'Add the other three arrows',
+		text: `For each of these, click Add Resource at the bottom of the list, then fill in the name, text and correct response the same way: ${list(ARROWS.slice(1).map((a) => `${a.name}, ${a.text}, ${a.response}`))}.`,
+		shot: 'all-arrows',
+		do: async (h) => {
+			for (const a of ARROWS.slice(1)) await addTextResource(h, a);
+		},
+	},
+	{
+		title: 'Make the fixation set',
+		text: `Click Back twice to return to the Resource Manager, then New Resource Set. Name it Fixation and set Resource Set Type to Fixation. Click Add Resource, name it ${FIXATION.name}, click Add Text and type ${FIXATION.text}. Leave Correct Response empty: nobody answers a fixation.`,
+		shot: 'fixation',
+		do: async (h) => {
+			await h.click('Back');
+			await h.click('Back');
+			await newSet(h, 'Fixation', 'Fixation');
+			await h.click('Add Resource');
+			const props = h.page.getByRole('region', { name: 'Resource Properties' });
+			await h.type('Resource Name', FIXATION.name, props);
+			await props.getByRole('button', { name: 'Add Text', exact: true }).click();
+			await h.type('Text', FIXATION.text, props);
+		},
+	},
+	{
+		title: 'Make the messages set',
+		text: `Back in the Resource Manager, click New Resource Set. Name it Messages and set Resource Set Type to Message. Add three resources, each with a name and a text and no correct response: ${list(MESSAGES.map((m) => `${m.name} ("${m.text}")`))}.`,
+		shot: 'messages',
+		do: async (h) => {
+			await h.click('Back');
+			await h.click('Back');
+			await newSet(h, 'Messages', 'Message');
+			await h.click('Add Resource');
+			const props = h.page.getByRole('region', { name: 'Resource Properties' });
+			await h.type('Resource Name', MESSAGES[0].name, props);
+			await props.getByRole('button', { name: 'Add Text', exact: true }).click();
+			await h.type('Text', MESSAGES[0].text, props);
+			for (const m of MESSAGES.slice(1)) await addTextResource(h, m);
+		},
+	},
+	{
+		title: 'Check the three sets',
+		text: 'Click Back twice. The Resource Manager shows Arrows with 4 resources, Fixation with 1 and Messages with 3.',
+		shot: 'resource-sets',
+		do: async (h) => {
+			await h.click('Back');
+			await h.click('Back');
+		},
+	},
+	...INPUTS.map((input, i) => ({
+		title: `Add the ${input.label} button`,
+		text:
+			(i === 0 ? 'Click Done, then Go under Input Manager. ' : '') +
+			`Click Add Input. In Button Label Text, type ${input.label}. In Response Key, type ${input.key}, which matches the arrows' correct responses. Set Active Slot to ${input.slot}` +
+			(i === 0 ? ', the bottom of the left column, under the participant’s left thumb.' : ', the bottom of the right column.'),
+		shot: `input-${input.key}`,
+		do: async (h) => {
+			if (i === 0) {
+				await h.click('Done');
+				await goArea(h, 'Input Manager');
+			}
+			await h.click('Add Input');
+			const props = h.page.getByRole('region', { name: 'Input Properties' });
+			await h.type('Button Label Text', input.label, props);
+			await h.type('Response Key', input.key, props);
+			await h.page.keyboard.press('Escape');
+			await h.choose('Active Slot', String(input.slot), props);
+		},
+	})),
+	{
+		title: 'Make the flanker trial template',
+		text: 'Click Done, then Go under Trial Builder. Click New Trial Template. Name it Flanker, set Trial Template Type to Basic RT (a fixation, then a stimulus to answer), and click Create.',
+		shot: 'template',
+		do: async (h) => {
+			await h.click('Done');
+			await goArea(h, 'Trial Builder');
+			await h.click('New Trial Template');
+			const dialog = h.page.getByRole('dialog');
+			await h.type('Trial Template Name', 'Flanker', dialog);
+			await h.choose('Trial Template Type', 'Basic RT', dialog);
+			await dialog.getByRole('button', { name: 'Create', exact: true }).click();
+			await dialog.waitFor({ state: 'detached' });
+		},
+	},
+	{
+		title: 'Map the fixation',
+		text: `Click the Fixation card, tick ${FIXATION.name} and click Save. On the right, set Duration Type to Fixed duration and Duration (ms) to ${FIXATION_MS}.`,
+		shot: 'map-fixation',
+		do: async (h) => {
+			await mapResources(h, 'Fixation', [FIXATION.name]);
+			await setDuration(h, 'Fixed duration', FIXATION_MS);
+		},
+	},
+	{
+		title: 'Map the arrows',
+		text: `Click the Critical Stimulus card, tick all four arrows and click Save. On the right, set Duration Type to Self paced (until response) and Duration (ms) to ${ARROW_MS}: the arrows stay until the participant answers, or ${ARROW_MS / 1000} s.`,
+		shot: 'map-arrows',
+		do: async (h) => {
+			await mapResources(h, 'Critical Stimulus', ARROWS.map((a) => a.name));
+			await setDuration(h, 'Self paced (until response)', ARROW_MS);
+		},
+	},
+	{
+		title: 'Generate the four trial types',
+		text: 'Trial Type Combinations reads 4. Click Generate Trial Types. The list below shows one trial type per arrow, each a fixation then the arrows.',
+		shot: 'trial-types',
+		do: async (h) => {
+			await h.click('Generate Trial Types');
+			await h.page.getByRole('heading', { name: `Trial Types (${ARROWS.length})` }).waitFor();
+		},
+	},
+	{
+		title: 'Make the messages trial template',
+		text: 'Click Back, then New Trial Template. Name it Messages, set Trial Template Type to Instructions, and click Create. Click the Message card, tick all three messages and click Save. Leave Duration Type at Self paced: each message waits for a tap. Click Generate Trial Types.',
+		shot: 'messages-template',
+		do: async (h) => {
+			await h.click('Back');
+			await h.click('New Trial Template');
+			const dialog = h.page.getByRole('dialog');
+			await h.type('Trial Template Name', 'Messages', dialog);
+			await h.choose('Trial Template Type', 'Instructions', dialog);
+			await dialog.getByRole('button', { name: 'Create', exact: true }).click();
+			await dialog.waitFor({ state: 'detached' });
+			await mapResources(h, 'Message', MESSAGES.map((m) => m.name));
+			await h.click('Generate Trial Types');
+			await h.page.getByRole('heading', { name: `Trial Types (${MESSAGES.length})` }).waitFor();
+		},
+	},
 ];
