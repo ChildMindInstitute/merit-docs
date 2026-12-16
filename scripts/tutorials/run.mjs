@@ -1,5 +1,238 @@
-// Tutorial pipeline (skeleton): drives the real MERIT builder, screenshots each step, exports the task,
-// checks it in the JS player, then writes public/tutorials/<id>/ and src/data/tutorials/<id>.json.
-const need = (k) => { const v = process.env[k]; if (!v) { console.error(`run.mjs: ${k} is not set`); process.exit(2); } return v; };
-need('MERIT_JS'); need('CHROME');
-console.log('skeleton');
+// npm run tutorials [id ...]
+//
+// Builds each tutorial in the real MERIT builder, in a headless browser, the way a reader would: every step in
+// scripts/tutorials/<id>.mjs is clicked and typed through the UI, then screenshotted. The task is exported through the
+// builder's own Export button, and the file is checked in the JS player from the same merit-js checkout. Only a
+// tutorial that passes every check is written, to public/tutorials/<id>/ and src/data/tutorials/<id>.json.
+//
+// Environment:
+//   MERIT_JS  a merit-js checkout whose apps/builder/dist was built with BASE=/merit-js
+//   CHROME    a Chromium executable for playwright-core
+import { createServer } from 'node:http';
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, extname, join, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { chromium } from 'playwright-core';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const HERE = dirname(fileURLToPath(import.meta.url));
+const PORT = 4803;
+const BASE = '/merit-js/';
+const ALL = ['flanker'];
+
+function need(name, what) {
+  const v = process.env[name];
+  if (!v) {
+    console.error(`npm run tutorials: ${name} is not set. It must be ${what}.`);
+    process.exit(2);
+  }
+  return v;
+}
+const MERIT_JS = resolve(need('MERIT_JS', 'the path to a merit-js checkout whose apps/builder/dist was built with BASE=/merit-js'));
+const CHROME = need('CHROME', 'the path to a Chromium executable');
+const DIST = join(MERIT_JS, 'apps/builder/dist');
+if (!existsSync(join(DIST, 'index.html'))) fail(`${DIST}/index.html is missing; build the builder with BASE=/merit-js first`);
+if (!existsSync(CHROME)) fail(`CHROME=${CHROME} does not exist`);
+
+function fail(msg) {
+  console.error(`npm run tutorials: ${msg}`);
+  process.exit(1);
+}
+
+// ---- the builder, served the way GitHub Pages serves it --------------------------------------------------------------
+
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.otf': 'font/otf', '.png': 'image/png', '.json': 'application/json' };
+
+/** Files under /merit-js/ from dist; any other path gets dist/404.html with status 404, which boots the SPA there. */
+function serve() {
+  const server = createServer((req, res) => {
+    const u = decodeURIComponent((req.url ?? '/').split('?')[0]);
+    let f = u.startsWith(BASE) ? join(DIST, u.slice(BASE.length)) : null;
+    if (f && u.endsWith('/')) f = join(f, 'index.html');
+    if (f && f.startsWith(DIST) && existsSync(f) && statSync(f).isFile()) {
+      res.writeHead(200, { 'content-type': TYPES[extname(f)] ?? 'application/octet-stream' });
+      return createReadStream(f).pipe(res);
+    }
+    res.writeHead(404, { 'content-type': 'text/html' });
+    createReadStream(join(DIST, '404.html')).pipe(res);
+  });
+  return new Promise((ok, no) => server.once('error', no).listen(PORT, '127.0.0.1', () => ok(server)));
+}
+
+// ---- the JS player, from MERIT_JS, through that checkout's own vite ----------------------------------------------------
+
+async function loadPlayer() {
+  const vite = join(MERIT_JS, 'node_modules/vite/dist/node/index.js');
+  if (!existsSync(vite)) fail(`${vite} is missing; run npm ci in ${MERIT_JS}`);
+  const { runnerImport } = await import(pathToFileURL(vite).href);
+  const root = join(MERIT_JS, 'packages/merit-player');
+  const { module } = await runnerImport(join(root, 'src/index.ts'), { root, configFile: false, logLevel: 'error' });
+  if (typeof module.loadConfigText !== 'function' || typeof module.buildTask !== 'function') fail('the player from MERIT_JS has no loadConfigText/buildTask');
+  return module;
+}
+
+/**
+ * Every check the export must pass before anything is written: it loads with no issue of any severity, it builds
+ * with none, and each block plays the trial count the tutorial expects. Returns what was found, or throws.
+ */
+function checkInPlayer(P, text, tutorial) {
+  const problems = [];
+  const L = P.loadConfigText(text);
+  if (!L.ok) problems.push('loadConfigText: ok is false');
+  if (L.records.length !== 1) problems.push(`loadConfigText: ${L.records.length} records, expected 1`);
+  const loadIssues = [...(L.rawTextIssues ?? []), ...L.records.flatMap((r) => r.issues)];
+  for (const i of loadIssues) problems.push(`load issue: ${JSON.stringify(i)}`);
+  const counts = {};
+  let buildIssues = [];
+  if (L.records[0]) {
+    // Every written order is built, not just the first, so no order a session could get is left unchecked.
+    let orders = 1;
+    for (let o = 0; o < orders; o++) {
+      const B = P.buildTask(L.records[0], { pick: (n) => { orders = Math.max(orders, n); return Math.min(o, n - 1); } });
+      buildIssues = buildIssues.concat(B.issues);
+      for (const b of B.blocks.filter((b) => b.kind === 'trials')) (counts[b.name] ??= new Set()).add(b.trials.length);
+    }
+  }
+  for (const i of buildIssues) problems.push(`buildTask issue: ${JSON.stringify(i)}`);
+  const trials = Object.fromEntries(Object.entries(counts).map(([k, v]) => [k, [...v]]));
+  for (const [name, want] of Object.entries(tutorial.trials)) {
+    const got = trials[name];
+    if (!got || got.length !== 1 || got[0] !== want) problems.push(`block "${name}": ${got ? got.join('/') : 'missing'} trials, expected ${want}`);
+  }
+  for (const name of Object.keys(trials)) if (!(name in tutorial.trials)) problems.push(`block "${name}" is in the file but the tutorial expects no such block`);
+  if (problems.length) throw new Error(`the JS player refused ${tutorial.file}:\n  ${problems.join('\n  ')}`);
+  return { trials, loadIssues: loadIssues.length, buildIssues: buildIssues.length };
+}
+
+// ---- driving the builder -------------------------------------------------------------------------------------------
+
+/** The verbs the tutorial steps use. Each one is something a reader does with a mouse and keyboard. */
+function helpers(page, stage) {
+  const h = {
+    page,
+    goto: async (path = '') => { await page.goto(`http://127.0.0.1:${PORT}${BASE}${path}`); await page.waitForLoadState('networkidle'); },
+    button: (name) => page.getByRole('button', { name, exact: true }),
+    click: async (name) => { await h.button(name).click(); },
+    /** Clears a labelled text field and types the value, key by key. */
+    type: async (label, value, scope = page) => {
+      const f = scope.getByLabel(label, { exact: true });
+      await f.click();
+      await f.press('ControlOrMeta+a');
+      await f.press('Backspace');
+      await f.pressSequentially(String(value));
+    },
+    /** Opens a labelled MUI select and picks the option by its text. */
+    choose: async (label, option, scope = page) => {
+      await scope.getByRole('combobox', { name: label, exact: true }).click();
+      await page.getByRole('option', { name: option, exact: true }).click();
+      await page.getByRole('listbox').waitFor({ state: 'detached' });
+    },
+    check: async (name, scope = page) => { await scope.getByRole('checkbox', { name, exact: true }).check(); },
+    /** Drags with the mouse, in small moves, from one element's centre (or a point) to another's. */
+    drag: async (from, to) => {
+      const at = async (x) => (typeof x.boundingBox === 'function' ? centre(await x.boundingBox()) : x);
+      const a = await at(from);
+      await page.mouse.move(a.x, a.y);
+      await page.mouse.down();
+      const b = await at(to);
+      await page.mouse.move(b.x, b.y, { steps: 12 });
+      await page.mouse.up();
+    },
+    settle: async () => { await page.waitForTimeout(250); },
+    /** Saves the export the builder hands the browser; set by the Export step. */
+    exported: null,
+    exportFile: async () => {
+      const [download] = await Promise.all([page.waitForEvent('download'), h.click('Export')]);
+      const path = join(stage, download.suggestedFilename());
+      await download.saveAs(path);
+      h.exported = { name: download.suggestedFilename(), path };
+    },
+  };
+  return h;
+}
+const centre = (b) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
+
+// ---- one tutorial --------------------------------------------------------------------------------------------------
+
+async function runTutorial(browser, P, sha, t) {
+  const stage = await mkdtemp(join(tmpdir(), `merit-tutorial-${t.id}-`));
+  try {
+    // Fresh context: empty storage, so the builder starts from a new task.
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light', acceptDownloads: true, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    const h = helpers(page, stage);
+    await h.goto('');
+    const steps = [];
+    for (const [i, s] of t.steps.entries()) {
+      const n = String(i + 1).padStart(2, '0');
+      process.stdout.write(`  ${n} ${s.title}\n`);
+      try {
+        await s.do(h);
+      } catch (e) {
+        await page.screenshot({ path: join(stage, `FAILED-${n}.png`) }).catch(() => {});
+        throw new Error(`step ${n} "${s.title}" failed: ${e.message.split('\n')[0]} (screenshot ${join(stage, `FAILED-${n}.png`)})`);
+      }
+      await h.settle();
+      const image = `${n}-${s.shot}.png`;
+      await page.screenshot({ path: join(stage, image) });
+      steps.push({ title: s.title, text: s.text, image: `tutorials/${t.id}/${image}` });
+    }
+    if (errors.length) throw new Error(`the builder threw: ${errors.join('; ')}`);
+    await context.close();
+    if (!h.exported) throw new Error('no step exported the task');
+    if (h.exported.name !== t.file) throw new Error(`the builder exported ${h.exported.name}, the tutorial says ${t.file}`);
+
+    const text = await readFile(h.exported.path, 'utf8');
+    const verdict = checkInPlayer(P, text, t);
+    const sha256 = createHash('sha256').update(text).digest('hex');
+
+    const data = { id: t.id, summary: t.summary, design: t.design, file: t.file, meritJsSha: sha, steps };
+    // Every check passed: only now do the outputs replace what was published.
+    const pub = join(ROOT, 'public/tutorials', t.id);
+    await rm(pub, { recursive: true, force: true });
+    await mkdir(pub, { recursive: true });
+    for (const f of await readdir(stage)) if (f === t.file || /^\d\d-.*\.png$/.test(f)) await cp(join(stage, f), join(pub, f));
+    await mkdir(join(ROOT, 'src/data/tutorials'), { recursive: true });
+    await writeFile(join(ROOT, 'src/data/tutorials', `${t.id}.json`), JSON.stringify(data, null, '\t') + '\n');
+    return { sha256, ...verdict };
+  } finally {
+    if (!process.env.KEEP_STAGE) await rm(stage, { recursive: true, force: true });
+    else console.log(`  staged in ${stage}`);
+  }
+}
+
+// ---- main ----------------------------------------------------------------------------------------------------------
+
+const wanted = process.argv.slice(2);
+for (const w of wanted) if (!ALL.includes(w)) fail(`no tutorial "${w}"; there are: ${ALL.join(', ')}`);
+const ids = wanted.length ? wanted : ALL;
+
+const sha = execFileSync('git', ['-C', MERIT_JS, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const P = await loadPlayer();
+const server = await serve();
+const browser = await chromium.launch({ executablePath: CHROME });
+let failed = 0;
+try {
+  for (const id of ids) {
+    const t = await import(pathToFileURL(join(HERE, `${id}.mjs`)).href);
+    console.log(`${id}: building in the builder at merit-js ${sha.slice(0, 7)}`);
+    try {
+      const r = await runTutorial(browser, P, sha, t);
+      console.log(`${id}: OK. ${t.file} sha256 ${r.sha256}`);
+      console.log(`${id}: the JS player loaded it with ${r.loadIssues} issues, built it with ${r.buildIssues}; trials per block ${JSON.stringify(r.trials)}`);
+    } catch (e) {
+      failed++;
+      console.error(`${id}: FAILED, nothing written. ${e.message}`);
+    }
+  }
+} finally {
+  await browser.close();
+  await new Promise((ok) => server.close(ok));
+}
+if (failed) process.exit(1);
