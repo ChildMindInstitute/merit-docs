@@ -18,14 +18,18 @@ The designs (Figma canvas "🔵 - v1.5 new navigation") are the source of truth 
 
 The intended flow runs top to bottom: Home, Resources, Inputs, Trials, Blocks, then Preview and Export.
 
+## Try the builder
+
+[Open the builder](https://childmindinstitute.github.io/merit-js/) in a browser. It is the React builder from [merit-js](https://github.com/ChildMindInstitute/merit-js), deployed from `main` on every push. Your task saves in that browser as you work; **Export** downloads the Unity `.txt` config file, which the [JS player](try-the-player/) and the MERIT engine play. Two trial template types can be made today, Instructions and Basic RT (the table below). **Import** brings back only the task name and the buttons for now, so keep working in the same browser rather than re-importing an export.
+
 ## The rewrite, area by area (2026-12-16)
 
 [merit-js](https://github.com/ChildMindInstitute/merit-js), `main`: an npm workspace of `@merit/core` (model, serializer, schema), `@merit/player` (the JS player's headless core) and the builder app. It moved there from merit-builder PR #2 with its full history; merit-builder keeps the earlier builder, unchanged.
 
 | Area | State |
 |---|---|
-| Home | Built: name, Export (validated against the schema), Import |
-| Resource Manager | Built for Fixation, Critical Stimulus and Instructions sets; Compound Stimulus and Mask sets next |
+| Home | Built: name, Export (validated against the schema), Import (task name and buttons only, for now) |
+| Resource Manager | Built for Fixation, Critical Stimulus and Instructions sets; Compound Stimulus, Cue and Mask sets not yet |
 | Input Manager | Built |
 | Trial Builder | Built; template types below |
 | Block Sequencer | Built, without CSV upload and LSL |
@@ -40,10 +44,10 @@ The type fixes a template's trial objects; a type can be made once the builder h
 | Instructions | Message | Yes |
 | Basic RT | Fixation, Critical Stimulus | Yes |
 | Basic Compound | Fixation, Compound Stimulus | Not yet: needs Compound Stimulus sets |
-| Cued Compound RT | Fixation, Cue, Compound Stimulus | Not yet: needs Compound Stimulus and Mask sets |
+| Cued Compound RT | Fixation, Cue, Compound Stimulus | Not yet: needs Cue and Compound Stimulus sets |
 | Masked Compound RT | Fixation, Compound Stimulus, Mask | Not yet: needs Compound Stimulus and Mask sets |
-| Complex Compound RT | Fixation, Cue, Compound Stimulus, Mask | Not yet: needs Compound Stimulus and Mask sets |
-| Cue Dual Mask RT | Fixation, Cue, Compound Stimulus, Mask, Mask 2 | Not yet: needs Compound Stimulus and Mask sets |
+| Complex Compound RT | Fixation, Cue, Compound Stimulus, Mask | Not yet: needs Cue, Compound Stimulus and Mask sets |
+| Cue Dual Mask RT | Fixation, Cue, Compound Stimulus, Mask, Mask 2 | Not yet: needs Cue, Compound Stimulus, Mask and Mask 2 sets |
 | Continuous | One continuous object | No: continuous tasks have no resource mapping, in Unity either |
 
 Cues and masks are Mask resource sets in Unity. The New Trial Template list shows the types that cannot be made yet as disabled, with the reason. The designs call the Instructions resource set type **Message** (the *Create New Resource Set* type list, Figma 12182:46284); the builder shows Message, and the file keeps Unity's Instructions.
