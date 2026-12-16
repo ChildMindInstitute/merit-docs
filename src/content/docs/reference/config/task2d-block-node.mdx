@@ -137,7 +137,7 @@ Note: Task2dBlockNode.cs:81
 
 number · **required** · default `0.5`
 
-Fraction (0-1, 'Correctness Percent' in UI, GetCorrectnessDispName/Task2dBlockNode.cs:94) of trials in this block the participant must answer correctly for the block to count as accurate; read by BlockControllerCore.SetBlock into m_fCorrectNessPercent and compared against the computed m_dAccuracy in CalculateAccuracy (BlockControllerCore.cs:95,104-116) — this is the value a downstream Branch/RepeatEnd's PercentCorrectness condition ultimately reads via GetCorrectnessPercentComparision.
+Fraction (0-1, 'Correctness Percent' in UI, GetCorrectnessDispName/Task2dBlockNode.cs:94) of trials answered correctly below which the block's speed (mean correct RT) is reported as -1; read by BlockControllerCore.SetBlock into m_fCorrectNessPercent and compared against the accuracy FRACTION before the x100 in CalculateAccuracy (BlockControllerCore.cs:95,104-116, the comparison at :112). Unity's inspector shows it x100 and stores the typed value /100 (NodeInspectorCoreNode.cs:217-241). Its only other reader is the AverageReactionTime branch pre-check (BlockControllerBranch.cs:47-53), which compares the accuracy PERCENT with this fraction and so fires only at 0% correct; it is NOT what a Branch/RepeatEnd PercentCorrectness condition compares against (that is the condition's own m_fComparisionValue, a percent).
 
 Note: Task2dBlockNode.cs:82
 
