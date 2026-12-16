@@ -35,6 +35,7 @@ export default defineConfig({
 						{ label: 'Format drift', slug: 'reference/format-drift' },
 						{ label: 'How the engine plays a task', slug: 'reference/engine' },
 						{ label: 'Player output', slug: 'reference/player-output' },
+						{ label: 'The JS player: limits', slug: 'reference/js-player' },
 						{ label: 'Data dictionary', items: [{ autogenerate: { directory: 'reference/config' } }] },
 					],
 				},
