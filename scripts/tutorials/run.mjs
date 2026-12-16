@@ -117,12 +117,11 @@ function helpers(page, stage) {
     goto: async (path = '') => { await page.goto(`http://127.0.0.1:${PORT}${BASE}${path}`); await page.waitForLoadState('networkidle'); },
     button: (name) => page.getByRole('button', { name, exact: true }),
     click: async (name) => { await h.button(name).click(); },
-    /** Clears a labelled text field and types the value, key by key. */
+    /** Selects what a labelled field holds and types the value over it, key by key. */
     type: async (label, value, scope = page) => {
       const f = scope.getByLabel(label, { exact: true });
       await f.click();
       await f.press('ControlOrMeta+a');
-      await f.press('Backspace');
       await f.pressSequentially(String(value));
     },
     /** Opens a labelled MUI select and picks the option by its text. */
@@ -153,6 +152,7 @@ function helpers(page, stage) {
     /** Saves the export the builder hands the browser; set by the Export step. */
     exported: null,
     exportFile: async () => {
+      await normalise(page);
       const [download] = await Promise.all([page.waitForEvent('download'), h.click('Export')]);
       const path = join(stage, download.suggestedFilename());
       await download.saveAs(path);
@@ -160,6 +160,26 @@ function helpers(page, stage) {
     },
   };
   return h;
+}
+/**
+ * Makes the export byte-stable. Two runs of the same steps differed in exactly these places, and nothing else that
+ * varies reaches the file; each is rewritten in the saved task, and the builder reloads it before Export.
+ */
+async function normalise(page) {
+  const refused = await page.evaluate((KEY) => {
+    const t = JSON.parse(localStorage.getItem(KEY));
+    // m_sButtonID: Add Input gives each input a random id (crypto.randomUUID); the file writes it as the button's id.
+    t.inputs.forEach((input, i) => { input.id = `00000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`; });
+    // m_listTrialIndexList: Add Block gives each block a random seed (Math.random), which shuffles its written trial orders.
+    t.blocks.forEach((b, i) => { if (b.block) b.block.seed = 1000 + i; });
+    localStorage.setItem(KEY, JSON.stringify(t));
+    return null;
+  }, 'merit-builder/task');
+  await page.reload();
+  await page.waitForLoadState('networkidle');
+  // The builder must have opened the rewritten save, not set it aside as damaged and started a new task.
+  if (await page.getByText('could not be opened').count()) throw new Error('the builder refused the normalised save');
+  return refused;
 }
 const centre = (b) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
 
