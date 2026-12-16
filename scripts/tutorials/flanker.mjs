@@ -215,7 +215,7 @@ export const steps = [
 	},
 	{
 		title: 'Make the messages set',
-		text: `Back in the Resource Manager, click New Resource Set. Name it Messages and set Resource Set Type to Message. Add three resources, each with a name and a text and no correct response: ${list(MESSAGES.map((m) => `${m.name} ("${m.text}")`))}.`,
+		text: `Click Back twice, then New Resource Set. Name it Messages and set Resource Set Type to Message. Add three resources, each with a name and a text and no correct response: ${list(MESSAGES.map((m) => `${m.name} ("${m.text}")`))}.`,
 		shot: 'messages',
 		do: async (h) => {
 			await h.click('Back');
@@ -319,7 +319,7 @@ export const steps = [
 	},
 	{
 		title: 'Open the Block Sequencer',
-		text: 'Click Done, then Go under Block Sequencer. A new task starts with Start connected to Stop. Drag Stop to the bottom right of the canvas; it ends the task, so everything else goes before it.',
+		text: 'Click Done, then Go under Block Sequencer. A new task starts with Start connected to Stop. Drag Start to the top left of the canvas and Stop to the bottom right; Stop ends the task, so everything else goes between them.',
 		shot: 'sequencer',
 		do: async (h) => {
 			await h.click('Done');

@@ -88,7 +88,7 @@
 		},
 		{
 			"title": "Make the messages set",
-			"text": "Back in the Resource Manager, click New Resource Set. Name it Messages and set Resource Set Type to Message. Add three resources, each with a name and a text and no correct response: Welcome (\"Welcome. You will see five arrows in a row. Tap the button on the side the MIDDLE arrow points to, and ignore the others. Answer as fast as you can without making mistakes. First, a short practice. Tap either button to start.\"), Ready (\"Practice done. The real task works the same way: tap the side the middle arrow points to. Tap either button to begin.\") and End (\"All done. Thank you!\").",
+			"text": "Click Back twice, then New Resource Set. Name it Messages and set Resource Set Type to Message. Add three resources, each with a name and a text and no correct response: Welcome (\"Welcome. You will see five arrows in a row. Tap the button on the side the MIDDLE arrow points to, and ignore the others. Answer as fast as you can without making mistakes. First, a short practice. Tap either button to start.\"), Ready (\"Practice done. The real task works the same way: tap the side the middle arrow points to. Tap either button to begin.\") and End (\"All done. Thank you!\").",
 			"image": "tutorials/flanker/06-messages.png"
 		},
 		{
@@ -133,7 +133,7 @@
 		},
 		{
 			"title": "Open the Block Sequencer",
-			"text": "Click Done, then Go under Block Sequencer. A new task starts with Start connected to Stop. Drag Stop to the bottom right of the canvas; it ends the task, so everything else goes before it.",
+			"text": "Click Done, then Go under Block Sequencer. A new task starts with Start connected to Stop. Drag Start to the top left of the canvas and Stop to the bottom right; Stop ends the task, so everything else goes between them.",
 			"image": "tutorials/flanker/15-sequencer.png"
 		},
 		{

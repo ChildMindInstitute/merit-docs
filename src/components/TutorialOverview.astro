@@ -27,4 +27,4 @@ const playUrl = `${base}play/?src=../tutorials/${id}/${t.file}`;
 	<li><a href={fileUrl} download>Download {t.file}</a>, the config file the builder exported, to load in Unity or the player.</li>
 	<li><a href="how-to/">Build it yourself, step by step</a>.</li>
 </ul>
-<p class="merit-tutorial-source">Built and exported by <code>npm run tutorials</code> from merit-js <code>{String(t.meritJsSha ?? t.mertiJsSha ?? '').slice(0, 7)}</code>; the export was checked in the JS player before it was published.</p>
+<p class="merit-tutorial-source">Built and exported by <code>npm run tutorials</code> from merit-js <code>{String(t.meritJsSha).slice(0, 7)}</code>; the export was checked in the JS player before it was published.</p>
