@@ -131,16 +131,22 @@ function helpers(page, stage) {
       await scope.getByRole('combobox', { name: new RegExp(`^${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`) }).click();
       await page.getByRole('option', { name: option, exact: true }).click();
       await page.getByRole('listbox').waitFor({ state: 'detached' });
+      await page.locator('.MuiPopover-root').waitFor({ state: 'detached' });
     },
     check: async (name, scope = page) => { await scope.getByRole('checkbox', { name, exact: true }).check(); },
-    /** Drags with the mouse, in small moves, from one element's centre (or a point) to another's. */
+    /**
+     * Drags with the mouse, in small moves, from one element's centre (or a point) to another's. The canvas starts a
+     * node drag only once the pointer has moved, and measures from there; so the first 4 px down are taken before the
+     * drag proper and carried to the end, which lands the node exactly where it was aimed.
+     */
     drag: async (from, to) => {
       const at = async (x) => (typeof x.boundingBox === 'function' ? centre(await x.boundingBox()) : x);
       const a = await at(from);
       await page.mouse.move(a.x, a.y);
       await page.mouse.down();
+      await page.mouse.move(a.x, a.y + 4);
       const b = await at(to);
-      await page.mouse.move(b.x, b.y, { steps: 12 });
+      await page.mouse.move(b.x, b.y + 4, { steps: 12 });
       await page.mouse.up();
     },
     settle: async () => { await page.waitForTimeout(250); },
@@ -177,6 +183,7 @@ async function runTutorial(browser, P, sha, t) {
         await s.do(h);
       } catch (e) {
         await page.screenshot({ path: join(stage, `FAILED-${n}.png`) }).catch(() => {});
+        await writeFile(join(stage, `FAILED-${n}.json`), (await page.evaluate(() => localStorage.getItem('merit-builder/task')).catch(() => null)) ?? 'null');
         throw new Error(`step ${n} "${s.title}" failed: ${e.message.split('\n')[0]} (screenshot ${join(stage, `FAILED-${n}.png`)})`);
       }
       await h.settle();

@@ -94,6 +94,59 @@ const setDuration = async (h, type, ms) => {
 	await h.type('Duration (ms)', ms, panel);
 };
 
+
+// The Block Sequencer canvas. Where each node goes, in the canvas's own coordinates: three rows, read left to right.
+// Pills (Start, Stop, the loop ends) are 72 px tall and blocks 130, so pills sit 29 px lower to line up their dots.
+const AT = {
+	Start: [0, -191], Welcome: [190, -220], 'Repeat Section Start': [490, -191],
+	Practice: [0, -20], 'Repeat Section End': [300, 9], Ready: [460, -20],
+	Main: [0, 180], End: [300, 180], Stop: [580, 209],
+};
+const node = (h, name) => h.page.getByTestId(`node-${name}`);
+/** Drags a node by its top-left corner to its place in AT, through the canvas's current pan and zoom. */
+const place = async (h, name) => {
+	const [x, y] = AT[name];
+	const box = await node(h, name).boundingBox();
+	const { left, top, tx, ty, k } = await h.page.evaluate(() => {
+		const pane = document.querySelector('.react-flow').getBoundingClientRect();
+		const m = new DOMMatrix(getComputedStyle(document.querySelector('.react-flow__viewport')).transform);
+		return { left: pane.left, top: pane.top, tx: m.e, ty: m.f, k: m.a };
+	});
+	await h.drag({ x: box.x + 12, y: box.y + 12 }, { x: left + tx + x * k + 12, y: top + ty + y * k + 12 });
+};
+/** Drags from one node's output dot to the next node's input dot. */
+const connect = async (h, from, to) => {
+	await h.drag(node(h, from).locator('.react-flow__handle.source').first(), node(h, to).locator('.react-flow__handle.target'));
+	// The drop must have reached the saved task: from's first output now points at to.
+	await h.page.waitForFunction(([a, b]) => {
+		const blocks = JSON.parse(localStorage.getItem('merit-builder/task') ?? '{}').blocks ?? [];
+		const id = (n) => blocks.find((x) => x.name === n)?.id;
+		return blocks.find((x) => x.name === a)?.next[0] === id(b);
+	}, [from, to], { timeout: 5000 });
+};
+const config = (h) => h.page.getByRole('region', { name: 'Block Configuration' });
+/** Add Block, name it, put it in its place, set its type and add trial types from the dialog. */
+const addBlock = async (h, name, type, trialTypes) => {
+	await h.page.getByRole('button', { name: 'Add Block', exact: true }).click();
+	await h.type('Block Name', name, config(h));
+	await node(h, name).waitFor();
+	await place(h, name);
+	if (type !== 'Instructions') await h.choose('Block Type', type, config(h));
+	await config(h).getByRole('button', { name: '+ Add Trial Types', exact: true }).click();
+	const dialog = h.page.getByRole('dialog');
+	for (const t of trialTypes) await h.check(t, dialog);
+	await dialog.getByRole('button', { name: 'Add', exact: true }).click();
+	await dialog.waitFor({ state: 'detached' });
+};
+const setCounts = async (h, template, names, count) => {
+	for (const n of names) await h.type(`Count of ${template}: ${n}`, count, config(h));
+};
+const messageBlock = async (h, name) => {
+	await addBlock(h, name, 'Instructions', [name]);
+	await h.choose('Randomization', 'Fixed Order', config(h));
+};
+const ARROW_TYPES = ARROWS.map((a) => `${FIXATION.name} + ${a.name}`);
+
 export const steps = [
 	{
 		title: 'Name the task',
@@ -250,6 +303,107 @@ export const steps = [
 			await mapResources(h, 'Message', MESSAGES.map((m) => m.name));
 			await h.click('Generate Trial Types');
 			await h.page.getByRole('heading', { name: `Trial Types (${MESSAGES.length})` }).waitFor();
+		},
+	},
+	{
+		title: 'Open the Block Sequencer',
+		text: 'Click Done, then Go under Block Sequencer. A new task starts with Start connected to Stop. Drag Stop to the bottom right of the canvas; it ends the task, so everything else goes before it.',
+		shot: 'sequencer',
+		do: async (h) => {
+			await h.click('Done');
+			await goArea(h, 'Block Sequencer');
+			await node(h, 'Stop').waitFor();
+			await place(h, 'Start');
+			await place(h, 'Stop');
+		},
+	},
+	{
+		title: 'Add the Welcome block',
+		text: 'Click Add Block. In Block Name, type Welcome, and drag the block to the right of Start. Leave Block Type at Instructions. Click + Add Trial Types, tick Welcome and click Add. Set Randomization to Fixed Order. Then drag from the dot on the right of Start to the dot on the left of Welcome; this replaces the line to Stop.',
+		shot: 'welcome-block',
+		do: async (h) => {
+			await messageBlock(h, 'Welcome');
+			await connect(h, 'Start', 'Welcome');
+		},
+	},
+	{
+		title: 'Add the practice loop',
+		text: 'Click Add Repeat Section Start. It adds a loop: an A start and an A end. Drag the A start to the right of Welcome and the A end to the second row. Connect Welcome to the A start.',
+		shot: 'loop',
+		do: async (h) => {
+			await h.page.getByRole('button', { name: 'Add Repeat Section Start', exact: true }).click();
+			await place(h, 'Repeat Section Start');
+			await place(h, 'Repeat Section End');
+			await connect(h, 'Welcome', 'Repeat Section Start');
+		},
+	},
+	{
+		title: 'Add the Practice block',
+		text: `Click Add Block, name it Practice and drag it to the left of the A end. Set Block Type to Basic RT. Click + Add Trial Types, tick the four Flanker trial types and click Add. Set each Count to ${PRACTICE_EACH} and Max repeat in a row to ${PRACTICE_MAX_REPEAT}. The panel reads ${trials.Practice} trials per session. Connect the A start to Practice, and Practice to the A end.`,
+		shot: 'practice',
+		do: async (h) => {
+			await addBlock(h, 'Practice', 'Basic RT', ARROW_TYPES);
+			await setCounts(h, 'Flanker', ARROW_TYPES, PRACTICE_EACH);
+			await h.type('Max repeat in a row', PRACTICE_MAX_REPEAT, config(h));
+			await config(h).getByText(`${trials.Practice} trials per session`).waitFor();
+			await connect(h, 'Repeat Section Start', 'Practice');
+			await connect(h, 'Practice', 'Repeat Section End');
+		},
+	},
+	{
+		title: 'Repeat the practice until it is passed',
+		text: `Click the A end. Set Repeat to Until a condition holds, Measure to Percent correct and Is to at least. In Value, type ${PASS_PERCENT}: the field says 0 to 1, but the engine compares it with percent correct from 0 to 100, so 0.75 would pass almost anyone. In At most (passes), type ${PRACTICE_PASSES}. The practice now runs again while fewer than ${PASS_PERCENT}% of answers are right, ${PRACTICE_PASSES} times at most.`,
+		shot: 'repeat-until',
+		do: async (h) => {
+			await node(h, 'Repeat Section End').click();
+			await h.choose('Repeat', 'Until a condition holds', config(h));
+			await h.choose('Measure', 'Percent correct', config(h));
+			await h.choose('Is', 'at least', config(h));
+			await h.type('Value (0 to 1)', PASS_PERCENT, config(h));
+			await h.type('At most (passes)', PRACTICE_PASSES, config(h));
+		},
+	},
+	{
+		title: 'Add the Ready message',
+		text: 'Click Add Block, name it Ready and drag it to the right of the A end. Click + Add Trial Types, tick Ready and click Add. Set Randomization to Fixed Order. Connect the A end to Ready.',
+		shot: 'ready',
+		do: async (h) => {
+			await messageBlock(h, 'Ready');
+			await connect(h, 'Repeat Section End', 'Ready');
+		},
+	},
+	{
+		title: 'Add the Main block',
+		text: `Click Add Block, name it Main and drag it to the start of the third row. Set Block Type to Basic RT, add the four Flanker trial types, set each Count to ${MAIN_EACH} and Max repeat in a row to ${MAIN_MAX_REPEAT}. The panel reads ${trials.Main} trials per session. Connect Ready to Main.`,
+		shot: 'main',
+		do: async (h) => {
+			await addBlock(h, 'Main', 'Basic RT', ARROW_TYPES);
+			await setCounts(h, 'Flanker', ARROW_TYPES, MAIN_EACH);
+			await h.type('Max repeat in a row', MAIN_MAX_REPEAT, config(h));
+			await config(h).getByText(`${trials.Main} trials per session`).waitFor();
+			await connect(h, 'Ready', 'Main');
+		},
+	},
+	{
+		title: 'Add the End message',
+		text: 'Click Add Block, name it End and drag it between Main and Stop. Add the End trial type and set Randomization to Fixed Order. Connect Main to End, and End to Stop. Click Fit View (the last button at the bottom left of the canvas) to see the whole sequence. No problem box shows, so the sequence will play.',
+		shot: 'sequence',
+		do: async (h) => {
+			await messageBlock(h, 'End');
+			await connect(h, 'Main', 'End');
+			await connect(h, 'End', 'Stop');
+			await h.page.getByRole('button', { name: 'Fit View' }).click();
+			await h.page.getByRole('list', { name: 'Sequence problems' }).waitFor({ state: 'detached' });
+		},
+	},
+	{
+		title: 'Export the task',
+		text: `Click Done, then Export. The builder saves ${file}, the config file Unity and the JS player load.`,
+		shot: 'export',
+		do: async (h) => {
+			await h.click('Done');
+			await h.exportFile();
+			await h.page.getByText('Exported.').waitFor();
 		},
 	},
 ];
