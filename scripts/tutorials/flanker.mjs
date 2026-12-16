@@ -192,7 +192,7 @@ export const steps = [
 	},
 	{
 		title: 'Add the other three arrows',
-		text: `For each of these, click Add Resource at the bottom of the list, then fill in the name, text and correct response the same way: ${list(ARROWS.slice(1).map((a) => `${a.name}, ${a.text}, ${a.response}`))}.`,
+		text: `For each of these, click Add Resource at the bottom of the list, then fill in its name, text and correct response the same way. ${ARROWS.slice(1).map((a) => `${a.name}: text ${a.text}, correct response ${a.response}.`).join(' ')}`,
 		shot: 'all-arrows',
 		do: async (h) => {
 			for (const a of ARROWS.slice(1)) await addTextResource(h, a);
@@ -243,7 +243,7 @@ export const steps = [
 		text:
 			(i === 0 ? 'Click Done, then Go under Input Manager. ' : '') +
 			`Click Add Input. In Button Label Text, type ${input.label}. In Response Key, type ${input.key}, which matches the arrows' correct responses. Set Active Slot to ${input.slot}` +
-			(i === 0 ? ', the bottom of the left column, under the participant’s left thumb.' : ', the bottom of the right column.'),
+			(i === 0 ? ", the bottom of the left column, under the participant's left thumb." : ', the bottom of the right column.'),
 		shot: `input-${input.key}`,
 		do: async (h) => {
 			if (i === 0) {
@@ -364,7 +364,7 @@ export const steps = [
 	},
 	{
 		title: 'Repeat the practice until it is passed',
-		text: `Click the A end. Set Repeat to Until a condition holds, Measure to Percent correct and Is to at least. In Value, type ${PASS_PERCENT}: the field says 0 to 1, but the engine compares it with percent correct from 0 to 100, so 0.75 would pass almost anyone. In At most (passes), type ${PRACTICE_PASSES}. The practice now runs again while fewer than ${PASS_PERCENT}% of answers are right, ${PRACTICE_PASSES} times at most.`,
+		text: `Click the A end. Set Repeat to Until a condition holds, Measure to Percent correct and Is to at least. In Value, type ${PASS_PERCENT}: the field says 0 to 1, but the engine compares it with percent correct from 0 to 100, so 0.75 would pass almost anyone. In At most (passes), type ${PRACTICE_PASSES}. The practice now repeats while fewer than ${PASS_PERCENT}% of answers are right, and runs ${PRACTICE_PASSES} times at most.`,
 		shot: 'repeat-until',
 		do: async (h) => {
 			await node(h, 'Repeat Section End').click();

@@ -198,20 +198,18 @@ function helpers(page, stage) {
  * varies reaches the file; each is rewritten in the saved task, and the builder reloads it before Export.
  */
 async function normalise(page) {
-  const refused = await page.evaluate((KEY) => {
+  await page.evaluate((KEY) => {
     const t = JSON.parse(localStorage.getItem(KEY));
     // m_sButtonID: Add Input gives each input a random id (crypto.randomUUID); the file writes it as the button's id.
     t.inputs.forEach((input, i) => { input.id = `00000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`; });
     // m_listTrialIndexList: Add Block gives each block a random seed (Math.random), which shuffles its written trial orders.
     t.blocks.forEach((b, i) => { if (b.block) b.block.seed = 1000 + i; });
     localStorage.setItem(KEY, JSON.stringify(t));
-    return null;
   }, 'merit-builder/task');
   await page.reload();
   await page.waitForLoadState('networkidle');
   // The builder must have opened the rewritten save, not set it aside as damaged and started a new task.
   if (await page.getByText('could not be opened').count()) throw new Error('the builder refused the normalised save');
-  return refused;
 }
 const centre = (b) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
 
