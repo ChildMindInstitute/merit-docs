@@ -195,6 +195,8 @@ Results, the host protocol and frame timing are on [Player output](../player-out
 | `New Task Data` inside any text | File splits in the wrong place |
 | A block's trial config holder points at a copy of a template, not the library's own rid | Plays, but the next template delete in the Unity editor strips the holder: `Task2dValidations.DeleteTrialTemplate` matches by object identity (`Task2dValidations.cs:373-416`) |
 | `m_sSetName` on a holder is not the Trial Type Group's name | Plays (the player never reads it), but renaming the group in the Unity editor no longer updates the holder (`Task2dValidations.RenameTrialTemplateSet`, `Task2dValidations.cs:171-190`) |
+| A Mask resource's `m_iLayer`, any value | No effect at play: nothing reads it (`MaskRes.GetLayer` has no caller). The draw order is the **trial object's** `m_iLayer`, used raw as the canvas `sortingOrder` with no clamp (`TrialObjectControllerBase.cs:404`) |
+| A layer outside 0 to 10, on a Mask resource or a trial object | Loads and plays: the 0 to 10 bound is the editor's input check only (`MaskRes.cs:55-71`; `TrialObjectVariables.cs:131,300-317`), never applied when a file is loaded. A trial object's out-of-range layer is used as given |
 
 ## 7. Testing builder output in Unity (Mac, editor 6000.3.8f1 installed; project pins 6000.3.13f1)
 
