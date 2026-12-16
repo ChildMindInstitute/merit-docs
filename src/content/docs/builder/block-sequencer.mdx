@@ -29,6 +29,8 @@ LSL nodes are not a priority for the first builder.
 
 Built: the palette (Block, Branch, Repeat Section Start with its End, Check, Stop), the graph on React Flow, and the Block Configuration panel. A block's **Trial Sequencer** lists its trial types with a count each, **Add Trial Types** offers the trial types of the block's type, and **Randomization** is *Max Repeat Random* (Number of orders, Max repeat in a row, Reshuffle orders) or *Fixed Order*. The panel shows the trials per session; see [Block](../../concepts/block/#how-its-trials-are-written) for what is written.
 
-Problems are listed over the canvas by node name, among them a block that plays no trials (no trial types, every count 0, or a max repeat that cannot be met). A branch or a repeat-until node with no condition cannot be exported: the engine hangs on one.
+A repeat-until loop (*Until a condition holds*) always has a ceiling, **At most (passes)**, 10 when the mode is chosen and at least 2. This is Unity's own rule made visible: at the end of each pass the engine counts the pass first and leaves the loop once the count is reached, and reads the condition only while passes remain (`BlockControllerRepeatEnd.cs`, `MoveToNextBlock`). A count left at 1 would end the loop after its first pass whatever the condition says, so the builder writes the count explicitly and refuses one below 2.
+
+Problems are listed over the canvas by node name, among them a block that plays no trials (no trial types, every count 0, or a max repeat that cannot be met). A branch or a repeat-until node with no condition cannot be exported: the engine hangs on one. Nor can anything the builder cannot write faithfully (a template or block of a type it cannot make yet, an empty or out-of-range number): the export names each reason instead of dropping it.
 
 Not built yet: CSV upload, LSL nodes, Preview.
