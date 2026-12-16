@@ -21,11 +21,15 @@ array of number · **required** · default `[0,1]`
 
 Editor-UI-only valid range [min,max] (ms) for this object's Onset, recomputed by TrialObjectValidations.SetValidOnsetBounds as the running schedule changes; NOT itself a gameplay/timing value.
 
+
+
 ### `m_sTrialName`
 
 string · **required**
 
 Name of the owning Trial Type, kept in sync so the validation system can detect a trial object that has drifted out of its set.
+
+
 
 ### `m_fOnset`
 
@@ -33,11 +37,15 @@ number · **required** · default `0`
 
 Onset (ms), sequential-validator computed.
 
+
+
 ### `m_durationStyle`
 
 integer · **required** · default `1` · allowed: `0` Self_Paced, `1` Fixed
 
 Fixed or Self_Paced.
+
+
 
 ### `m_fDuration`
 
@@ -45,11 +53,15 @@ number · **required** · default `600`
 
 Duration (ms) of the visual stimulus/response window.
 
+
+
 ### `m_fOpacity`
 
 number · **required** · default `1`
 
 Opacity (0-1, normalized).
+
+
 
 ### `m_iLayer`
 
@@ -57,11 +69,15 @@ integer · **required** · default `1`
 
 UI sorting layer.
 
+
+
 ### `m_fAudioOnSet`
 
 number · **required** · default `0`
 
 Onset (ms) of the associated audio clip, independent of the visual Onset.
+
+
 
 ### `m_fAudioDuration`
 
@@ -69,11 +85,15 @@ number · **required** · default `600`
 
 Duration (ms) the audio clip plays.
 
+
+
 ### `m_sResponseKeyOverride`
 
 string · **required**
 
 Optional correct-response key override.
+
+
 
 ### `m_sConnectedResourceName`
 
@@ -83,11 +103,15 @@ Name of the Compound Object Resource bound to this trial object (string match).
 
 Note: No field initializer; see FixationVar note.
 
+
+
 ### `m_storedSelectedResources`
 
 [SelectSingleResource](../select-single-resource/) · **required**
 
 Quick-mapping candidate Compound resource name(s). Declared near the bottom of the file (after the Connected Resource region), which is why it serializes LAST on this class even though the analogous field is declared FIRST on FixationVar/CriticalStimVar/InstructionsVar - serialization strictly follows field declaration order per class.
+
+
 
 ## Used by
 

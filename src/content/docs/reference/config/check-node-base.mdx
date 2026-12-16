@@ -29,6 +29,8 @@ Note: inherited base field, serializes before this class's own fields
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a GridObjectData subclass.
 
+
+
 ### `m_sName`
 
 string · **required**
@@ -36,6 +38,8 @@ string · **required**
 Inherited from BlockNode (AbstractBase/BlockNode.cs:20): designer id/display name, also used at runtime to help resolve the next-block reference (BlockControllerBase2d.cs:171).
 
 Note: inherited base field
+
+
 
 ### `m_checkNodeOption`
 
@@ -47,6 +51,8 @@ Note: CheckNodeBase.cs:19
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a CheckNodeOptions subclass.
 
+
+
 ### `m_blockNodeConnected`
 
 [Reference pointer](../rid-pointer/) · **required**
@@ -56,6 +62,8 @@ The single outgoing edge taken once the check passes (there is no 'fail' branch 
 Note: CheckNodeBase.cs:23
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a BlockNode subclass.
+
+
 
 ## Used by
 

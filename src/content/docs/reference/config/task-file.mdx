@@ -29,6 +29,8 @@ string · **required**
 
 The task's name; used as the save/load key for this ConfigData instance in Builder and Player.
 
+
+
 ### `m_iTaskIndex`
 
 integer · **required** · default `0`
@@ -37,17 +39,23 @@ Task index. Comment on the field explicitly says 'NOTE: To be removed'.
 
 Note: marked 'to be removed' in a field comment and in SetTaskIndex's comment
 
+
+
 ### `m_taskTypeCurrent`
 
 integer · **required** · default `0` · allowed: `0` None, `1` VMITrains, `2` NVLDPurseRotor, `3` VMIPurseRotor, `4` BaseFlanker, `5` Arbitrary2dTask, `6` Task2d
 
 Which TaskType is active for this config; used by ConfigData.ActiveTask to pull the right Task out of m_TaskData.
 
+
+
 ### `m_bIsGroundActive`
 
 boolean · **required** · default `true`
 
 Whether the 3d Terrain 'ground map' is active in the scene.
+
+
 
 ### `m_listTerrainData`
 
@@ -57,17 +65,23 @@ Legacy list of generated 3d Terrain objects (positions/material) for the ground 
 
 Note: class doc comment says this feature 'is no longer used'; marked 'to be removed' in ConfigData's own field comment and constructor
 
+
+
 ### `m_listObjectData`
 
 array of [ObjectData](../object-data/) · **required** · default `[]`
 
 Non-task scene objects (e.g. decorative trees/rocks, occlusion objects) shared across all trials of a 3d task; name/position/rotation per object.
 
+
+
 ### `m_skyLightData`
 
 [SkyLightData](../sky-light-data/) · **required**
 
 Skybox/fog/directional-light settings used to regenerate the 3d scene's lighting.
+
+
 
 ### `m_groundType`
 
@@ -77,11 +91,15 @@ Which ground 'map' texture set to use for the 3d Builder's terrain. Field commen
 
 Note: field comment says not truly implemented yet
 
+
+
 ### `m_TaskData`
 
 [TaskData](../task-data/) · **required**
 
 Holds the one active Task (one of the typed slots declared across TaskData's partial-class files) for this config.
+
+
 
 ### `m_bIs2dTask`
 
@@ -89,14 +107,20 @@ boolean · **required** · default `false`
 
 Whether the task stored in m_TaskData is a 2d task (Task2d/Arbitrary2d) rather than a 3d task. Set by 2d task managers via SetTask2d; otherwise defaults false.
 
+
+
 ### `m_meritSettings`
 
 [MERITSettings](../meritsettings/) · **required**
 
 General, task-independent player/runtime settings (frame rate, orientation, etc.).
 
+
+
 ### `references`
 
 [References block](../references/) · **required**
+
+
 
 

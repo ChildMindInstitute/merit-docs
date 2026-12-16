@@ -25,11 +25,15 @@ string · **required**
 
 Inherited from Trial (base class, serialized first). Holds the Trial Type's own display name; kept in sync with TrialTemplateRoot.Name via the Trial.TrialName setter.
 
+
+
 ### `m_trialTemplate`
 
 integer · **required** · default `7` · allowed: `0` None, `1` Trial3d, `2` BasicRT, `3` BasicCompound, `4` CuedCompoundRT, `5` MaskedCompoundRT, `6` ComplexCompoundRT, `7` CueDualMaskRT, `8` Instructions, `9` Continous
 
 Always TrialTemplates.CueDualMaskRT (7). Declared before the trial-object fields.
+
+
 
 ### `m_fixationVariables`
 
@@ -37,11 +41,15 @@ Always TrialTemplates.CueDualMaskRT (7). Declared before the trial-object fields
 
 The 'Fixation' trial object.
 
+
+
 ### `m_moveToNextNode`
 
 [TrialNodeMoveToNext](../trial-node-move-to-next/) · **required**
 
 Transition after Fixation.
+
+
 
 ### `m_cueVar`
 
@@ -49,11 +57,15 @@ Transition after Fixation.
 
 The 'Cue' trial object (again a MaskTrialObjectVar instance, not a distinct type).
 
+
+
 ### `m_moveToNextNode2`
 
 [TrialNodeMoveToNext](../trial-node-move-to-next/) · **required**
 
 Transition after Cue.
+
+
 
 ### `m_compoundObjectVar`
 
@@ -61,17 +73,23 @@ Transition after Cue.
 
 The 'Compound Critical Stimulus' trial object.
 
+
+
 ### `m_moveToNextNode3`
 
 [TrialNodeMoveToNext](../trial-node-move-to-next/) · **required**
 
 Transition after the compound critical stimulus.
 
+
+
 ### `m_maskVar`
 
 [MaskTrialObjectVar](../mask-trial-object-var/) · **required**
 
 First 'Mask' trial object.
+
+
 
 ### `m_moveToNextNode4`
 
@@ -81,17 +99,23 @@ Transition between the two masks.
 
 Note: The property setter GetTrialObjectVariables.set (line 158-176) has a copy-paste bug: it assigns value[7] into m_moveToNextNode3 a second time instead of into m_moveToNextNode4 (line 172), so round-tripping through that setter silently drops edits to this field's clone. The getter/serialization path is unaffected.
 
+
+
 ### `m_maskVar2`
 
 [MaskTrialObjectVar](../mask-trial-object-var/) · **required**
 
 Second 'Mask' trial object (this template is the only one with two masks).
 
+
+
 ### `m_trialNodeEndTrial`
 
 [TrialNodeEndTrial](../trial-node-end-trial/) · **required**
 
 Terminal trial-object.
+
+
 
 ## Used by
 

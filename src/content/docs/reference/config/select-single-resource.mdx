@@ -21,6 +21,8 @@ array of string · **required** · default `[""]`
 
 Candidate resource names for this slot (quick-mapping input) or a single blank entry on a finished Trial Type.
 
+
+
 ### `m_resourceSetType`
 
 integer · **required** · default `0` · allowed: `0` Instructions, `1` Fixation, `2` CriticalStim, `3` CompoundObject, `4` Mask, `5` BasicImage, `6` BasicAudio, `7` None
@@ -28,6 +30,8 @@ integer · **required** · default `0` · allowed: `0` Instructions, `1` Fixatio
 Which Resource category this slot accepts (Fixation/CriticalStim/CompoundObject/Mask/Instructions/...). Owned by the Resources group (declared in ResourceSets/ResourceRoot/Utilities/ResourceSetUtilites.cs); included here only because this field uses it.
 
 Note: No parameterless constructor exists on SelectSingleResource (only SelectSingleResource(ResourceSetType)); this field has no field initializer either, so its value is only ever set via that constructor at object-creation time, not via a JSON default.
+
+
 
 ## Used by
 

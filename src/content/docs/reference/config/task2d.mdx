@@ -23,6 +23,8 @@ Inherited from Task; unused by Task2d's own logic but still always serialized.
 
 Note: inherited field
 
+
+
 ### `TaskTargetData`
 
 [TargetData](../target-data/) · **required**
@@ -30,6 +32,8 @@ Note: inherited field
 Inherited from Task; set to the hard-coded m_targetData ('2dTaskPrefab') by CreateTargetData().
 
 Note: inherited field
+
+
 
 ### `m_bIsInitializedAndSet`
 
@@ -39,11 +43,15 @@ Inherited from Task.
 
 Note: inherited field
 
+
+
 ### `m_listResourceSets`
 
 array of [ResourceSet](../resource-set/) · **required** · default `[]`
 
 All Resource Sets (designer term 'Resource Set') available to this task's trial objects.
+
+
 
 ### `m_listBlocks`
 
@@ -53,6 +61,8 @@ The graph of Blocks that sequences this task (designer term 'Block'/'Block Seque
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a BlockNode subclass.
 
+
+
 ### `m_basicInputManager`
 
 [BasicInputManager](../basic-input-manager/) · **required**
@@ -61,11 +71,15 @@ All button inputs ('Input Manager' in the designer UI) for this task. Field comm
 
 Note: field comment flags this as a placeholder design
 
+
+
 ### `m_listTrialLibrary`
 
 array of [TrialTemplateSet](../trial-template-set/) · **required** · default `[]`
 
 The task's library of Trial Templates (designer term 'Trial Template').
+
+
 
 ### `m_listPaletteMap`
 
@@ -74,6 +88,8 @@ array of [PaletteMap](../palette-map/) · **required** · default `[]`
 Palette holders meant to make constructing/creating 2d levels easier (per field comment).
 
 Note: never observed in any of the 20 real sample configs - appears to be an unused/very new feature, see open_questions
+
+
 
 ## Used by
 

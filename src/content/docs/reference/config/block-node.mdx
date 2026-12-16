@@ -25,6 +25,8 @@ Note: protected, set via constructor/SetGridData; declared type is a single conc
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a GridObjectData subclass.
 
+
+
 ### `m_sName`
 
 string · **required**
@@ -32,3 +34,5 @@ string · **required**
 Designer-facing id/display name for this block node (GetBlockIdName). Used at runtime as the human-readable key for matching a BlockNode reference to its BlockControllerBase2d (BlockControllerBase2d.cs:171, matched by GetBlockIdName as a sanity check before falling back to reference equality).
 
 Note: misleadingly generic name 'm_sName' for what is really a unique block id used for lookups.
+
+

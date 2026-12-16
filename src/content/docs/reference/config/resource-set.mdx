@@ -23,11 +23,15 @@ Unique name of this Resource Set.
 
 Note: public field named like a getter ('getName'), not a property
 
+
+
 ### `m_resourceType`
 
 integer · **required** · default `0` · allowed: `0` Instructions, `1` Fixation, `2` CriticalStim, `3` CompoundObject, `4` Mask, `5` BasicImage, `6` BasicAudio, `7` None
 
 The ResourceSetType all Resources (ResourceRoot entries) in this set must share.
+
+
 
 ### `m_listResourceSetRoots`
 
@@ -35,11 +39,15 @@ array of [ResourceRoot](../resource-root/) · **required** · default `[]`
 
 The set's individual Resources. Owned by the 'resources' group - see ref_families for where the actual [SerializeReference] polymorphism (ResourceRoot's 4 named fields, common base SingleResourceBase) lives.
 
+
+
 ### `m_sType`
 
 string · **required**
 
 Display name of the resource type, looked up from ResourceSetUtilites.GetResourceSetTypeStrings by m_resourceType.
+
+
 
 ## Used by
 

@@ -31,6 +31,17 @@ New Task Data
 Loaders split on `New Task Data` **anywhere** in the file. A text field containing that phrase (a task name, an instruction, a button label) corrupts the task on load. The builder refuses the phrase in every text field.
 :::
 
+## What the player checks before parsing
+
+The app's player reads the raw text before it parses any JSON, and rejects the file unless:
+
+- the text contains the **name of every top-level field**, and
+- the `m_task2d` section contains the **name of every field of the 2D task class and its base class** (one exemption).
+
+So a writer emits those fields even when they hold their defaults. Below that level nothing is checked and a missing field takes its default.
+
+The player also finds the task type by reading the digits between `m_taskTypeCurrent` and the next comma. A writer therefore **keeps Unity's field order** and never writes `m_taskTypeCurrent` as the last key of its object, where no comma follows.
+
 ## 2. Polymorphic objects live in `references`
 
 Unity writes the file with its own serializer, so:
@@ -76,6 +87,6 @@ It is the **older deployed shape**, not `main`'s. It will be replaced by the sam
 
 Start at [Task file](config/task-file/), the object after the header line, and follow the type links down. Every type has its own page and every field its own anchor, so you can link straight to a field. The pages are generated from `schema/merit-config.schema.json`.
 
-:::caution[Placeholder schema]
-The schema behind these pages is a placeholder shaped from the designs and the old builder's export. The schema read from the Unity codebase replaces it.
+:::note[Where the schema comes from]
+The schema is read from the Unity code on `main` (`7af4d43e`) and checked against 20 real config files. Field descriptions come from the code and its comments and have not yet been reviewed by the MERIT developers, so every page is marked Draft. See [Designer terms and Unity names](unity-mapping/) for how the designs' words map to classes, and [Format drift](format-drift/) for how real files differ from `main`.
 :::

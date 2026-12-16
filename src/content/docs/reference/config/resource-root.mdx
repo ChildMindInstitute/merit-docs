@@ -25,6 +25,8 @@ Note: Declared in MaskResource.cs, a second partial-class file.
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a MaskRes subclass.
 
+
+
 ### `m_baseImage`
 
 [Reference pointer](../rid-pointer/) · **required**
@@ -34,6 +36,8 @@ Populated only when currentResourceSetType is BasicImage.
 Note: Declared in MaskResource.cs.
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a BasicImage subclass.
+
+
 
 ### `m_bBasicAudio`
 
@@ -45,11 +49,15 @@ Note: Declared in MaskResource.cs.
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a BasicAudio subclass.
 
+
+
 ### `currentResourceSetType`
 
 integer · **required** · default `0` · allowed: `0` Instructions, `1` Fixation, `2` CriticalStim, `3` CompoundObject, `4` Mask, `5` BasicImage, `6` BasicAudio, `7` None
 
 Which of the fields above (plus instructionsRes/fixationRes/criticalRes/compoundRes) is the 'live' one for this root; set by the constructor ResourceRoot(ResourceSetType).
+
+
 
 ### `instructionsRes`
 
@@ -59,6 +67,8 @@ Populated only when currentResourceSetType is Instructions.
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a InstructionsRes subclass.
 
+
+
 ### `fixationRes`
 
 [Reference pointer](../rid-pointer/) · **required**
@@ -66,6 +76,8 @@ Polymorphic: a `{rid}` pointer into `references`; the target must be a Instructi
 Populated only when currentResourceSetType is Fixation.
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a FixationRes subclass.
+
+
 
 ### `criticalRes`
 
@@ -75,6 +87,8 @@ Populated only when currentResourceSetType is CriticalStim.
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a CriticalStimRes subclass.
 
+
+
 ### `compoundRes`
 
 [Reference pointer](../rid-pointer/) · **required**
@@ -82,6 +96,8 @@ Polymorphic: a `{rid}` pointer into `references`; the target must be a CriticalS
 Populated only when currentResourceSetType is CompoundObject.
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a CompoundObjectRes subclass.
+
+
 
 ## Used by
 

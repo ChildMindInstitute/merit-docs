@@ -25,11 +25,15 @@ string · **required**
 
 Inherited from Trial (base class, serialized first). Holds the Trial Type's own display name; kept in sync with TrialTemplateRoot.Name via the Trial.TrialName setter.
 
+
+
 ### `m_fixationVariables`
 
 [FixationVar](../fixation-var/) · **required**
 
 The 'Fixation' trial object.
+
+
 
 ### `m_moveToNextNode`
 
@@ -37,11 +41,15 @@ The 'Fixation' trial object.
 
 Transition after Fixation.
 
+
+
 ### `m_compoundObjectVar`
 
 [CompoundObjectVar](../compound-object-var/) · **required**
 
 The 'Compound Critical Stimulus' trial object.
+
+
 
 ### `m_moveToNextNode2`
 
@@ -49,11 +57,15 @@ The 'Compound Critical Stimulus' trial object.
 
 Transition after the compound critical stimulus.
 
+
+
 ### `m_maskVar`
 
 [MaskTrialObjectVar](../mask-trial-object-var/) · **required**
 
 The 'Mask' trial object that follows the critical stimulus.
+
+
 
 ### `m_trialNodeEndTrial`
 
@@ -61,11 +73,15 @@ The 'Mask' trial object that follows the critical stimulus.
 
 Terminal trial-object.
 
+
+
 ### `m_trialTemplate`
 
 integer · **required** · default `5` · allowed: `0` None, `1` Trial3d, `2` BasicRT, `3` BasicCompound, `4` CuedCompoundRT, `5` MaskedCompoundRT, `6` ComplexCompoundRT, `7` CueDualMaskRT, `8` Instructions, `9` Continous
 
 Always TrialTemplates.MaskedCompoundRT (5). Declared at line 113, after the trial-object fields (serializes last).
+
+
 
 ## Used by
 

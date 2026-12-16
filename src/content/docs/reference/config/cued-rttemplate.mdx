@@ -25,11 +25,15 @@ string · **required**
 
 Inherited from Trial (base class, serialized first). Holds the Trial Type's own display name; kept in sync with TrialTemplateRoot.Name via the Trial.TrialName setter.
 
+
+
 ### `m_fixationVariables`
 
 [FixationVar](../fixation-var/) · **required**
 
 The 'Fixation' trial object.
+
+
 
 ### `m_moveToNextNode`
 
@@ -37,11 +41,15 @@ The 'Fixation' trial object.
 
 Transition after Fixation.
 
+
+
 ### `m_maskVar`
 
 [MaskTrialObjectVar](../mask-trial-object-var/) · **required**
 
 Functions as the 'Cue' for this template (enum name CuedCompoundRT, GetTrialTemplateNames = 'Fixation + Cue + Compound Critical Stimulus') even though both the field name and the C# type are Mask/MaskTrialObjectVar - there is no separate Cue field or class here.
+
+
 
 ### `m_moveToNextNode2`
 
@@ -49,11 +57,15 @@ Functions as the 'Cue' for this template (enum name CuedCompoundRT, GetTrialTemp
 
 Transition after the cue.
 
+
+
 ### `m_compoundObjectVar`
 
 [CompoundObjectVar](../compound-object-var/) · **required**
 
 The 'Compound Critical Stimulus' trial object.
+
+
 
 ### `m_trialNodeEndTrial`
 
@@ -61,11 +73,15 @@ The 'Compound Critical Stimulus' trial object.
 
 Terminal trial-object.
 
+
+
 ### `m_trialTemplate`
 
 integer · **required** · default `4` · allowed: `0` None, `1` Trial3d, `2` BasicRT, `3` BasicCompound, `4` CuedCompoundRT, `5` MaskedCompoundRT, `6` ComplexCompoundRT, `7` CueDualMaskRT, `8` Instructions, `9` Continous
 
 Always TrialTemplates.CuedCompoundRT (4). Declared at line 138, after all the trial-object fields and the GetTrialObjectVariables property, so it serializes LAST (field declaration order still governs even though the property block is interleaved).
+
+
 
 ## Used by
 

@@ -21,6 +21,8 @@ string · **required** · default `""`
 
 Designer-facing unique name of this resource within its ResourceSet; used by CSV upload matching (m_sConnectedResourceName on Trial Object Variables) and shown in the 2d Editor.
 
+
+
 ### `m_bIsFromWeb`
 
 boolean · **required** · default `false`
@@ -28,6 +30,8 @@ boolean · **required** · default `false`
 Set true once Download() successfully fetches and decodes a sprite from a URL; used as a load-state flag, not configuration.
 
 Note: Runtime/load-state flag saved into config rather than being purely transient; always true in samples that have an image.
+
+
 
 ### `m_Sprite`
 
@@ -37,11 +41,15 @@ Cached decoded sprite for the resource's image. Sprite is a UnityEngine.Object, 
 
 Note: UnityEngine.Object reference; instanceID is not portable/resolvable from a saved config file. Not usable media data for a web player.
 
+
+
 ### `m_imageWidth`
 
 integer · **required** · default `0`
 
 Pixel width of the source image, used for aspect-ratio bookkeeping (HasImageDimensions/ImageAspectRatio).
+
+
 
 ### `m_imageHeight`
 
@@ -49,17 +57,23 @@ integer · **required** · default `0`
 
 Pixel height of the source image, used for aspect-ratio bookkeeping.
 
+
+
 ### `m_fHeight`
 
 number · **required** · default `0`
 
 Original sprite height in pixels, set when the sprite is created/downloaded; used by the MERIT Editor (LinkToImage.cs) to preview/resize without mutating the base image.
 
+
+
 ### `m_fWidth`
 
 number · **required** · default `0`
 
 Original sprite width in pixels; see m_fHeight.
+
+
 
 ### `m_bUseModifiedSprite`
 
@@ -69,6 +83,8 @@ When true, GetSprite returns the text-reconstructed sprite (m_spriteModified on 
 
 Note: State flag tied to the Custom Text Editor feature, stored even on SingleResourceBase (base class) though only meaningful for CustomTextResource subclasses.
 
+
+
 ### `m_textContent`
 
 [RichTextContentData](../rich-text-content-data/) · **required**
@@ -77,6 +93,8 @@ Authored rich-text content (literal TMP text, font size, alignment, color) overl
 
 Note: Not observed in any sample even though 5 of the 7 concrete resource types inherit it; EnsureTextContent() is only called when a designer opens the Text Editor UI for that resource.
 
+
+
 ### `m_spriteModified`
 
 [Unity object reference](../unity-object-ref/) · **required**
@@ -84,3 +102,5 @@ Note: Not observed in any sample even though 5 of the 7 concrete resource types 
 Cached reconstructed sprite (source image + rendered text). Sprite is a UnityEngine.Object; serializes only as a meaningless `{instanceID:N}.`
 
 Note: UnityEngine.Object reference, not portable media data.
+
+

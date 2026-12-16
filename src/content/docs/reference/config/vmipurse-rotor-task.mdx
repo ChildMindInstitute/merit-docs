@@ -21,6 +21,8 @@ Defined at `Assets/Core/MERIT/SharedCore/Scripts/Tasks/3d/VMIPursuitRotor/VMIPur
 
 Path points + path type used for 3d tasks whose target object follows a path (e.g. VMI-Trains).
 
+
+
 ### `TaskTargetData`
 
 [TargetData](../target-data/) · **required**
@@ -29,11 +31,15 @@ Name/position/rotation of this task's primary target object, set by CreateTarget
 
 Note: public field, not [SerializeField], but still serialized because JsonUtility serializes all public fields by default
 
+
+
 ### `m_bIsInitializedAndSet`
 
 boolean · **required** · default `false`
 
 Whether SetTaskObjectVariables()/ChangeInitilizationState() has run for this task instance yet.
+
+
 
 ### `m_taskType`
 
@@ -41,11 +47,15 @@ integer · **required** · default `3` · allowed: `0` None, `1` VMITrains, `2` 
 
 Note: legacy/3d; fixed to TaskType.VMIPurseRotor
 
+
+
 ### `radius`
 
 [Vector3](../vector3/) · **required**
 
 Note: legacy/3d
+
+
 
 ### `isCirclePath`
 
@@ -53,11 +63,15 @@ boolean · **required** · default `false`
 
 Note: legacy/3d
 
+
+
 ### `degreesPerSecond`
 
 number · **required** · default `5`
 
 Note: legacy/3d
+
+
 
 ### `speedIncreaeValue`
 
@@ -65,14 +79,20 @@ number · **required** · default `0`
 
 Note: legacy/3d; note misspelling 'Increae' in the field name
 
+
+
 ### `targetPhaseOffset`
 
 number · **required** · default `0`
 
 Note: legacy/3d
 
+
+
 ### `speedMode`
 
 object or integer or array · **required**
 
 Note: legacy/3d; enum not recursed/recorded (owned by the 3d-legacy task's own group if any)
+
+

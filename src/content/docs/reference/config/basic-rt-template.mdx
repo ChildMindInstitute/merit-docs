@@ -25,11 +25,15 @@ string · **required**
 
 Inherited from Trial (base class, serialized first). Holds the Trial Type's own display name; kept in sync with TrialTemplateRoot.Name via the Trial.TrialName setter.
 
+
+
 ### `m_fixationVariables`
 
 [FixationVar](../fixation-var/) · **required**
 
 The 'Fixation' trial object, always first/onset-locked to 0.
+
+
 
 ### `m_moveToNextNode`
 
@@ -37,11 +41,15 @@ The 'Fixation' trial object, always first/onset-locked to 0.
 
 Zero-duration transition marker between Fixation and Critical Stimulus; carries no resource.
 
+
+
 ### `m_criticalStimVariables`
 
 [CriticalStimVar](../critical-stim-var/) · **required**
 
 The 'Critical Stimulus' trial object: the correct-response stimulus for this Basic RT trial.
+
+
 
 ### `m_endTrialNode`
 
@@ -49,11 +57,15 @@ The 'Critical Stimulus' trial object: the correct-response stimulus for this Bas
 
 Terminal trial-object marking the end of the trial timeline.
 
+
+
 ### `m_trialTemplate`
 
 integer · **required** · default `2` · allowed: `0` None, `1` Trial3d, `2` BasicRT, `3` BasicCompound, `4` CuedCompoundRT, `5` MaskedCompoundRT, `6` ComplexCompoundRT, `7` CueDualMaskRT, `8` Instructions, `9` Continous
 
 Always TrialTemplates.BasicRT (2) for instances of this class; mirrors the enum used to select this field inside the owning TrialTemplateRoot.
+
+
 
 ## Used by
 

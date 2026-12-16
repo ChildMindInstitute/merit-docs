@@ -21,11 +21,15 @@ array of number · **required** · default `[0,1]`
 
 Editor-UI-only valid range [min,max] (ms) for this object's Onset, recomputed by TrialObjectValidations.SetValidOnsetBounds as the running schedule changes; NOT itself a gameplay/timing value.
 
+
+
 ### `m_sTrialName`
 
 string · **required**
 
 Name of the owning Trial Type, kept in sync so the validation system can detect a trial object that has drifted out of its set.
+
+
 
 ### `m_listSubBackGroundObjs`
 
@@ -33,11 +37,15 @@ array of object · **required** · default `[]`
 
 Background tile objects making up the continuous scene; element type not expanded in this group.
 
+Each item: SubBackGround: not yet described in this schema (continuous-task internals). Any object is accepted.
+
 ### `m_listSubColliders`
 
 array of object · **required** · default `[]`
 
 Collider tile objects; element type not expanded in this group.
+
+Each item: SubCollider: not yet described in this schema (continuous-task internals). Any object is accepted.
 
 ### `m_listSubNPCS`
 
@@ -45,11 +53,15 @@ array of object · **required** · default `[]`
 
 NPC objects; element type not expanded in this group.
 
+Each item: SubNPC: not yet described in this schema (continuous-task internals). Any object is accepted.
+
 ### `m_listSubPlayers`
 
 array of object · **required** · default `[]`
 
 Player objects; element type not expanded in this group.
+
+Each item: SubPlayer: not yet described in this schema (continuous-task internals). Any object is accepted.
 
 ### `m_listSubInstrcuts`
 
@@ -57,11 +69,15 @@ array of object · **required** · default `[]`
 
 In-scene instruction objects; element type not expanded in this group.
 
+Each item: SubInstructions: not yet described in this schema (continuous-task internals). Any object is accepted.
+
 ### `m_colCanvas`
 
 [Color](../color/) · **required**
 
 Background canvas color.
+
+
 
 ### `m_colBoxing`
 
@@ -69,11 +85,15 @@ Background canvas color.
 
 Letterbox/boxing color around the play area.
 
+
+
 ### `m_rawrTextureType`
 
 integer · **required** · default `1` · allowed: `0` Tablet, `1` Mobile, `2` Portrait_Tablet, `3` Portrait_Mobile
 
 Target device/orientation raw-texture preset (Tablet/Mobile/Portrait_Tablet/Portrait_Mobile).
+
+
 
 ### `m_continuousController`
 
@@ -83,11 +103,15 @@ Input modality for the continuous task (Touch/Gyro/TouchPad/Mouse).
 
 Note: Not observed in any of the 20 real sample configs despite being a plain [SerializeField] with no initializer gap.
 
+
+
 ### `m_fOnset`
 
 number · **required** · default `-1`
 
 Onset (ms); non-editable, forced to 0 (lines 108-122, same pattern as Fixation/Instructions).
+
+
 
 ### `m_durationStyle`
 
@@ -95,11 +119,15 @@ integer · **required** · default `1` · allowed: `0` Self_Paced, `1` Fixed
 
 Fixed or Self_Paced; non-editable here (lines 128-141).
 
+
+
 ### `m_fDuration`
 
 number · **required** · default `600000`
 
 Duration (ms) of the whole continuous task; default of 600000ms (10 minutes) is far larger than any discrete-trial default.
+
+
 
 ### `m_bEndTaskOnFail`
 
@@ -107,11 +135,15 @@ boolean · **required** · default `false`
 
 Whether a failure condition in the continuous task ends the whole task immediately.
 
+
+
 ### `m_fITI`
 
 number · **required** · default `0`
 
 Inter-Trial Interval (ms) added after this object; exposed via GetInterTrialInterval as seconds (value/1000).
+
+
 
 ### `m_fOpacity`
 
@@ -119,17 +151,23 @@ number · **required** · default `1`
 
 Opacity (0-1, normalized); non-editable here (forced via override, lines 204-225).
 
+
+
 ### `m_iLayer`
 
 integer · **required** · default `1`
 
 UI sorting layer; non-editable here.
 
+
+
 ### `m_sConnectedResourceName`
 
 string · **required**
 
 Resource name hook, defaulted to the literal string 'None' (unlike every other class in this group, which defaults to null/absent).
+
+
 
 ## Used by
 

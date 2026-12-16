@@ -90,7 +90,9 @@ function fieldList(obj, base) {
 				allowed(p) ? `allowed: ${allowed(p)}` : '',
 				p.deprecated ? '**deprecated**' : '',
 			].filter(Boolean);
-			return [`### \`${name}\``, '', facts.join(' · '), '', p.description ?? '', ''].join('\n');
+			// An array's element description says what each item is, or that items are not yet typed.
+			const itemsNote = p.items && !p.items.$ref && p.items.description ? `Each item: ${p.items.description}` : '';
+			return [`### \`${name}\``, '', facts.join(' · '), '', p.description ?? '', '', itemsNote, ''].join('\n');
 		})
 		.join('\n');
 }

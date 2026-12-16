@@ -21,6 +21,8 @@ Defined at `Assets/Core/MERIT/SharedCore/Scripts/Tasks/3d/VMITrains/VMITrainsTas
 
 Path points + path type used for 3d tasks whose target object follows a path (e.g. VMI-Trains).
 
+
+
 ### `TaskTargetData`
 
 [TargetData](../target-data/) · **required**
@@ -29,11 +31,15 @@ Name/position/rotation of this task's primary target object, set by CreateTarget
 
 Note: public field, not [SerializeField], but still serialized because JsonUtility serializes all public fields by default
 
+
+
 ### `m_bIsInitializedAndSet`
 
 boolean · **required** · default `false`
 
 Whether SetTaskObjectVariables()/ChangeInitilizationState() has run for this task instance yet.
+
+
 
 ### `m_trial`
 
@@ -41,11 +47,15 @@ object or integer or array · **required**
 
 Note: legacy/3d, not recursed
 
+
+
 ### `m_listTrials`
 
 array of object or integer or array · **required**
 
 Note: legacy/3d, not recursed
+
+Each item: Legacy 3D task data; not used by 2D tasks and not described further.
 
 ### `m_taskType`
 
@@ -53,11 +63,15 @@ integer · **required** · default `1` · allowed: `0` None, `1` VMITrains, `2` 
 
 Note: legacy/3d; fixed to TaskType.VMITrains
 
+
+
 ### `isTrainLightsOn`
 
 boolean · **required** · default `false`
 
 Note: legacy/3d; public (not [SerializeField]) but still serialized
+
+
 
 ## Used by
 

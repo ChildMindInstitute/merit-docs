@@ -21,11 +21,15 @@ array of number · **required** · default `[0,1]`
 
 Editor-UI-only valid range [min,max] (ms) for this object's Onset, recomputed by TrialObjectValidations.SetValidOnsetBounds as the running schedule changes; NOT itself a gameplay/timing value.
 
+
+
 ### `m_sTrialName`
 
 string · **required**
 
 Name of the owning Trial Type, kept in sync so the validation system can detect a trial object that has drifted out of its set.
+
+
 
 ### `m_fOnset`
 
@@ -33,8 +37,12 @@ number · **required** · default `0`
 
 Onset (ms), computed by the sequential-timing validator like any other trial object's onset.
 
+
+
 ### `m_fDuration`
 
 number · **required** · default `0`
 
 Duration (ms). Always 0 for TrialNodeMoveToNext; for TrialNodeEndTrial the validator pushes its Onset out to cover the preceding object's full extent but leaves Duration at 0 (TrialObjectValidations.cs:98-103).
+
+

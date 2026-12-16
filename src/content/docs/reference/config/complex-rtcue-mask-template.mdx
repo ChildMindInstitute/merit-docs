@@ -25,11 +25,15 @@ string · **required**
 
 Inherited from Trial (base class, serialized first). Holds the Trial Type's own display name; kept in sync with TrialTemplateRoot.Name via the Trial.TrialName setter.
 
+
+
 ### `m_trialTemplate`
 
 integer · **required** · default `6` · allowed: `0` None, `1` Trial3d, `2` BasicRT, `3` BasicCompound, `4` CuedCompoundRT, `5` MaskedCompoundRT, `6` ComplexCompoundRT, `7` CueDualMaskRT, `8` Instructions, `9` Continous
 
 Always TrialTemplates.ComplexCompoundRT (6). Declared earlier in the file than the trial-object fields below, so it is serialized before them (field declaration order, not alphabetical).
+
+
 
 ### `m_fixationVariables`
 
@@ -37,11 +41,15 @@ Always TrialTemplates.ComplexCompoundRT (6). Declared earlier in the file than t
 
 The 'Fixation' trial object.
 
+
+
 ### `m_moveToNextNode`
 
 [TrialNodeMoveToNext](../trial-node-move-to-next/) · **required**
 
 Transition after Fixation.
+
+
 
 ### `m_cueVar`
 
@@ -49,11 +57,15 @@ Transition after Fixation.
 
 The 'Cue' trial object. NOTE: there is no dedicated Cue class; this field is an instance of MaskTrialObjectVar (the same class used for Masks), distinguished only by field name/position and by the [NamedOrder] UI label, not by type.
 
+
+
 ### `m_moveToNextNode2`
 
 [TrialNodeMoveToNext](../trial-node-move-to-next/) · **required**
 
 Transition after Cue.
+
+
 
 ### `m_compoundObjectVar`
 
@@ -61,11 +73,15 @@ Transition after Cue.
 
 The 'Compound Critical Stimulus' trial object.
 
+
+
 ### `m_moveToNextNode3`
 
 [TrialNodeMoveToNext](../trial-node-move-to-next/) · **required**
 
 Transition after the compound critical stimulus.
+
+
 
 ### `m_maskVar`
 
@@ -73,11 +89,15 @@ Transition after the compound critical stimulus.
 
 The 'Mask' trial object that follows the critical stimulus.
 
+
+
 ### `m_trialNodeEndTrial`
 
 [TrialNodeEndTrial](../trial-node-end-trial/) · **required**
 
 Terminal trial-object.
+
+
 
 ## Used by
 

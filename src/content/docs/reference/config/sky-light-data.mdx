@@ -21,17 +21,23 @@ string · **required**
 
 Identifier name for this specific set of skybox/light settings.
 
+
+
 ### `m_fLightTemp`
 
 number · **required** · default `0`
 
 Color temperature of the primary directional light.
 
+
+
 ### `m_fLightIntensity`
 
 number · **required** · default `0`
 
 Intensity (brightness) of the primary directional light.
+
+
 
 ### `m_qLightRot`
 
@@ -41,11 +47,15 @@ Rotation of the primary directional light, used to control shadow direction.
 
 Note: no C# initializer, so the struct default is all-zero (x=y=z=w=0), NOT Quaternion.identity (0,0,0,1) - confirmed in the real sample, an invalid/non-normalized quaternion
 
+
+
 ### `m_sSkyPrefab`
 
 string · **required**
 
 Name of the skybox prefab/material to load.
+
+
 
 ### `m_bIsFog`
 
@@ -53,11 +63,15 @@ boolean · **required** · default `false`
 
 Whether fog is enabled in the scene.
 
+
+
 ### `m_colorFog`
 
 [Color](../color/) · **required**
 
 Fog color.
+
+
 
 ### `m_fFogDensity`
 
@@ -65,11 +79,15 @@ number · **required** · default `0`
 
 Fog density.
 
+
+
 ### `m_colorLight`
 
 [Color](../color/) · **required**
 
 Color filter applied to the primary directional light.
+
+
 
 ## Used by
 

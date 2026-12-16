@@ -27,11 +27,15 @@ boolean · **required** · default `true`
 
 'Calibration State' Key Property (NamedOrder 0): whether this is a user-calibration controller instance.
 
+
+
 ### `m_v2InitialLambda`
 
 [Vector2](../vector2/) · **required**
 
 'Initial Lambda' Key Property (NamedOrder 1): starting lambda (pseudo-acceleration) value per axis.
+
+
 
 ### `m_fLambdaSlope`
 
@@ -41,11 +45,15 @@ boolean · **required** · default `true`
 
 Note: Misnamed: 'm_f' prefix implies a float but the type is Vector2.
 
+
+
 ### `m_fMaxLambda`
 
 number · **required** · default `10`
 
 'Max Lambda' Key Property (NamedOrder 3): clamps the maximum perturbation of the player object's motion.
+
+
 
 ### `m_fMaxAngle`
 
@@ -53,17 +61,23 @@ number · **required** · default `50`
 
 'Max Angle' Key Property (NamedOrder 4): maximum angle used to calculate the current user position.
 
+
+
 ### `m_playerAxis`
 
 integer · **required** · default `0` · allowed: `0` x, `1` y, `3` x_and_y
 
 'Rotational Axis' Key Property (NamedOrder 5): which gyro axis/axes drive rotation; auto-escalated to x_and_y if TransitAxis needs 2 degrees of freedom.
 
+
+
 ### `m_playerTransitAxis`
 
 integer · **required** · default `0` · allowed: `0` x, `1` y, `2` x_and_y
 
 'Player Transit Axis' Key Property (NamedOrder 6): which axis/axes the player transits along.
+
+
 
 ### `m_AverageMaxLambda`
 
@@ -73,6 +87,8 @@ Running average of the max lambda reached, accumulated across calibration trials
 
 Note: Not a designer Key Property; calibration-phase runtime state that is nonetheless serialized.
 
+
+
 ### `m_bHasBeenCalibrated`
 
 boolean · **required** · default `false`
@@ -80,6 +96,8 @@ boolean · **required** · default `false`
 Whether a previous trial's calibration data has been carried into this instance.
 
 Note: Runtime state, not a Key Property.
+
+
 
 ## Used by
 

@@ -27,11 +27,15 @@ number · **required** · default `1`
 
 'Health' Key Property (NamedOrder 0): starting health; must be `>=` 0.
 
+
+
 ### `m_iLife`
 
 integer · **required** · default `1`
 
 'Life' Key Property (NamedOrder 1): starting number of lives/resets; must be `>` 0.
+
+
 
 ### `m_fOriginalHealth`
 
@@ -41,6 +45,8 @@ Snapshot of m_fHealth captured by FixInitialValues(), used to reset health after
 
 Note: Not a designer-editable Key Property (no NamedOrder); internal runtime bookkeeping that still gets serialized.
 
+
+
 ### `m_iOriginalLives`
 
 integer · **required** · default `-1`
@@ -48,6 +54,8 @@ integer · **required** · default `-1`
 Snapshot of m_iLife captured by FixInitialValues().
 
 Note: Internal runtime bookkeeping, serialized but not a Key Property.
+
+
 
 ## Used by
 

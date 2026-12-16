@@ -23,6 +23,8 @@ Designer-facing display name for this trial type set, e.g. generated via TrialTe
 
 Note: TaskBlock.cs:63
 
+
+
 ### `m_sSetTypeName`
 
 string · **required**
@@ -31,11 +33,15 @@ String name of the C# Trial2d subclass this set holds (e.g. "BasicRtTemplate"), 
 
 Note: TaskBlock.cs:64
 
+
+
 ### `m_listRoots`
 
 array of [TrialTemplateRoot](../trial-template-root/) · **required** · default `[]`
 
 The actual generated trial-type instances ('Trial Types') for this set; comment at TaskBlock.cs:65 notes this is 'Serialized Just for editor testing'. TrialTemplateRoot is the Trial Template domain's wrapper around one of the 8 Trial2d concrete templates — named here but not expanded (see ref_families.Trial2d and the TrialTemplateRoot stub entry).
+
+
 
 ### `m_trialTemplateEnum`
 
@@ -44,6 +50,8 @@ integer · **required** · default `0` · allowed: `0` None, `1` Trial3d, `2` Ba
 Which Trial Template type (enum) this whole set is for; set once from the first generated root's GetTrialTemplateEnum (TaskBlock.cs:128,138).
 
 Note: TaskBlock.cs:67
+
+
 
 ### `m_trialTemplateRootResMapping`
 
@@ -54,6 +62,8 @@ A single TrialTemplateRoot used purely to carry/validate the Resource mapping (w
 Note: TaskBlock.cs:70
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a TrialTemplateRoot subclass.
+
+
 
 ## Used by
 

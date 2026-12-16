@@ -27,6 +27,8 @@ Which runtime metric of the PREVIOUS block to read: PercentCorrectness (BlockCon
 
 Note: NodeConditionalLogic.cs:12
 
+
+
 ### `m_nodeOperator`
 
 integer · **required** · default `0` · allowed: `0` None, `1` GreaterThanOrEqual, `2` LessThanOrEqual
@@ -34,6 +36,8 @@ integer · **required** · default `0` · allowed: `0` None, `1` GreaterThanOrEq
 Comparison operator applied between m_fComparisionValue and the live metric selected by m_nodeVariable.
 
 Note: NodeConditionalLogic.cs:13
+
+
 
 ### `m_fComparisionValue`
 
@@ -43,6 +47,8 @@ The literal threshold the live metric is compared against (e.g. a percent-correc
 
 Note: NodeConditionalLogic.cs:14; misspelled 'Comparision'
 
+
+
 ### `m_sStoredVar`
 
 string · **required**
@@ -50,6 +56,8 @@ string · **required**
 Unclear from code: set via SetStringCompareVariable and cleared by SetNodeComparisonValue, but nothing in the reachable BlockControllerBranch/BlockControllerRepeatEnd code ever reads GetStoredVariableString — appears to be a half-wired feature for comparing against a named stored variable instead of a literal float.
 
 Note: NodeConditionalLogic.cs:20; open question — see open_questions
+
+
 
 ## Used by
 

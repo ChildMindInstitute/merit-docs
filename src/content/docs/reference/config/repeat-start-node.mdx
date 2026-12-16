@@ -29,6 +29,8 @@ Note: inherited base field, serializes before this class's own fields
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a GridObjectData subclass.
 
+
+
 ### `m_sName`
 
 string · **required**
@@ -37,6 +39,8 @@ Inherited from BlockNode (AbstractBase/BlockNode.cs:20): designer id/display nam
 
 Note: inherited base field
 
+
+
 ### `m_nodePair`
 
 integer · **required** · default `0` · allowed: `0` A, `1` B, `2` C, `3` D, `4` E
@@ -44,6 +48,8 @@ integer · **required** · default `0` · allowed: `0` A, `1` B, `2` C, `3` D, `
 Which lettered repeat loop (A-E) this Repeat Start belongs to. Matched by VALUE (not by reference/rid) against a RepeatEndNode's own m_nodePair at runtime, by scanning every RepeatStartNode controller in the scene (BlockControllerRepeatEnd.cs:95-109) — this is how a repeat-end finds 'its' repeat-start.
 
 Note: RepeatStartNode.cs:11; declared ahead of m_blockNodeConnected in source but after inherited base fields in serialization order.
+
+
 
 ### `m_blockNodeConnected`
 
@@ -54,6 +60,8 @@ The single outgoing edge taken the first time this loop is entered, and again ev
 Note: RepeatStartNode.cs:14
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a BlockNode subclass.
+
+
 
 ## Used by
 

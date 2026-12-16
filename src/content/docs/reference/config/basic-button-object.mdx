@@ -21,11 +21,15 @@ string · **required**
 
 Display name for this input/button ('Input Display Name' in the reflection UI, [NamedOrder(0)]).
 
+
+
 ### `m_sResponseKey`
 
 string · **required**
 
 The response key string ('Manual Response Key' in the reflection UI, [NamedOrder(1)]) used to score a person's input during a task.
+
+
 
 ### `m_sButtonID`
 
@@ -33,11 +37,15 @@ string · **required**
 
 Unique id for this button, validated in Task2dInputManager/UIManagerGlobalInputs.
 
+
+
 ### `m_iAssignedButton`
 
 integer · **required** · default `-1`
 
 Index of the UI slot this input is assigned to.
+
+
 
 ### `m_bIsActive`
 
@@ -47,11 +55,15 @@ Whether this button is active. Field comment: 'This could probably be removed'.
 
 Note: flagged as possibly removable in its own field comment
 
+
+
 ### `m_bIsManualResponse`
 
 boolean · **required** · default `true`
 
 Whether the 2d Editor should treat the response key as manually entered (vs. auto-derived).
+
+
 
 ## Used by
 

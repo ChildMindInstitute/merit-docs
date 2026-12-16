@@ -21,6 +21,8 @@ Defined at `Assets/Core/MERIT/SharedCore/Scripts/Tasks/Task.cs:19`.
 
 Path points + path type used for 3d tasks whose target object follows a path (e.g. VMI-Trains).
 
+
+
 ### `TaskTargetData`
 
 [TargetData](../target-data/) · **required**
@@ -29,8 +31,12 @@ Name/position/rotation of this task's primary target object, set by CreateTarget
 
 Note: public field, not [SerializeField], but still serialized because JsonUtility serializes all public fields by default
 
+
+
 ### `m_bIsInitializedAndSet`
 
 boolean · **required** · default `false`
 
 Whether SetTaskObjectVariables()/ChangeInitilizationState() has run for this task instance yet.
+
+

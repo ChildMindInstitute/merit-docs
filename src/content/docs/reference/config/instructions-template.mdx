@@ -25,11 +25,15 @@ string · **required**
 
 Inherited from Trial (base class, serialized first). Holds the Trial Type's own display name; kept in sync with TrialTemplateRoot.Name via the Trial.TrialName setter.
 
+
+
 ### `m_instructionsVariables`
 
 [InstructionsVar](../instructions-var/) · **required**
 
 The 'Instructions' trial object (an instructional screen/resource, self-paced by default).
+
+
 
 ### `m_trialNodeEndTrial`
 
@@ -37,11 +41,15 @@ The 'Instructions' trial object (an instructional screen/resource, self-paced by
 
 Terminal trial-object.
 
+
+
 ### `m_trialTemplate`
 
 integer · **required** · default `8` · allowed: `0` None, `1` Trial3d, `2` BasicRT, `3` BasicCompound, `4` CuedCompoundRT, `5` MaskedCompoundRT, `6` ComplexCompoundRT, `7` CueDualMaskRT, `8` Instructions, `9` Continous
 
 Always TrialTemplates.Instructions (8).
+
+
 
 ## Used by
 

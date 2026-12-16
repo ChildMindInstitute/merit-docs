@@ -29,6 +29,8 @@ Note: TrialTemplateRoot.cs:34
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a BasicRtTemplate subclass.
 
+
+
 ### `m_instructionsTemplate`
 
 [Reference pointer](../rid-pointer/) · **required**
@@ -38,6 +40,8 @@ Non-null only when m_trialTemplate==Instructions.
 Note: TrialTemplateRoot.cs:35
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a InstructionsTemplate subclass.
+
+
 
 ### `m_basicCompundTemplate`
 
@@ -49,6 +53,8 @@ Note: TrialTemplateRoot.cs:36
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a BasicCompundTemplate subclass.
 
+
+
 ### `m_cuedRtTemplate`
 
 [Reference pointer](../rid-pointer/) · **required**
@@ -58,6 +64,8 @@ Non-null only when m_trialTemplate==CuedCompoundRT.
 Note: TrialTemplateRoot.cs:37
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a CuedRTTemplate subclass.
+
+
 
 ### `m_maskedRtTemplate`
 
@@ -69,6 +77,8 @@ Note: TrialTemplateRoot.cs:38
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a MaskedRtTemplate subclass.
 
+
+
 ### `m_complexRT`
 
 [Reference pointer](../rid-pointer/) · **required**
@@ -78,6 +88,8 @@ Non-null only when m_trialTemplate==ComplexCompoundRT.
 Note: TrialTemplateRoot.cs:39
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a ComplexRTCueMaskTemplate subclass.
+
+
 
 ### `m_cuedDualMask`
 
@@ -89,6 +101,8 @@ Note: TrialTemplateRoot.cs:40
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a CuedDualMaskTemplate subclass.
 
+
+
 ### `m_continousTemplate`
 
 [Reference pointer](../rid-pointer/) · **required**
@@ -99,6 +113,8 @@ Note: TrialTemplateRoot.cs:41
 
 Polymorphic: a `{rid}` pointer into `references`; the target must be a ContiniousTemplate subclass.
 
+
+
 ### `m_trialTemplate`
 
 integer · **required** · default `0` · allowed: `0` None, `1` Trial3d, `2` BasicRT, `3` BasicCompound, `4` CuedCompoundRT, `5` MaskedCompoundRT, `6` ComplexCompoundRT, `7` CueDualMaskRT, `8` Instructions, `9` Continous
@@ -107,6 +123,8 @@ Selects which of the 8 slots above is populated.
 
 Note: TrialTemplateRoot.cs:43
 
+
+
 ### `m_sName`
 
 string · **required**
@@ -114,6 +132,8 @@ string · **required**
 Display name of this generated Trial Type.
 
 Note: TrialTemplateRoot.cs:47
+
+
 
 ## Used by
 

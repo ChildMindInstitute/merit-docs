@@ -21,11 +21,15 @@ string · **required**
 
 Literal TextMeshPro rich-text string (may contain tags like `<b>,` `<i>)` overlaid on the resource's image.
 
+
+
 ### `m_defaultFontSize`
 
 integer · **required** · default `32`
 
 Font size normalized to 96 DPI; runtime scales it by the active DPI via AuthoredTextDpiUtility.
+
+
 
 ### `m_fontSizeImageHeightRatio`
 
@@ -33,11 +37,15 @@ number · **required** · default `-1`
 
 Font size expressed as a ratio of the visible image/text rect height; a negative value means the data predates image-relative sizing and the legacy DPI-based size is used instead.
 
+
+
 ### `m_horizontalAlignment`
 
 integer · **required**
 
 Horizontal text alignment for the overlay.
+
+
 
 ### `m_verticalAlignment`
 
@@ -45,11 +53,15 @@ integer · **required**
 
 Vertical text alignment for the overlay.
 
+
+
 ### `m_enableAutoScale`
 
 boolean · **required** · default `false`
 
 Enables TMP auto-sizing for the text overlay preview.
+
+
 
 ### `m_fontColorHex`
 
@@ -57,11 +69,15 @@ string · **required** · default `"#000000"`
 
 Font color stored as an HTML hex string for safe JSON round-tripping.
 
+
+
 ### `m_fontIndex`
 
 integer · **required** · default `0`
 
 Index into the Text Editor's available font list.
+
+
 
 ## Used by
 

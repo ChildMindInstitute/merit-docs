@@ -21,11 +21,15 @@ array of number · **required** · default `[0,1]`
 
 Editor-UI-only valid range [min,max] (ms) for this object's Onset, recomputed by TrialObjectValidations.SetValidOnsetBounds as the running schedule changes; NOT itself a gameplay/timing value.
 
+
+
 ### `m_sTrialName`
 
 string · **required**
 
 Name of the owning Trial Type, kept in sync so the validation system can detect a trial object that has drifted out of its set.
+
+
 
 ### `m_storedSelectedResources`
 
@@ -33,11 +37,15 @@ Name of the owning Trial Type, kept in sync so the validation system can detect 
 
 Quick-mapping candidate Instructions resource name(s).
 
+
+
 ### `m_fOnset`
 
 number · **required** · default `-1`
 
 Onset (ms). Default -1 sentinel; forced to 0 by the engine (non-editable, SetOnset override just logs a warning, lines 45-48).
+
+
 
 ### `m_durationStyle`
 
@@ -45,11 +53,15 @@ integer · **required** · default `0` · allowed: `0` Self_Paced, `1` Fixed
 
 Defaults to Self_Paced (0), unlike every other Trial Object Properties class in this subtree which defaults to Fixed.
 
+
+
 ### `m_fDuration`
 
 number · **required** · default `600`
 
 Duration (ms) the instructions screen is shown (relevant mainly when DurationStyle is Fixed).
+
+
 
 ### `m_fOpacity`
 
@@ -57,11 +69,15 @@ number · **required** · default `1`
 
 Opacity (0-1, normalized).
 
+
+
 ### `m_iLayer`
 
 integer · **required** · default `1`
 
 UI sorting layer.
+
+
 
 ### `m_sConnectedResourceName`
 
@@ -70,6 +86,8 @@ string · **required**
 Name of the Instructions Resource bound to this trial object (string match).
 
 Note: No field initializer; see FixationVar note.
+
+
 
 ## Used by
 
