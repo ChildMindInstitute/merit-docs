@@ -82,6 +82,22 @@ The other 13 files (including all three deployed templates) use `references` and
 | `ResourceRoot` | `m_maskRes` | 12 of the 16 files that carry ResourceRoot |
 | `ResourceRoot` | `m_baseImage` | 4 of the 16 files that carry ResourceRoot |
 | `ResourceRoot` | `m_bBasicAudio` | none of the 20 files |
+| `SubBackGround` | `m_linkedBehavior` | none of the 20 files |
+| `SubBackGround` | `m_fRotation` | 1 of the 2 files that carry SubBackGround |
+| `SubBackGround` | `m_v2Scale` | 1 of the 2 files that carry SubBackGround |
+| `SubNPC` | `m_linkedBehavior` | none of the 20 files |
+| `SubNPC` | `m_fRotation` | 1 of the 2 files that carry SubNPC |
+| `SubNPC` | `m_v2Scale` | 1 of the 2 files that carry SubNPC |
+| `SubNPC` | `m_fHealth` | 1 of the 2 files that carry SubNPC |
+| `SubNPC` | `m_fLives` | 1 of the 2 files that carry SubNPC |
+| `SubPlayer` | `m_linkedBehavior` | none of the 20 files |
+| `SubPlayer` | `m_fRotation` | 1 of the 2 files that carry SubPlayer |
+| `SubPlayer` | `m_v2Scale` | 1 of the 2 files that carry SubPlayer |
+| `SubTrialObjectInstance` | `m_sLabel` | none of the 20 files |
+| `SubTrialObjectInstance` | `m_v2Position` | none of the 20 files |
+| `SubTrialObjectInstance` | `m_color` | none of the 20 files |
+| `SubTrialObjectInstance` | `m_linkedBehavior` | none of the 20 files |
+| `SubTrialObjectInstance` | `m_RichTextContentData` | none of the 20 files |
 | `Task2d` | `m_listPaletteMap` | none of the 20 files |
 | `Task2dBlockNode` | `m_bIsConnectedToLSL` | 5 of the 13 files that carry Task2dBlockNode |
 | `Task2dBlockNode` | `m_sLSLConnectionID` | 5 of the 13 files that carry Task2dBlockNode |
@@ -96,8 +112,17 @@ Every resource class gained the same seven fields (`m_imageWidth`, `m_imageHeigh
 | Type | Field | Files |
 |---|---|---|
 | `BehaviorMotionStan` | `m_fLamdaIntercept` | 1 |
+| `SubBackGround` | `m_listGridPositions` | 2 |
+| `SubNPC` | `m_listGridPositions` | 2 |
+| `SubPlayer` | `m_fCollisionDamage` | 1 |
+| `SubPlayer` | `m_listGridPositions` | 2 |
+| `SubPlayer` | `m_movementModifier` | 1 |
+| `SubTrialObjectInstance` | `x` | 2 |
+| `SubTrialObjectInstance` | `y` | 2 |
 | `FixationRes` | `m_fThings` | 4 |
 
-## Not yet compared
+**Continuous-task objects.** Only two files carry a continuous (CPCST) task, both in an older shape of that subtree: instance positions are flat `{x, y}` where main nests them, and several fields above exist on one side only. Treat continuous tasks as unverified against real files.
 
-The old React builder's export (`src/utils/taskConverter.js` in merit-builder), which writes only the Input Manager part of a file. It will be added here as a fourth sample.
+## The old React builder's export
+
+`convertToMeritFormat` in merit-builder (`src/utils/taskConverter.js`, main `30b2074`), run in Node on a two-button probe and validated against the schema: it fails on exactly the three fields the deployed templates also lack (`Task2d.m_listPaletteMap`, `MERITSettings.m_orientation`, `MERITSettings.m_iExpectedFrameBuffer`), and everything it writes is valid, including the button objects. The `"Null"` it writes for an unset response key is the engine's own no-response value. It passes the player's two raw-text checks. It writes no resource sets, blocks or trial library, so a player would load the file and have nothing to play.

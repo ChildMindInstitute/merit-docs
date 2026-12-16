@@ -33,6 +33,8 @@ export default defineConfig({
 						{ label: 'Overview', slug: 'reference' },
 						{ label: 'Designer terms and Unity names', slug: 'reference/unity-mapping' },
 						{ label: 'Format drift', slug: 'reference/format-drift' },
+						{ label: 'How the engine plays a task', slug: 'reference/engine' },
+						{ label: 'Player output', slug: 'reference/player-output' },
 						{ label: 'Data dictionary', items: [{ autogenerate: { directory: 'reference/config' } }] },
 					],
 				},

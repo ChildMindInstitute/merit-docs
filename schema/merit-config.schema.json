@@ -1697,9 +1697,7 @@
         "m_listSubBackGroundObjs": {
           "type": "array",
           "items": {
-            "type": "object",
-            "x-not-walked": "SubBackGround",
-            "description": "SubBackGround: not yet described in this schema (continuous-task internals). Any object is accepted."
+            "$ref": "#/$defs/SubBackGround"
           },
           "description": "Background tile objects making up the continuous scene; element type not expanded in this group.",
           "default": []
@@ -1707,9 +1705,7 @@
         "m_listSubColliders": {
           "type": "array",
           "items": {
-            "type": "object",
-            "x-not-walked": "SubCollider",
-            "description": "SubCollider: not yet described in this schema (continuous-task internals). Any object is accepted."
+            "$ref": "#/$defs/SubCollider"
           },
           "description": "Collider tile objects; element type not expanded in this group.",
           "default": []
@@ -1717,9 +1713,7 @@
         "m_listSubNPCS": {
           "type": "array",
           "items": {
-            "type": "object",
-            "x-not-walked": "SubNPC",
-            "description": "SubNPC: not yet described in this schema (continuous-task internals). Any object is accepted."
+            "$ref": "#/$defs/SubNPC"
           },
           "description": "NPC objects; element type not expanded in this group.",
           "default": []
@@ -1727,9 +1721,7 @@
         "m_listSubPlayers": {
           "type": "array",
           "items": {
-            "type": "object",
-            "x-not-walked": "SubPlayer",
-            "description": "SubPlayer: not yet described in this schema (continuous-task internals). Any object is accepted."
+            "$ref": "#/$defs/SubPlayer"
           },
           "description": "Player objects; element type not expanded in this group.",
           "default": []
@@ -1737,9 +1729,7 @@
         "m_listSubInstrcuts": {
           "type": "array",
           "items": {
-            "type": "object",
-            "x-not-walked": "SubInstructions",
-            "description": "SubInstructions: not yet described in this schema (continuous-task internals). Any object is accepted."
+            "$ref": "#/$defs/SubInstructions"
           },
           "description": "In-scene instruction objects; element type not expanded in this group.",
           "default": []
@@ -2816,6 +2806,235 @@
         "TrialObjectVariables"
       ]
     },
+    "LBIMultiQueryBase": {
+      "title": "LBIMultiQueryBase",
+      "description": "Designer term: Query part.\n\nAbstract root of LBIOverrideQuery.m_pathLineOption: the one active 'part' (Stimulus/Question/Button) of a Multi-Query Linked Behavior at a given moment. Declares no fields of its own. Class is NOT marked [System.Serializable] in code, unlike every sibling in its family - unclear from code whether Unity's managed-reference (SerializeReference) serializer still honors it, or whether config data written while this type is 'live' would silently fail to round-trip; no sample data exists either way (see open_questions).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/Instances/LinkedBehaviorOverrides/Query/_LBIOverrideQueryBase.cs:38`.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false,
+      "x-bases": [
+        "LBIMutli"
+      ],
+      "x-unity-type": {
+        "class": "LBIMultiQueryBase",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "LBIMutli": {
+      "title": "LBIMutli",
+      "description": "Designer term: Multi-part data (base).\n\nGeneric abstract root the brief's doc comment calls 'a template for all future linked behavior overrides with multiple types of data structures'; only LBIMultiQueryBase derives from it today. Declares no fields. Not itself marked [System.Serializable] either (see LBIMultiQueryBase/LBIQuery* notes).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/Instances/LinkedBehaviorOverrides/Query/_LBIOverrideQueryBase.cs:6`.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "LBIOverrideABTrials": {
+      "title": "LBIOverrideABTrials",
+      "description": "Designer term: AB Trails order.\n\nPer-instance override for LinkedBehaviorABTrails: this instance's position in the visit order (-1 is a special 'immediate trial failure' index).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/Instances/LinkedBehaviorOverrides/LBIOverrideABTrials.cs:14`.",
+      "type": "object",
+      "properties": {
+        "m_iOrder": {
+          "type": "integer",
+          "description": "Visit order for AB-Trails/path tracing; -1 immediately fails the trial if visited.",
+          "default": 0
+        }
+      },
+      "required": [
+        "m_iOrder"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "LBIOverrideBase"
+      ],
+      "x-unity-type": {
+        "class": "LBIOverrideABTrials",
+        "ns": "MERIT.SharedCore.TaskComponents",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "LBIOverrideBase": {
+      "title": "LBIOverrideBase",
+      "description": "Designer term: Linked Behavior Instance Override.\n\nAbstract root of SubTrialObjectInstance.m_linkedBehavior: per-instance data for whichever LinkedBehaviorBase its owning Sub* object carries (one concrete subclass per LinkedBehaviorBase subclass, related via GetParentBehavior / LinkedBehaviorBase.GetOverrideType). Declares no serialized fields itself.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/Instances/LinkedBehaviorOverrides/Base/LBIOverrideBase.cs:13`.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false,
+      "x-unity-type": {
+        "class": "LBIOverrideBase",
+        "ns": "MERIT.SharedCore.TaskComponents",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "LBIOverridePathTracing": {
+      "title": "LBIOverridePathTracing",
+      "description": "Designer term: Path Tracing order.\n\nPer-instance override for LinkedBehaviorPathTracing: visit order plus whether this instance's own GameObject stays visible while tracing. Class is NOT marked [System.Serializable] in code, unlike every sibling in its family - unclear from code whether Unity's managed-reference (SerializeReference) serializer still honors it, or whether config data written while this type is 'live' would silently fail to round-trip; no sample data exists either way (see open_questions). GetParentBehavior also returns typeof(LinkedBehaviorABTrails), not LinkedBehaviorPathTracing - looks like a copy/paste bug from LBIOverrideABTrials (file:57).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/Instances/LinkedBehaviorOverrides/LBIOverridePathTracing.cs:7`.",
+      "type": "object",
+      "properties": {
+        "m_iOrder": {
+          "type": "integer",
+          "description": "Visit order along the traced path.",
+          "default": 0
+        },
+        "m_bShowOverrideObject": {
+          "type": "boolean",
+          "description": "Whether this instance's GameObject is shown during path tracing.",
+          "default": false
+        }
+      },
+      "required": [
+        "m_iOrder",
+        "m_bShowOverrideObject"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "LBIOverrideBase"
+      ],
+      "x-unity-type": {
+        "class": "LBIOverridePathTracing",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "LBIOverrideQuery": {
+      "title": "LBIOverrideQuery",
+      "description": "Designer term: Query override.\n\nPer-instance override for LinkedBehaviorQuery: which Multi-Query part type (Stimulus/Question/Button) this instance plays, and that part's own data. Class is NOT marked [System.Serializable] in code, unlike every sibling in its family - unclear from code whether Unity's managed-reference (SerializeReference) serializer still honors it, or whether config data written while this type is 'live' would silently fail to round-trip; no sample data exists either way (see open_questions).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/Instances/LinkedBehaviorOverrides/Query/_LBIOverrideQueryBase.cs:74`.",
+      "type": "object",
+      "properties": {
+        "m_pathLineOption": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "LBIMultiQueryBase",
+          "description": "The active query part's data (LBIQueryStim/LBIQueryQuestion/LBIQueryButton). See ref_families.LBIMultiQueryBase.\n\nNote: Field name ('m_pathLineOption') is copy/pasted from LinkedBehaviorPathTracing/LBIOverridePathTracing and unrelated to its actual Query purpose.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a LBIMultiQueryBase subclass."
+        },
+        "m_lineDefinitions": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "x-enumNames": [
+            "Stimulus",
+            "Question",
+            "Button"
+          ],
+          "description": "Which part type m_pathLineOption currently holds (Stimulus/Question/Button).",
+          "default": 0
+        }
+      },
+      "required": [
+        "m_pathLineOption",
+        "m_lineDefinitions"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "LBIOverrideBase"
+      ],
+      "x-unity-type": {
+        "class": "LBIOverrideQuery",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "LBIQueryButton": {
+      "title": "LBIQueryButton",
+      "description": "Designer term: Query: Button.\n\nThe 'Button' part of a Multi-Query: a custom response button with its own order and label/response text. Class is NOT marked [System.Serializable] in code, unlike every sibling in its family - unclear from code whether Unity's managed-reference (SerializeReference) serializer still honors it, or whether config data written while this type is 'live' would silently fail to round-trip; no sample data exists either way (see open_questions).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/Instances/LinkedBehaviorOverrides/Query/LBIQueryButton.cs:10`.",
+      "type": "object",
+      "properties": {
+        "m_iOrder": {
+          "type": "integer",
+          "description": "Display/execution order of this button relative to other query parts.",
+          "default": 0
+        },
+        "m_sResponse": {
+          "type": "string",
+          "description": "Label/response text shown on the button."
+        }
+      },
+      "required": [
+        "m_iOrder",
+        "m_sResponse"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "LBIMultiQueryBase",
+        "LBIMutli"
+      ],
+      "x-unity-type": {
+        "class": "LBIQueryButton",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "LBIQueryQuestion": {
+      "title": "LBIQueryQuestion",
+      "description": "Designer term: Query: Question.\n\nThe 'Question' part of a Multi-Query: currently only its ordering. A richer text-editor-backed m_textOptions field (LBIQueryTextOptionsBase) is drafted in a comment block but entirely commented out - not live. Class is NOT marked [System.Serializable] in code, unlike every sibling in its family - unclear from code whether Unity's managed-reference (SerializeReference) serializer still honors it, or whether config data written while this type is 'live' would silently fail to round-trip; no sample data exists either way (see open_questions). Also see open_questions re: the commented-out m_textOptions/LBIQueryTextOptionsBase field.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/Instances/LinkedBehaviorOverrides/Query/LBIQueryQuestion.cs:67`.",
+      "type": "object",
+      "properties": {
+        "m_iOrder": {
+          "type": "integer",
+          "description": "Display/execution order of this question relative to other query parts.",
+          "default": 0
+        }
+      },
+      "required": [
+        "m_iOrder"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "LBIMultiQueryBase",
+        "LBIMutli"
+      ],
+      "x-unity-type": {
+        "class": "LBIQueryQuestion",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "LBIQueryStim": {
+      "title": "LBIQueryStim",
+      "description": "Designer term: Query: Stimulus.\n\nThe 'Stimulus' part of a Multi-Query: its own ordering plus audio/general duration and whether it ends automatically when its audio finishes. Class is NOT marked [System.Serializable] in code, unlike every sibling in its family - unclear from code whether Unity's managed-reference (SerializeReference) serializer still honors it, or whether config data written while this type is 'live' would silently fail to round-trip; no sample data exists either way (see open_questions).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/Instances/LinkedBehaviorOverrides/Query/LBIQueryStim.cs:9`.",
+      "type": "object",
+      "properties": {
+        "m_iOrder": {
+          "type": "integer",
+          "description": "Display/execution order of this stimulus relative to other query parts.",
+          "default": 0
+        },
+        "m_fAudioDuration": {
+          "type": "number",
+          "description": "Duration of the associated audio clip.",
+          "default": 10.0
+        },
+        "m_fDuration": {
+          "type": "number",
+          "description": "Overall duration of the stimulus regardless of audio.",
+          "default": 10.0
+        },
+        "m_bShowQuestionEndSound": {
+          "type": "boolean",
+          "description": "Whether the stimulus ends automatically when its audio playback completes.",
+          "default": true
+        }
+      },
+      "required": [
+        "m_iOrder",
+        "m_fAudioDuration",
+        "m_fDuration",
+        "m_bShowQuestionEndSound"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "LBIMultiQueryBase",
+        "LBIMutli"
+      ],
+      "x-unity-type": {
+        "class": "LBIQueryStim",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
     "LSLNode": {
       "title": "LSLNode",
       "description": "The designer's 'LSL' node (Lab Streaming Layer event marker). Does not sit inline in the playable graph: GetConnectedBlocks/SetConnectedBlocks/DeleteConnectedBlocks are all no-ops/throw (LSLNode.cs:18-37), and the loader destroys its placeholder GameObject right after creating it (MERIT2dLoadTrials.cs:170-176). Its only real job is to hold a color + implicit id that a Task2dBlockNode can link to via m_sLSLConnectionID to tag that block's trial objects for LSL streaming.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/Tasks/2d/Task2d/TaskLoading/BlockCode/LSLNode/LSLNode.cs:9`.",
@@ -2850,6 +3069,291 @@
         "asm": "MERIT.SharedCore.Tasks"
       }
     },
+    "LinkedBehaviorABTrails": {
+      "title": "LinkedBehaviorABTrails",
+      "description": "Designer term: AB Trails.\n\nConnect-the-dots / trail-tracing Linked Behavior: the player must tap/trace the linked SubTrialObjectInstances in the order given by their LBIOverrideABTrials.m_iOrder, with an optional tutorial phase.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/LinkedBehaviorABTrails.cs:17`.",
+      "type": "object",
+      "properties": {
+        "m_colorHighLight": {
+          "$ref": "#/$defs/Color",
+          "description": "Highlight color shown on the next-correct instance."
+        },
+        "m_colorErrorLight": {
+          "$ref": "#/$defs/Color",
+          "description": "Color flashed on an incorrect tap."
+        },
+        "m_bShowTutorial": {
+          "type": "boolean",
+          "description": "Whether to run the tutorial phase first.",
+          "default": true
+        },
+        "m_tutorialAmount": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "x-enumNames": [
+            "None",
+            "A_Fourth",
+            "Half",
+            "All"
+          ],
+          "description": "How much of the path the tutorial reveals (None/A_Fourth/Half/All).",
+          "default": 1
+        },
+        "m_fStimDurationTutorial": {
+          "type": "number",
+          "description": "Tutorial per-stimulus duration, ms (exposed to callers in seconds via GetTutorialStimTime).",
+          "default": 1000.0
+        },
+        "m_fISI": {
+          "type": "number",
+          "description": "Tutorial inter-stimulus interval, ms.",
+          "default": 1000.0
+        },
+        "m_fRetentionInterval": {
+          "type": "number",
+          "description": "Retention interval, ms, between tutorial and live phase.",
+          "default": 1000.0
+        },
+        "m_bShowLines": {
+          "type": "boolean",
+          "description": "Whether to draw connecting lines between visited points.",
+          "default": true
+        },
+        "m_iResetBack": {
+          "type": "integer",
+          "description": "How many steps to reset back on an error.",
+          "default": 1
+        },
+        "m_bResetTouchEnd": {
+          "type": "boolean",
+          "description": "Whether lifting the touch/click resets progress.",
+          "default": true
+        },
+        "m_bResetToStart": {
+          "type": "boolean",
+          "description": "Whether an error resets all the way to the first point instead of m_iResetBack steps.",
+          "default": false
+        },
+        "m_bReplayTutorial": {
+          "type": "boolean",
+          "description": "Whether a reset replays the tutorial phase.",
+          "default": false
+        },
+        "m_fColorTime": {
+          "type": "number",
+          "description": "Duration, ms, a highlight/error color is shown before reverting.",
+          "default": 250.0
+        },
+        "m_bHitIndicator": {
+          "type": "boolean",
+          "description": "Whether to flash a color on a correct hit as well as errors.",
+          "default": false
+        },
+        "m_bReverseOrder": {
+          "type": "boolean",
+          "description": "Whether the configured order is walked in reverse.",
+          "default": false
+        },
+        "m_bNoPolling": {
+          "type": "boolean",
+          "description": "If true, only discrete taps are recorded instead of continuous drag polling.",
+          "default": false
+        }
+      },
+      "required": [
+        "m_colorHighLight",
+        "m_colorErrorLight",
+        "m_bShowTutorial",
+        "m_tutorialAmount",
+        "m_fStimDurationTutorial",
+        "m_fISI",
+        "m_fRetentionInterval",
+        "m_bShowLines",
+        "m_iResetBack",
+        "m_bResetTouchEnd",
+        "m_bResetToStart",
+        "m_bReplayTutorial",
+        "m_fColorTime",
+        "m_bHitIndicator",
+        "m_bReverseOrder",
+        "m_bNoPolling"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "LinkedBehaviorBase"
+      ],
+      "x-unity-type": {
+        "class": "LinkedBehaviorABTrails",
+        "ns": "MERIT.SharedCore.TaskComponents",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "LinkedBehaviorBase": {
+      "title": "LinkedBehaviorBase",
+      "description": "Designer term: Linked Behavior.\n\nAbstract root of the SubTrialObject.m_linkedBehavior polymorphic slot: a rule set tying together all instances of one Sub* object (e.g. visit order for AB-Trails/path tracing, or a multi-part Query). Declares no serialized fields itself.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/Base/LinkedBehaviorBase.cs:11`.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false,
+      "x-unity-type": {
+        "class": "LinkedBehaviorBase",
+        "ns": "MERIT.SharedCore.TaskComponents",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "LinkedBehaviorPathTracing": {
+      "title": "LinkedBehaviorPathTracing",
+      "description": "Designer term: Path Tracing.\n\nLinked Behavior that moves/traces the player along a generated spline path (shape chosen via PathTracingPathOptionsBase, rendered via PathTracingVisualOptionBase), with speed, gravity and repeat settings, plus optional collider/highlight visualization while tracing.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/LinkedBehaviorPathTracing.cs:13`.",
+      "type": "object",
+      "properties": {
+        "m_pathOption": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "PathTracingPathOptionsBase",
+          "description": "Concrete shape definition for the traced spline (Ellipsis/Square/User_Defined). See ref_families.PathTracingPathOptionsBase.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a PathTracingPathOptionsBase subclass."
+        },
+        "m_pathDefinitions": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "x-enumNames": [
+            "User_Defined",
+            "Ellipsis",
+            "Square"
+          ],
+          "description": "Which shape m_pathOption currently holds; changing it via the reflection setter reconstructs m_pathOption through PathTracingPathOptionsBase.CreateNew.",
+          "default": 1
+        },
+        "m_pathLineOption": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "PathTracingVisualOptionBase",
+          "description": "Concrete visual renderer for the path (None/Line/User_Defined). See ref_families.PathTracingVisualOptionBase.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a PathTracingVisualOptionBase subclass."
+        },
+        "m_lineDefinitions": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "x-enumNames": [
+            "None",
+            "Line",
+            "User_Defined"
+          ],
+          "description": "Which visual m_pathLineOption currently holds.",
+          "default": 1
+        },
+        "m_fMinSpeed": {
+          "type": "number",
+          "description": "Minimum traversal speed along the path.",
+          "default": 0.1
+        },
+        "m_fSpeed": {
+          "type": "number",
+          "description": "Traversal speed along the path; must stay greater than m_fMinSpeed.",
+          "default": 1.0
+        },
+        "m_traceDirection": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "x-enumNames": [
+            "Forward",
+            "Backward"
+          ],
+          "description": "Forward or Backward traversal direction.",
+          "default": 0
+        },
+        "m_bGravity": {
+          "type": "boolean",
+          "description": "Whether gravity affects the traced object.",
+          "default": false
+        },
+        "m_iRepeat": {
+          "type": "integer",
+          "description": "Number of times the path repeats; 0 = no forced repeat.",
+          "default": 0
+        },
+        "m_colliderState": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "PathTracingColliderState",
+          "description": "Whether/how a visible collider indicator is drawn along the path. See ref_families.PathTracingColliderState.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a PathTracingColliderState subclass."
+        },
+        "m_bShowCollider": {
+          "type": "boolean",
+          "description": "Toggle driving m_colliderState's On/Off reconstruction.",
+          "default": false
+        },
+        "m_highlightOptions": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "PathTracingHighlightOptions",
+          "description": "Whether/how a highlight color is applied while tracing. See ref_families.PathTracingHighlightOptions.\n\nNote: Class is NOT marked [System.Serializable] in code, unlike every sibling in its family - unclear from code whether Unity's managed-reference (SerializeReference) serializer still honors it, or whether config data written while this type is 'live' would silently fail to round-trip; no sample data exists either way (see open_questions).\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a PathTracingHighlightOptions subclass."
+        },
+        "m_bShowHighLight": {
+          "type": "boolean",
+          "description": "Toggle driving m_highlightOptions's On/Off reconstruction.",
+          "default": false
+        }
+      },
+      "required": [
+        "m_pathOption",
+        "m_pathDefinitions",
+        "m_pathLineOption",
+        "m_lineDefinitions",
+        "m_fMinSpeed",
+        "m_fSpeed",
+        "m_traceDirection",
+        "m_bGravity",
+        "m_iRepeat",
+        "m_colliderState",
+        "m_bShowCollider",
+        "m_highlightOptions",
+        "m_bShowHighLight"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "LinkedBehaviorBase"
+      ],
+      "x-unity-type": {
+        "class": "LinkedBehaviorPathTracing",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "LinkedBehaviorQuery": {
+      "title": "LinkedBehaviorQuery",
+      "description": "Designer term: Query.\n\nLinked Behavior for a Multi-Query interaction (a sequence of Stimulus/Question/Button parts, each described per-instance by an LBIQueryStim/LBIQueryQuestion/LBIQueryButton override). Class is NOT marked [System.Serializable] in code, unlike every sibling in its family - unclear from code whether Unity's managed-reference (SerializeReference) serializer still honors it, or whether config data written while this type is 'live' would silently fail to round-trip; no sample data exists either way (see open_questions).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/Query/LinkedBehaviorQuery.cs:6`.",
+      "type": "object",
+      "properties": {
+        "m_fOnset": {
+          "type": "number",
+          "description": "Onset time of the query's stimulus/audio.",
+          "default": 0.0
+        }
+      },
+      "required": [
+        "m_fOnset"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "LinkedBehaviorBase"
+      ],
+      "x-unity-type": {
+        "class": "LinkedBehaviorQuery",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
     "MERITSettings": {
       "title": "MERITSettings",
       "description": "Global, per-task player/runtime settings that are not specific to any trial or object: target frame rate, dev-build flag, screen orientation, and expected frame buffer. Each field is paired with a [NamedOrder] attribute and a SetXxx [MethodOrder] method so a reflection-driven settings UI in the Builder can list and edit them.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/_Data/Settings/MERITSettings.cs:12`.",
@@ -2857,7 +3361,7 @@
       "properties": {
         "m_iFrameRate": {
           "type": "integer",
-          "description": "Target framerate in Hz. SetFrameRate() logs that this is 'Currently Not Implemented' and the value is stuck at 60 during preview/task loading.\n\nNote: setter is a no-op stub; value is not actually applied at runtime per its own Debug.LogWarning",
+          "description": "Target framerate in Hz. SetFrameRate() logs that this is 'Currently Not Implemented' and the value is stuck at 60 during preview/task loading.\n\nNote: setter is a no-op stub; value is not actually applied at runtime per its own Debug.LogWarning DEAD on the 2D play path: TrialController.cs:141 sets Application.targetFrameRate = 60 at every trial start, whatever this says.",
           "default": 60
         },
         "m_bIsDevelopmentFile": {
@@ -2880,7 +3384,7 @@
         },
         "m_iExpectedFrameBuffer": {
           "type": "integer",
-          "description": "Expected number of buffered frames.\n\nNote: never observed in any of the 20 real sample configs - see open_questions",
+          "description": "Expected number of buffered frames.\n\nNote: never observed in any of the 20 real sample configs - see open_questions DEAD on the 2D play path: it feeds the predictedTime argument of TrialObjectControllerBase.CheckOnset, which the method never reads (TrialObjectControllerBase.cs:447-494).",
           "default": 2
         }
       },
@@ -4140,6 +4644,318 @@
         }
       }
     },
+    "ManagedRef_LBIMultiQueryBase": {
+      "title": "LBIMultiQueryBase (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a LBIMultiQueryBase.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "LBIMultiQueryBase"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/LBIMultiQueryBase"
+        }
+      }
+    },
+    "ManagedRef_LBIOverrideABTrials": {
+      "title": "LBIOverrideABTrials (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a LBIOverrideABTrials.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "LBIOverrideABTrials"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/LBIOverrideABTrials"
+        }
+      }
+    },
+    "ManagedRef_LBIOverrideBase": {
+      "title": "LBIOverrideBase (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a LBIOverrideBase.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "LBIOverrideBase"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/LBIOverrideBase"
+        }
+      }
+    },
+    "ManagedRef_LBIOverridePathTracing": {
+      "title": "LBIOverridePathTracing (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a LBIOverridePathTracing.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "LBIOverridePathTracing"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/LBIOverridePathTracing"
+        }
+      }
+    },
+    "ManagedRef_LBIOverrideQuery": {
+      "title": "LBIOverrideQuery (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a LBIOverrideQuery.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "LBIOverrideQuery"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/LBIOverrideQuery"
+        }
+      }
+    },
+    "ManagedRef_LBIQueryButton": {
+      "title": "LBIQueryButton (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a LBIQueryButton.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "LBIQueryButton"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/LBIQueryButton"
+        }
+      }
+    },
+    "ManagedRef_LBIQueryQuestion": {
+      "title": "LBIQueryQuestion (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a LBIQueryQuestion.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "LBIQueryQuestion"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/LBIQueryQuestion"
+        }
+      }
+    },
+    "ManagedRef_LBIQueryStim": {
+      "title": "LBIQueryStim (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a LBIQueryStim.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "LBIQueryStim"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/LBIQueryStim"
+        }
+      }
+    },
     "ManagedRef_LSLNode": {
       "title": "LSLNode (reference entry)",
       "type": "object",
@@ -4176,6 +4992,162 @@
         },
         "data": {
           "$ref": "#/$defs/LSLNode"
+        }
+      }
+    },
+    "ManagedRef_LinkedBehaviorABTrails": {
+      "title": "LinkedBehaviorABTrails (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a LinkedBehaviorABTrails.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "LinkedBehaviorABTrails"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/LinkedBehaviorABTrails"
+        }
+      }
+    },
+    "ManagedRef_LinkedBehaviorBase": {
+      "title": "LinkedBehaviorBase (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a LinkedBehaviorBase.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "LinkedBehaviorBase"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/LinkedBehaviorBase"
+        }
+      }
+    },
+    "ManagedRef_LinkedBehaviorPathTracing": {
+      "title": "LinkedBehaviorPathTracing (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a LinkedBehaviorPathTracing.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "LinkedBehaviorPathTracing"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/LinkedBehaviorPathTracing"
+        }
+      }
+    },
+    "ManagedRef_LinkedBehaviorQuery": {
+      "title": "LinkedBehaviorQuery (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a LinkedBehaviorQuery.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "LinkedBehaviorQuery"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/LinkedBehaviorQuery"
         }
       }
     },
@@ -4329,6 +5301,552 @@
         }
       }
     },
+    "ManagedRef_PathTracingColliderState": {
+      "title": "PathTracingColliderState (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingColliderState.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingColliderState"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingColliderState"
+        }
+      }
+    },
+    "ManagedRef_PathTracingColliderStateOff": {
+      "title": "PathTracingColliderStateOff (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingColliderStateOff.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingColliderStateOff"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingColliderStateOff"
+        }
+      }
+    },
+    "ManagedRef_PathTracingColliderStateOn": {
+      "title": "PathTracingColliderStateOn (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingColliderStateOn.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingColliderStateOn"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingColliderStateOn"
+        }
+      }
+    },
+    "ManagedRef_PathTracingHighLighOff": {
+      "title": "PathTracingHighLighOff (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingHighLighOff.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingHighLighOff"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingHighLighOff"
+        }
+      }
+    },
+    "ManagedRef_PathTracingHighLightOn": {
+      "title": "PathTracingHighLightOn (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingHighLightOn.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingHighLightOn"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingHighLightOn"
+        }
+      }
+    },
+    "ManagedRef_PathTracingHighlightOptions": {
+      "title": "PathTracingHighlightOptions (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingHighlightOptions.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingHighlightOptions"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingHighlightOptions"
+        }
+      }
+    },
+    "ManagedRef_PathTracingPathEllipsisDef": {
+      "title": "PathTracingPathEllipsisDef (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingPathEllipsisDef.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingPathEllipsisDef"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingPathEllipsisDef"
+        }
+      }
+    },
+    "ManagedRef_PathTracingPathOptionsBase": {
+      "title": "PathTracingPathOptionsBase (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingPathOptionsBase.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingPathOptionsBase"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingPathOptionsBase"
+        }
+      }
+    },
+    "ManagedRef_PathTracingPathRectangleDef": {
+      "title": "PathTracingPathRectangleDef (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingPathRectangleDef.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingPathRectangleDef"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingPathRectangleDef"
+        }
+      }
+    },
+    "ManagedRef_PathTracingPathUserDef": {
+      "title": "PathTracingPathUserDef (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingPathUserDef.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingPathUserDef"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingPathUserDef"
+        }
+      }
+    },
+    "ManagedRef_PathTracingVisualLine": {
+      "title": "PathTracingVisualLine (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingVisualLine.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingVisualLine"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingVisualLine"
+        }
+      }
+    },
+    "ManagedRef_PathTracingVisualNone": {
+      "title": "PathTracingVisualNone (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingVisualNone.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingVisualNone"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingVisualNone"
+        }
+      }
+    },
+    "ManagedRef_PathTracingVisualOptionBase": {
+      "title": "PathTracingVisualOptionBase (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingVisualOptionBase.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingVisualOptionBase"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingVisualOptionBase"
+        }
+      }
+    },
+    "ManagedRef_PathTracingVisualUserDefined": {
+      "title": "PathTracingVisualUserDefined (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a PathTracingVisualUserDefined.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "PathTracingVisualUserDefined"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents.Task2D"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/PathTracingVisualUserDefined"
+        }
+      }
+    },
     "ManagedRef_RepeatEndNode": {
       "title": "RepeatEndNode (reference entry)",
       "type": "object",
@@ -4407,6 +5925,45 @@
         }
       }
     },
+    "ManagedRef_RichTextContentData": {
+      "title": "RichTextContentData (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a RichTextContentData.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "RichTextContentData"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.UI.TextEditor"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/RichTextContentData"
+        }
+      }
+    },
     "ManagedRef_StartNode": {
       "title": "StartNode (reference entry)",
       "type": "object",
@@ -4443,6 +6000,84 @@
         },
         "data": {
           "$ref": "#/$defs/StartNode"
+        }
+      }
+    },
+    "ManagedRef_SubTrialObjectAudio": {
+      "title": "SubTrialObjectAudio (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a SubTrialObjectAudio.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "SubTrialObjectAudio"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/SubTrialObjectAudio"
+        }
+      }
+    },
+    "ManagedRef_SubTrialObjectImage": {
+      "title": "SubTrialObjectImage (reference entry)",
+      "type": "object",
+      "required": [
+        "rid",
+        "type",
+        "data"
+      ],
+      "additionalProperties": false,
+      "description": "An entry in `references.RefIds` holding a SubTrialObjectImage.",
+      "properties": {
+        "rid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "object",
+          "required": [
+            "class",
+            "ns",
+            "asm"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "SubTrialObjectImage"
+            },
+            "ns": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            },
+            "asm": {
+              "const": "MERIT.SharedCore.TaskComponents"
+            }
+          }
+        },
+        "data": {
+          "$ref": "#/$defs/SubTrialObjectImage"
         }
       }
     },
@@ -5047,6 +6682,325 @@
       ],
       "additionalProperties": false
     },
+    "PathTracingColliderState": {
+      "title": "PathTracingColliderState",
+      "description": "Designer term: Show Collider.\n\nAbstract root of LinkedBehaviorPathTracing.m_colliderState: whether a path-tracing collider indicator is tinted visible or left fully transparent. Declares no fields.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathTracingColorStates.cs:6`.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false,
+      "x-unity-type": {
+        "class": "PathTracingColliderState",
+        "ns": "MERIT.SharedCore.TaskComponents",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "PathTracingColliderStateOff": {
+      "title": "PathTracingColliderStateOff",
+      "description": "Designer term: Show Collider: Off.\n\nCollider indicator is set fully transparent (Color.clear).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathTracingColorStates.cs:40`.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false,
+      "x-bases": [
+        "PathTracingColliderState"
+      ],
+      "x-unity-type": {
+        "class": "PathTracingColliderStateOff",
+        "ns": "MERIT.SharedCore.TaskComponents",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "PathTracingColliderStateOn": {
+      "title": "PathTracingColliderStateOn",
+      "description": "Designer term: Show Collider: On.\n\nCollider indicator is tinted with a chosen color.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathTracingColorStates.cs:19`.",
+      "type": "object",
+      "properties": {
+        "m_color": {
+          "$ref": "#/$defs/Color",
+          "description": "Visible collider tint color."
+        }
+      },
+      "required": [
+        "m_color"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "PathTracingColliderState"
+      ],
+      "x-unity-type": {
+        "class": "PathTracingColliderStateOn",
+        "ns": "MERIT.SharedCore.TaskComponents",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "PathTracingHighLighOff": {
+      "title": "PathTracingHighLighOff",
+      "description": "Designer term: Enable Highlight: Off.\n\nPasses the base color through unchanged. Neither this class, its two concrete subclasses, nor the base is marked [System.Serializable] (unlike the otherwise-parallel PathTracingColliderState family in the same folder) - see open_questions.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathTracingHighlightOptions.cs:36`.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false,
+      "x-bases": [
+        "PathTracingHighlightOptions"
+      ],
+      "x-unity-type": {
+        "class": "PathTracingHighLighOff",
+        "ns": "MERIT.SharedCore.TaskComponents",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "PathTracingHighLightOn": {
+      "title": "PathTracingHighLightOn",
+      "description": "Designer term: Enable Highlight: On.\n\nReturns a chosen highlight color instead of the base color. Neither this class, its two concrete subclasses, nor the base is marked [System.Serializable] (unlike the otherwise-parallel PathTracingColliderState family in the same folder) - see open_questions.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathTracingHighlightOptions.cs:18`.",
+      "type": "object",
+      "properties": {
+        "m_color": {
+          "$ref": "#/$defs/Color",
+          "description": "Highlight color."
+        }
+      },
+      "required": [
+        "m_color"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "PathTracingHighlightOptions"
+      ],
+      "x-unity-type": {
+        "class": "PathTracingHighLightOn",
+        "ns": "MERIT.SharedCore.TaskComponents",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "PathTracingHighlightOptions": {
+      "title": "PathTracingHighlightOptions",
+      "description": "Designer term: Enable Highlight.\n\nAbstract root of LinkedBehaviorPathTracing.m_highlightOptions: whether a highlight color is substituted for the traced object's base color. Declares no fields. Neither this class, its two concrete subclasses, nor the base is marked [System.Serializable] (unlike the otherwise-parallel PathTracingColliderState family in the same folder) - see open_questions.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathTracingHighlightOptions.cs:5`.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false,
+      "x-unity-type": {
+        "class": "PathTracingHighlightOptions",
+        "ns": "MERIT.SharedCore.TaskComponents",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "PathTracingPathEllipsisDef": {
+      "title": "PathTracingPathEllipsisDef",
+      "description": "Designer term: Path Type: Ellipse.\n\nElliptical spline path definition.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathShapeOptions.cs:109`.",
+      "type": "object",
+      "properties": {
+        "m_fPhaseOffset": {
+          "type": "number",
+          "description": "Starting phase offset along the spline, in degrees (-180..180).",
+          "default": 0.0
+        },
+        "m_iPathCount": {
+          "type": "integer",
+          "description": "Number of points used to construct the ellipse; validated to be `>=` 450.",
+          "default": 450
+        },
+        "m_v2Bounds": {
+          "$ref": "#/$defs/Vector2",
+          "description": "Ellipse radii (A=x, B=y)."
+        }
+      },
+      "required": [
+        "m_fPhaseOffset",
+        "m_iPathCount",
+        "m_v2Bounds"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "PathTracingPathOptionsBase"
+      ],
+      "x-unity-type": {
+        "class": "PathTracingPathEllipsisDef",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "PathTracingPathOptionsBase": {
+      "title": "PathTracingPathOptionsBase",
+      "description": "Designer term: Path Type.\n\nAbstract root of LinkedBehaviorPathTracing.m_pathOption: defines the spline shape to trace (Ellipsis/Square/User_Defined) plus a shared phase-offset field.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathShapeOptions.cs:22`.",
+      "type": "object",
+      "properties": {
+        "m_fPhaseOffset": {
+          "type": "number",
+          "description": "Starting phase offset along the spline, in degrees (-180..180).",
+          "default": 0.0
+        }
+      },
+      "required": [
+        "m_fPhaseOffset"
+      ],
+      "additionalProperties": false,
+      "x-unity-type": {
+        "class": "PathTracingPathOptionsBase",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "PathTracingPathRectangleDef": {
+      "title": "PathTracingPathRectangleDef",
+      "description": "Designer term: Path Type: Square.\n\nRectangular spline path definition; the enum value and human-facing name is 'Square' (PathTracingPathDef.Square) even though the class/implementation are a general rectangle (Length,Height).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathShapeOptions.cs:238`.",
+      "type": "object",
+      "properties": {
+        "m_fPhaseOffset": {
+          "type": "number",
+          "description": "Starting phase offset along the spline, in degrees (-180..180).",
+          "default": 0.0
+        },
+        "m_v2Bounds": {
+          "$ref": "#/$defs/Vector2",
+          "description": "Rectangle bounds (Length=x, Height=y)."
+        }
+      },
+      "required": [
+        "m_fPhaseOffset",
+        "m_v2Bounds"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "PathTracingPathOptionsBase"
+      ],
+      "x-unity-type": {
+        "class": "PathTracingPathRectangleDef",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "PathTracingPathUserDef": {
+      "title": "PathTracingPathUserDef",
+      "description": "Designer term: Path Type: User Defined.\n\nUser-defined spline path: built at runtime from the positions of other NPC path-tracing override controllers in the scene (LBOverrideControllerPathTracing), sorted by their LBIOverridePathTracing.m_iOrder, rather than from an authored geometric shape.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathShapeOptions.cs:321`.",
+      "type": "object",
+      "properties": {
+        "m_fPhaseOffset": {
+          "type": "number",
+          "description": "Starting phase offset along the spline, in degrees (-180..180).",
+          "default": 0.0
+        },
+        "m_bAutoConnectEndPoints": {
+          "type": "boolean",
+          "description": "Whether the generated spline's start/end points are connected into a closed loop.",
+          "default": true
+        },
+        "m_subNPC": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubNPC",
+          "description": "Declared but never read or written anywhere in the class (CreateSpline/Clone never touch it) - appears to be a leftover/placeholder reference back into this report's own SubNPC family.\n\nNote: Unused field; also note it is [SerializeReference] pointing at a concrete (non-abstract) SubNPC, same 'reference used for a single concrete type' pattern as SubTrialObject.m_subImage/m_subAudio.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubNPC subclass."
+        }
+      },
+      "required": [
+        "m_fPhaseOffset",
+        "m_bAutoConnectEndPoints",
+        "m_subNPC"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "PathTracingPathOptionsBase"
+      ],
+      "x-unity-type": {
+        "class": "PathTracingPathUserDef",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "PathTracingVisualLine": {
+      "title": "PathTracingVisualLine",
+      "description": "Designer term: Line Type: Line.\n\nRenders the traced path as a Unity LineRenderer.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathDisplayOptions.cs:85`.",
+      "type": "object",
+      "properties": {
+        "m_colorLine": {
+          "$ref": "#/$defs/Color",
+          "description": "Line color."
+        },
+        "m_fLineSize": {
+          "type": "number",
+          "description": "Line width.",
+          "default": 1.0
+        },
+        "m_bIsBehind": {
+          "type": "boolean",
+          "description": "Whether the line renders behind the traced player sprite (sortingOrder -1) or in front (+1).",
+          "default": true
+        }
+      },
+      "required": [
+        "m_colorLine",
+        "m_fLineSize",
+        "m_bIsBehind"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "PathTracingVisualOptionBase"
+      ],
+      "x-unity-type": {
+        "class": "PathTracingVisualLine",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "PathTracingVisualNone": {
+      "title": "PathTracingVisualNone",
+      "description": "Designer term: Line Type: None.\n\nRenders no visual path at all.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathDisplayOptions.cs:457`.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false,
+      "x-bases": [
+        "PathTracingVisualOptionBase"
+      ],
+      "x-unity-type": {
+        "class": "PathTracingVisualNone",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "PathTracingVisualOptionBase": {
+      "title": "PathTracingVisualOptionBase",
+      "description": "Designer term: Line Type.\n\nAbstract root of LinkedBehaviorPathTracing.m_pathLineOption: how (or whether) the traced path is drawn (None/Line/User_Defined). Declares no fields.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathDisplayOptions.cs:22`.",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false,
+      "x-unity-type": {
+        "class": "PathTracingVisualOptionBase",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "PathTracingVisualUserDefined": {
+      "title": "PathTracingVisualUserDefined",
+      "description": "Designer term: Line Type: User Defined.\n\nRenders the traced path as a custom textured mesh ribbon using a resource image, falling back to a plain white PathTracingVisualLine if no sprite is resolved.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/LinkedBehaviors/LinkedBehaviors/PathTracing/PathDisplayOptions.cs:257`.",
+      "type": "object",
+      "properties": {
+        "m_fPathWidth": {
+          "type": "number",
+          "description": "World-space width of the textured ribbon mesh.",
+          "default": 10.0
+        },
+        "m_subTrialObjectImage": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectImage",
+          "description": "Custom resource image tiled along the path; same class as SubTrialObject.m_subImage (see classes.SubTrialObjectImage).\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectImage subclass."
+        }
+      },
+      "required": [
+        "m_fPathWidth",
+        "m_subTrialObjectImage"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "PathTracingVisualOptionBase"
+      ],
+      "x-unity-type": {
+        "class": "PathTracingVisualUserDefined",
+        "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
     "Quaternion": {
       "title": "Quaternion",
       "description": "Unity Quaternion, serialized as a plain object.",
@@ -5214,7 +7168,43 @@
                 "$ref": "#/$defs/ManagedRef_InstructionsTemplate"
               },
               {
+                "$ref": "#/$defs/ManagedRef_LBIMultiQueryBase"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_LBIOverrideABTrials"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_LBIOverrideBase"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_LBIOverridePathTracing"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_LBIOverrideQuery"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_LBIQueryButton"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_LBIQueryQuestion"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_LBIQueryStim"
+              },
+              {
                 "$ref": "#/$defs/ManagedRef_LSLNode"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_LinkedBehaviorABTrails"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_LinkedBehaviorBase"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_LinkedBehaviorPathTracing"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_LinkedBehaviorQuery"
               },
               {
                 "$ref": "#/$defs/ManagedRef_MaskRes"
@@ -5226,13 +7216,64 @@
                 "$ref": "#/$defs/ManagedRef_NodeConditionalLogic"
               },
               {
+                "$ref": "#/$defs/ManagedRef_PathTracingColliderState"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_PathTracingColliderStateOff"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_PathTracingColliderStateOn"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_PathTracingHighLighOff"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_PathTracingHighLightOn"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_PathTracingHighlightOptions"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_PathTracingPathEllipsisDef"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_PathTracingPathOptionsBase"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_PathTracingPathRectangleDef"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_PathTracingPathUserDef"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_PathTracingVisualLine"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_PathTracingVisualNone"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_PathTracingVisualOptionBase"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_PathTracingVisualUserDefined"
+              },
+              {
                 "$ref": "#/$defs/ManagedRef_RepeatEndNode"
               },
               {
                 "$ref": "#/$defs/ManagedRef_RepeatStartNode"
               },
               {
+                "$ref": "#/$defs/ManagedRef_RichTextContentData"
+              },
+              {
                 "$ref": "#/$defs/ManagedRef_StartNode"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_SubTrialObjectAudio"
+              },
+              {
+                "$ref": "#/$defs/ManagedRef_SubTrialObjectImage"
               },
               {
                 "$ref": "#/$defs/ManagedRef_Task2dBlockNode"
@@ -5590,40 +7631,41 @@
     },
     "RichTextContentData": {
       "title": "RichTextContentData",
-      "description": "Serializable authored rich-text payload for the Text Editor feature that lets a designer overlay TMP text on top of a resource's image. Held by CustomTextResource.m_textContent (5 of this group's 7 concrete resource types). Lives in a separate TextEditor source subtree; included here only because it's reached through a field this group owns.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/TextEditor/Scripts/RichTextContentData.cs:26`.",
+      "description": "Designer term: Authored text.\n\nPersisted state for rich text authored via the Text Editor UI and attached to a SubTrialObjectInstance (TMP rich-text string, font size/ratio, alignment, color, auto-scale).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/TextEditor/Scripts/RichTextContentData.cs:26`.",
       "type": "object",
       "properties": {
         "m_richText": {
           "type": "string",
-          "description": "Literal TextMeshPro rich-text string (may contain tags like `<b>,` `<i>)` overlaid on the resource's image."
+          "description": "Literal TMP rich-text string (may contain tags like `<b>,` `<i>).`"
         },
         "m_defaultFontSize": {
           "type": "integer",
-          "description": "Font size normalized to 96 DPI; runtime scales it by the active DPI via AuthoredTextDpiUtility.",
+          "description": "Font size normalized to 96 DPI, applied to the whole text block.",
           "default": 32
         },
         "m_fontSizeImageHeightRatio": {
           "type": "number",
-          "description": "Font size expressed as a ratio of the visible image/text rect height; a negative value means the data predates image-relative sizing and the legacy DPI-based size is used instead.",
+          "description": "Font size as a ratio of the visible image/text rect height; negative means 'saved before image-relative sizing existed' (falls back to m_defaultFontSize).",
           "default": -1.0
         },
         "m_horizontalAlignment": {
           "type": "integer",
-          "description": "Horizontal text alignment for the overlay."
+          "description": "TextMeshPro horizontal alignment; third-party TMPro enum, values not enumerated here.\n\nNote: Default Left per field initializer; third-party (TMPro) enum.",
+          "default": 1
         },
         "m_verticalAlignment": {
           "type": "integer",
-          "description": "Vertical text alignment for the overlay."
+          "description": "TextMeshPro vertical alignment; third-party TMPro enum, values not enumerated here.\n\nNote: Default Top; third-party (TMPro) enum.",
+          "default": 0
         },
         "m_enableAutoScale": {
           "type": "boolean",
-          "description": "Enables TMP auto-sizing for the text overlay preview.",
+          "description": "Enables TMP auto-sizing for preview rendering.",
           "default": false
         },
         "m_fontColorHex": {
           "type": "string",
-          "description": "Font color stored as an HTML hex string for safe JSON round-tripping.",
-          "default": "#000000"
+          "description": "Font color as an HTML hex string (chosen over a Color field 'for safe JSON serialization' per the class's own doc comment)."
         },
         "m_fontIndex": {
           "type": "integer",
@@ -5641,7 +7683,12 @@
         "m_fontColorHex",
         "m_fontIndex"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-unity-type": {
+        "class": "RichTextContentData",
+        "ns": "MERIT.SharedCore.UI.TextEditor",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
     },
     "RidPointer": {
       "title": "Reference pointer",
@@ -5885,6 +7932,984 @@
       "x-bases": [
         "TrialObjectVariables"
       ]
+    },
+    "SubBackGround": {
+      "title": "SubBackGround",
+      "description": "Designer term: Background.\n\nA static background tile/decoration dropped into the continuous task's play area (ContinousTrialObjectBase.m_listSubBackGroundObjs). Purely visual: no health/behavior-relevant collider by default (SpriteCollider defaults to None) and GetColorString '#Ff0000' is only the 2d-Editor UI tint.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/SubObjects/SubBackGround.cs:12`.",
+      "type": "object",
+      "properties": {
+        "m_color": {
+          "$ref": "#/$defs/Color",
+          "description": "UI-only tint used by the 2d Editor to color-code this sub-object's row/handle (each concrete subclass overwrites it in its constructor from its own GetColorString hex, e.g. SubPlayer='#00FF00'). Not the rendered sprite color (see m_colorSprite on each concrete subclass).\n\nNote: protected, not reflected (no NamedOrder) - editor bookkeeping only."
+        },
+        "m_subImage": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectImage",
+          "description": "Lazily-created image component (resource name + Sprite) used when the sub-object's SpriteType is Custom. Null until first accessed via GetTileImageData.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectImage subclass."
+        },
+        "m_subAudio": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectAudio",
+          "description": "Lazily-created audio component (resource name + AudioClip) playable on this sub-object. Null until first accessed via GetAudio.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectAudio subclass."
+        },
+        "m_listBehaviors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RidPointer"
+          },
+          "x-ref-base": "BehaviorBase",
+          "description": "Generic per-sub-object behaviors (Appear/Disappear/Flutter/Click/DrawPath/Health/motion, etc.) added to the spawned GameObject at trial start. BehaviorBase and its full concrete family are already recorded in classes/resources.json (ref_families.BehaviorBase) - not redone here.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a BehaviorBase subclass.",
+          "default": []
+        },
+        "m_linkedBehavior": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "LinkedBehaviorBase",
+          "description": "At most one 'Linked Behavior' (AB Trails / Path Tracing / Query) that ties this sub-object's instances together with ordering/response rules; each instance of this sub-object then gets a matching LBIOverrideBase (see SubTrialObjectInstance.m_linkedBehavior) auto-constructed via ConstructNewLinkedOverride(). See ref_families.LinkedBehaviorBase.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a LinkedBehaviorBase subclass."
+        },
+        "m_sName": {
+          "type": "string",
+          "description": "Designer-facing name of this background instance; UI only."
+        },
+        "m_v2Size": {
+          "$ref": "#/$defs/Vector2",
+          "description": "World size (engine units, not px) the sprite/collider is stretched to."
+        },
+        "m_fRotation": {
+          "type": "number",
+          "description": "Z-axis rotation in degrees.",
+          "default": 0.0
+        },
+        "m_v2Scale": {
+          "$ref": "#/$defs/Vector2",
+          "description": "Uniform/non-uniform multiplier applied on top of m_v2Size via transform.localScale."
+        },
+        "m_colorSprite": {
+          "$ref": "#/$defs/Color",
+          "description": "Actual rendered SpriteRenderer.color tint."
+        },
+        "m_spriteType": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "x-enumNames": [
+            "Shape",
+            "Custom"
+          ],
+          "description": "Shape (built-in primitive) vs Custom (a resource-backed sprite via m_subImage).",
+          "default": 0
+        },
+        "m_spriteShape": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "x-enumNames": [
+            "Triangle",
+            "Square",
+            "Circle",
+            "Capsule",
+            "Isometric_Diamond",
+            "Flat_Hexagon",
+            "Pointed_Hexagon"
+          ],
+          "description": "Which built-in primitive shape to draw when m_spriteType==Shape; default Square.",
+          "default": 1
+        },
+        "m_spriteCollider": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "x-enumNames": [
+            "None",
+            "Square",
+            "Circle"
+          ],
+          "description": "Physics2D collider to attach; default None (backgrounds are non-interactive by default).",
+          "default": 0
+        },
+        "m_listInstancePositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubTrialObjectInstance"
+          },
+          "description": "One entry per placed copy of this background tile.",
+          "default": []
+        }
+      },
+      "required": [
+        "m_color",
+        "m_subImage",
+        "m_subAudio",
+        "m_listBehaviors",
+        "m_linkedBehavior",
+        "m_sName",
+        "m_v2Size",
+        "m_fRotation",
+        "m_v2Scale",
+        "m_colorSprite",
+        "m_spriteType",
+        "m_spriteShape",
+        "m_spriteCollider",
+        "m_listInstancePositions"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "SubTrialObject"
+      ]
+    },
+    "SubCollider": {
+      "title": "SubCollider",
+      "description": "Designer term: Collider tile.\n\nA tile placed into a Unity Tilemap (ContinousTrialObjectBase.m_listSubColliders) rather than as a free-floating GameObject; used to build maze/level-layout geometry. Each placement (SubTileMapInstance) carries its own set of per-location tile images (TileLocations) instead of a single sprite.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/SubObjects/SubCollider.cs:17`.",
+      "type": "object",
+      "properties": {
+        "m_color": {
+          "$ref": "#/$defs/Color",
+          "description": "UI-only tint used by the 2d Editor to color-code this sub-object's row/handle (each concrete subclass overwrites it in its constructor from its own GetColorString hex, e.g. SubPlayer='#00FF00'). Not the rendered sprite color (see m_colorSprite on each concrete subclass).\n\nNote: protected, not reflected (no NamedOrder) - editor bookkeeping only."
+        },
+        "m_subImage": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectImage",
+          "description": "Lazily-created image component (resource name + Sprite) used when the sub-object's SpriteType is Custom. Null until first accessed via GetTileImageData.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectImage subclass."
+        },
+        "m_subAudio": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectAudio",
+          "description": "Lazily-created audio component (resource name + AudioClip) playable on this sub-object. Null until first accessed via GetAudio.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectAudio subclass."
+        },
+        "m_listBehaviors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RidPointer"
+          },
+          "x-ref-base": "BehaviorBase",
+          "description": "Generic per-sub-object behaviors (Appear/Disappear/Flutter/Click/DrawPath/Health/motion, etc.) added to the spawned GameObject at trial start. BehaviorBase and its full concrete family are already recorded in classes/resources.json (ref_families.BehaviorBase) - not redone here.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a BehaviorBase subclass.",
+          "default": []
+        },
+        "m_linkedBehavior": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "LinkedBehaviorBase",
+          "description": "At most one 'Linked Behavior' (AB Trails / Path Tracing / Query) that ties this sub-object's instances together with ordering/response rules; each instance of this sub-object then gets a matching LBIOverrideBase (see SubTrialObjectInstance.m_linkedBehavior) auto-constructed via ConstructNewLinkedOverride(). See ref_families.LinkedBehaviorBase.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a LinkedBehaviorBase subclass."
+        },
+        "m_sName": {
+          "type": "string",
+          "description": "Designer-facing name; UI only."
+        },
+        "m_v2Size": {
+          "$ref": "#/$defs/Vector2",
+          "description": "World size of one tile."
+        },
+        "m_fRotation": {
+          "type": "number",
+          "description": "Z-axis rotation in degrees.",
+          "default": 0.0
+        },
+        "m_v2Scale": {
+          "$ref": "#/$defs/Vector2",
+          "description": "Uniform/non-uniform scale multiplier."
+        },
+        "m_colorSprite": {
+          "$ref": "#/$defs/Color",
+          "description": "Rendered tile tint."
+        },
+        "m_spriteType": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "x-enumNames": [
+            "Shape",
+            "Custom"
+          ],
+          "description": "Shape vs Custom image source for the tile.",
+          "default": 0
+        },
+        "m_spriteShape": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "x-enumNames": [
+            "Triangle",
+            "Square",
+            "Circle",
+            "Capsule",
+            "Isometric_Diamond",
+            "Flat_Hexagon",
+            "Pointed_Hexagon"
+          ],
+          "description": "Built-in primitive shape when m_spriteType==Shape.",
+          "default": 1
+        },
+        "m_spriteCollider": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "x-enumNames": [
+            "None",
+            "Square",
+            "Circle"
+          ],
+          "description": "Physics2D collider shape for this tile type.",
+          "default": 0
+        },
+        "m_tile": {
+          "$ref": "#/$defs/UnityObjectRef",
+          "description": "Unity Tilemap Tile asset backing this collider definition. UnityEngine.Object reference - serializes as `{\"instanceID\":N},` meaningless outside the editor/project.\n\nNote: UnityEngine.Object ref per serialization rules; GetTile lazily creates a placeholder Tile() if null."
+        },
+        "m_listTileInstances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubTileMapInstance"
+          },
+          "description": "One entry per Tilemap placement of this collider tile; this is SubCollider's own instance-position list (overrides the inherited GetInstancePositions by casting this list).",
+          "default": []
+        }
+      },
+      "required": [
+        "m_color",
+        "m_subImage",
+        "m_subAudio",
+        "m_listBehaviors",
+        "m_linkedBehavior",
+        "m_sName",
+        "m_v2Size",
+        "m_fRotation",
+        "m_v2Scale",
+        "m_colorSprite",
+        "m_spriteType",
+        "m_spriteShape",
+        "m_spriteCollider",
+        "m_tile",
+        "m_listTileInstances"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "SubTrialObject"
+      ]
+    },
+    "SubInstructions": {
+      "title": "SubInstructions",
+      "description": "Designer term: Instructions panel.\n\nAn in-scene instructions/overlay panel placed into the continuous task (ContinousTrialObjectBase.m_listSubInstrcuts). Structurally identical to SubBackGround (same reflected field set); distinguished only by GetSubTrialObjectType==Instructions (drawn on the 'Instructions' sorting layer) and its UI color '#808080'.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/SubObjects/SubInstructions.cs:12`.",
+      "type": "object",
+      "properties": {
+        "m_color": {
+          "$ref": "#/$defs/Color",
+          "description": "UI-only tint used by the 2d Editor to color-code this sub-object's row/handle (each concrete subclass overwrites it in its constructor from its own GetColorString hex, e.g. SubPlayer='#00FF00'). Not the rendered sprite color (see m_colorSprite on each concrete subclass).\n\nNote: protected, not reflected (no NamedOrder) - editor bookkeeping only."
+        },
+        "m_subImage": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectImage",
+          "description": "Lazily-created image component (resource name + Sprite) used when the sub-object's SpriteType is Custom. Null until first accessed via GetTileImageData.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectImage subclass."
+        },
+        "m_subAudio": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectAudio",
+          "description": "Lazily-created audio component (resource name + AudioClip) playable on this sub-object. Null until first accessed via GetAudio.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectAudio subclass."
+        },
+        "m_listBehaviors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RidPointer"
+          },
+          "x-ref-base": "BehaviorBase",
+          "description": "Generic per-sub-object behaviors (Appear/Disappear/Flutter/Click/DrawPath/Health/motion, etc.) added to the spawned GameObject at trial start. BehaviorBase and its full concrete family are already recorded in classes/resources.json (ref_families.BehaviorBase) - not redone here.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a BehaviorBase subclass.",
+          "default": []
+        },
+        "m_linkedBehavior": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "LinkedBehaviorBase",
+          "description": "At most one 'Linked Behavior' (AB Trails / Path Tracing / Query) that ties this sub-object's instances together with ordering/response rules; each instance of this sub-object then gets a matching LBIOverrideBase (see SubTrialObjectInstance.m_linkedBehavior) auto-constructed via ConstructNewLinkedOverride(). See ref_families.LinkedBehaviorBase.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a LinkedBehaviorBase subclass."
+        },
+        "m_sName": {
+          "type": "string",
+          "description": "Designer-facing name; UI only."
+        },
+        "m_v2Size": {
+          "$ref": "#/$defs/Vector2",
+          "description": "World size of the panel."
+        },
+        "m_fRotation": {
+          "type": "number",
+          "description": "Z-axis rotation in degrees.",
+          "default": 0.0
+        },
+        "m_v2Scale": {
+          "$ref": "#/$defs/Vector2",
+          "description": "Scale multiplier."
+        },
+        "m_colorSprite": {
+          "$ref": "#/$defs/Color",
+          "description": "Rendered tint."
+        },
+        "m_spriteType": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "x-enumNames": [
+            "Shape",
+            "Custom"
+          ],
+          "description": "Shape vs Custom image source.",
+          "default": 0
+        },
+        "m_spriteShape": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "x-enumNames": [
+            "Triangle",
+            "Square",
+            "Circle",
+            "Capsule",
+            "Isometric_Diamond",
+            "Flat_Hexagon",
+            "Pointed_Hexagon"
+          ],
+          "description": "Built-in primitive shape when m_spriteType==Shape.",
+          "default": 1
+        },
+        "m_spriteCollider": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "x-enumNames": [
+            "None",
+            "Square",
+            "Circle"
+          ],
+          "description": "Physics2D collider shape.",
+          "default": 0
+        },
+        "m_listInstancePositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubTrialObjectInstance"
+          },
+          "description": "One entry per placed copy of this instructions panel.",
+          "default": []
+        }
+      },
+      "required": [
+        "m_color",
+        "m_subImage",
+        "m_subAudio",
+        "m_listBehaviors",
+        "m_linkedBehavior",
+        "m_sName",
+        "m_v2Size",
+        "m_fRotation",
+        "m_v2Scale",
+        "m_colorSprite",
+        "m_spriteType",
+        "m_spriteShape",
+        "m_spriteCollider",
+        "m_listInstancePositions"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "SubTrialObject"
+      ]
+    },
+    "SubNPC": {
+      "title": "SubNPC",
+      "description": "Designer term: NPC.\n\nA non-player character in the continuous task (ContinousTrialObjectBase.m_listSubNPCS). On spawn it is given a static Rigidbody2D and a BehaviorHealth built from m_fHealth/m_fLives (BehaviorHealth/BehaviorControllerHealth are part of the already-recorded BehaviorBase family in classes/resources.json).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/SubObjects/SubNPC.cs:10`.",
+      "type": "object",
+      "properties": {
+        "m_color": {
+          "$ref": "#/$defs/Color",
+          "description": "UI-only tint used by the 2d Editor to color-code this sub-object's row/handle (each concrete subclass overwrites it in its constructor from its own GetColorString hex, e.g. SubPlayer='#00FF00'). Not the rendered sprite color (see m_colorSprite on each concrete subclass).\n\nNote: protected, not reflected (no NamedOrder) - editor bookkeeping only."
+        },
+        "m_subImage": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectImage",
+          "description": "Lazily-created image component (resource name + Sprite) used when the sub-object's SpriteType is Custom. Null until first accessed via GetTileImageData.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectImage subclass."
+        },
+        "m_subAudio": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectAudio",
+          "description": "Lazily-created audio component (resource name + AudioClip) playable on this sub-object. Null until first accessed via GetAudio.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectAudio subclass."
+        },
+        "m_listBehaviors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RidPointer"
+          },
+          "x-ref-base": "BehaviorBase",
+          "description": "Generic per-sub-object behaviors (Appear/Disappear/Flutter/Click/DrawPath/Health/motion, etc.) added to the spawned GameObject at trial start. BehaviorBase and its full concrete family are already recorded in classes/resources.json (ref_families.BehaviorBase) - not redone here.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a BehaviorBase subclass.",
+          "default": []
+        },
+        "m_linkedBehavior": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "LinkedBehaviorBase",
+          "description": "At most one 'Linked Behavior' (AB Trails / Path Tracing / Query) that ties this sub-object's instances together with ordering/response rules; each instance of this sub-object then gets a matching LBIOverrideBase (see SubTrialObjectInstance.m_linkedBehavior) auto-constructed via ConstructNewLinkedOverride(). See ref_families.LinkedBehaviorBase.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a LinkedBehaviorBase subclass."
+        },
+        "m_listInstancePositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubTrialObjectInstance"
+          },
+          "description": "One entry per placed copy of this NPC/Player (position, label, per-instance color/linked-behavior-override/rich text). Exposed via the abstract GetInstancePositions.",
+          "default": []
+        },
+        "m_sName": {
+          "type": "string",
+          "description": "Designer-facing name; UI only."
+        },
+        "m_v2Size": {
+          "$ref": "#/$defs/Vector2",
+          "description": "World size of the NPC sprite/collider."
+        },
+        "m_fRotation": {
+          "type": "number",
+          "description": "Z-axis rotation in degrees.",
+          "default": 0.0
+        },
+        "m_v2Scale": {
+          "$ref": "#/$defs/Vector2",
+          "description": "Scale multiplier."
+        },
+        "m_fHealth": {
+          "type": "number",
+          "description": "Starting health; consumed by BehaviorHealth (resources.json family) when constructed in SubNPC.ConstructObject.",
+          "default": 1.0
+        },
+        "m_fLives": {
+          "type": "integer",
+          "description": "Starting life count, alongside Health.\n\nNote: Field is declared as int but named m_fLives (float-style Hungarian prefix on an int field) - likely copy/paste from a float field.",
+          "default": 1
+        },
+        "m_colorSprite": {
+          "$ref": "#/$defs/Color",
+          "description": "Rendered tint."
+        },
+        "m_spriteType": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "x-enumNames": [
+            "Shape",
+            "Custom"
+          ],
+          "description": "Shape vs Custom image source.",
+          "default": 0
+        },
+        "m_spriteShape": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "x-enumNames": [
+            "Triangle",
+            "Square",
+            "Circle",
+            "Capsule",
+            "Isometric_Diamond",
+            "Flat_Hexagon",
+            "Pointed_Hexagon"
+          ],
+          "description": "Built-in primitive shape when m_spriteType==Shape; defaults to Circle (unlike BackGround/Instructions' Square default).",
+          "default": 2
+        },
+        "m_spriteCollider": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "x-enumNames": [
+            "None",
+            "Square",
+            "Circle"
+          ],
+          "description": "Physics2D collider shape; defaults to Square (unlike BackGround's None default) since NPCs are normally interactive.",
+          "default": 1
+        }
+      },
+      "required": [
+        "m_color",
+        "m_subImage",
+        "m_subAudio",
+        "m_listBehaviors",
+        "m_linkedBehavior",
+        "m_listInstancePositions",
+        "m_sName",
+        "m_v2Size",
+        "m_fRotation",
+        "m_v2Scale",
+        "m_fHealth",
+        "m_fLives",
+        "m_colorSprite",
+        "m_spriteType",
+        "m_spriteShape",
+        "m_spriteCollider"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "SubTrialObjectChar",
+        "SubTrialObject"
+      ]
+    },
+    "SubPlayer": {
+      "title": "SubPlayer",
+      "description": "Designer term: Player character.\n\nThe player-controlled avatar in the continuous task (ContinousTrialObjectBase.m_listSubPlayers). Code comments explicitly say the system is only built/tested for one of these per trial. On spawn gets a Dynamic, continuous-collision Rigidbody2D, a BehaviorHealth, and (if set) runs its SubTrialObject.m_linkedBehavior's CreateLinkedBehavior.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/SubObjects/SubPlayer.cs:17`.",
+      "type": "object",
+      "properties": {
+        "m_color": {
+          "$ref": "#/$defs/Color",
+          "description": "UI-only tint used by the 2d Editor to color-code this sub-object's row/handle (each concrete subclass overwrites it in its constructor from its own GetColorString hex, e.g. SubPlayer='#00FF00'). Not the rendered sprite color (see m_colorSprite on each concrete subclass).\n\nNote: protected, not reflected (no NamedOrder) - editor bookkeeping only."
+        },
+        "m_subImage": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectImage",
+          "description": "Lazily-created image component (resource name + Sprite) used when the sub-object's SpriteType is Custom. Null until first accessed via GetTileImageData.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectImage subclass."
+        },
+        "m_subAudio": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectAudio",
+          "description": "Lazily-created audio component (resource name + AudioClip) playable on this sub-object. Null until first accessed via GetAudio.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectAudio subclass."
+        },
+        "m_listBehaviors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RidPointer"
+          },
+          "x-ref-base": "BehaviorBase",
+          "description": "Generic per-sub-object behaviors (Appear/Disappear/Flutter/Click/DrawPath/Health/motion, etc.) added to the spawned GameObject at trial start. BehaviorBase and its full concrete family are already recorded in classes/resources.json (ref_families.BehaviorBase) - not redone here.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a BehaviorBase subclass.",
+          "default": []
+        },
+        "m_linkedBehavior": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "LinkedBehaviorBase",
+          "description": "At most one 'Linked Behavior' (AB Trails / Path Tracing / Query) that ties this sub-object's instances together with ordering/response rules; each instance of this sub-object then gets a matching LBIOverrideBase (see SubTrialObjectInstance.m_linkedBehavior) auto-constructed via ConstructNewLinkedOverride(). See ref_families.LinkedBehaviorBase.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a LinkedBehaviorBase subclass."
+        },
+        "m_listInstancePositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubTrialObjectInstance"
+          },
+          "description": "One entry per placed copy of this NPC/Player (position, label, per-instance color/linked-behavior-override/rich text). Exposed via the abstract GetInstancePositions.",
+          "default": []
+        },
+        "m_sName": {
+          "type": "string",
+          "description": "Designer-facing name; UI only."
+        },
+        "m_v2Size": {
+          "$ref": "#/$defs/Vector2",
+          "description": "World size of the player sprite/collider."
+        },
+        "m_fRotation": {
+          "type": "number",
+          "description": "Z-axis rotation in degrees.",
+          "default": 0.0
+        },
+        "m_v2Scale": {
+          "$ref": "#/$defs/Vector2",
+          "description": "Scale multiplier."
+        },
+        "m_fHealth": {
+          "type": "number",
+          "description": "Starting health, feeds BehaviorHealth.",
+          "default": 1.0
+        },
+        "m_fLives": {
+          "type": "integer",
+          "description": "Starting life count.\n\nNote: Same m_fLives-is-an-int naming oddity as SubNPC.",
+          "default": 1
+        },
+        "m_colorSprite": {
+          "$ref": "#/$defs/Color",
+          "description": "Rendered tint."
+        },
+        "m_spriteType": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "x-enumNames": [
+            "Shape",
+            "Custom"
+          ],
+          "description": "Shape vs Custom image source.",
+          "default": 0
+        },
+        "m_spriteShape": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "x-enumNames": [
+            "Triangle",
+            "Square",
+            "Circle",
+            "Capsule",
+            "Isometric_Diamond",
+            "Flat_Hexagon",
+            "Pointed_Hexagon"
+          ],
+          "description": "Built-in primitive shape; defaults to Circle.",
+          "default": 2
+        },
+        "m_spriteCollider": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "x-enumNames": [
+            "None",
+            "Square",
+            "Circle"
+          ],
+          "description": "Physics2D collider shape; defaults to Circle.",
+          "default": 2
+        },
+        "m_subType": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128
+          ],
+          "x-enumNames": [
+            "BackGround",
+            "Tile",
+            "NPC",
+            "Player",
+            "Distractor",
+            "Instructions",
+            "Instance",
+            "TileMapInstance"
+          ],
+          "description": "Flags enum redundantly re-declaring this sub-object's own type `(Player=1<<3);` overrides the abstract GetSubTrialObjectType instead of a hardcoded constant like the other four classes use.",
+          "default": 8
+        }
+      },
+      "required": [
+        "m_color",
+        "m_subImage",
+        "m_subAudio",
+        "m_listBehaviors",
+        "m_linkedBehavior",
+        "m_listInstancePositions",
+        "m_sName",
+        "m_v2Size",
+        "m_fRotation",
+        "m_v2Scale",
+        "m_fHealth",
+        "m_fLives",
+        "m_colorSprite",
+        "m_spriteType",
+        "m_spriteShape",
+        "m_spriteCollider",
+        "m_subType"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "SubTrialObjectChar",
+        "SubTrialObject"
+      ]
+    },
+    "SubTileMapInstance": {
+      "title": "SubTileMapInstance",
+      "description": "Designer term: Collider tile placement.\n\nSubCollider's own instance-position subclass: a single Tilemap placement plus the list of per-location tile images that make it up (e.g. different sprites at different cells within the same placement).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/SubObjects/SubCollider.cs:274`.",
+      "type": "object",
+      "properties": {
+        "m_sLabel": {
+          "type": "string",
+          "description": "Optional text label rendered on this instance via its ContinousObjectCanvasHolder (falls back to GetRichTextData if set)."
+        },
+        "m_v2Position": {
+          "$ref": "#/$defs/Vector2",
+          "description": "World position this copy is spawned at.\n\nNote: Samples show m_listInstancePositions[] as a flat `{x,y}` object with no nesting - see in_samples_not_in_code; current code nests position one level deeper as m_v2Position.x/.y."
+        },
+        "m_color": {
+          "$ref": "#/$defs/Color",
+          "description": "Snapshot of the owning Sub* object's sprite color at construction time; restored by SubTrialObjectController.ResetColor after a timed color-change behavior."
+        },
+        "m_linkedBehavior": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "LBIOverrideBase",
+          "description": "Per-instance override data for whichever LinkedBehaviorBase is set on the owning Sub* object (e.g. this instance's AB-Trails visit Order); auto-constructed via the owning object's LinkedBehaviorBase.ConstructNewLinkedOverride(). See ref_families.LBIOverrideBase.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a LBIOverrideBase subclass."
+        },
+        "m_RichTextContentData": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "RichTextContentData",
+          "description": "Optional authored rich-text content (font/alignment/color) to show instead of the plain m_sLabel string.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a RichTextContentData subclass."
+        },
+        "m_newLocations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TileLocations"
+          },
+          "description": "Per-sub-location tile image + grid position data used to stamp this placement's tiles into the Unity Tilemap (SubTileInstanceGridController.CreateTiles).",
+          "default": []
+        }
+      },
+      "required": [
+        "m_sLabel",
+        "m_v2Position",
+        "m_color",
+        "m_linkedBehavior",
+        "m_RichTextContentData",
+        "m_newLocations"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "SubTrialObjectInstance"
+      ]
+    },
+    "SubTrialObject": {
+      "title": "SubTrialObject",
+      "description": "Abstract base for every element that can live inside a continuous-task 'tile' (ContinousTrialObjectBase's m_listSubBackGroundObjs/m_listSubColliders/m_listSubNPCS/m_listSubPlayers/m_listSubInstrcuts). Holds the shared visual (sprite/color/size/scale/rotation/collider), audio, per-instance-position list, and the two independent SerializeReference behavior slots (generic BehaviorBase list and a single LinkedBehaviorBase).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/SubObjects/Base/SubTrialObject.cs:108`.",
+      "type": "object",
+      "properties": {
+        "m_color": {
+          "$ref": "#/$defs/Color",
+          "description": "UI-only tint used by the 2d Editor to color-code this sub-object's row/handle (each concrete subclass overwrites it in its constructor from its own GetColorString hex, e.g. SubPlayer='#00FF00'). Not the rendered sprite color (see m_colorSprite on each concrete subclass).\n\nNote: protected, not reflected (no NamedOrder) - editor bookkeeping only."
+        },
+        "m_subImage": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectImage",
+          "description": "Lazily-created image component (resource name + Sprite) used when the sub-object's SpriteType is Custom. Null until first accessed via GetTileImageData.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectImage subclass."
+        },
+        "m_subAudio": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectAudio",
+          "description": "Lazily-created audio component (resource name + AudioClip) playable on this sub-object. Null until first accessed via GetAudio.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectAudio subclass."
+        },
+        "m_listBehaviors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RidPointer"
+          },
+          "x-ref-base": "BehaviorBase",
+          "description": "Generic per-sub-object behaviors (Appear/Disappear/Flutter/Click/DrawPath/Health/motion, etc.) added to the spawned GameObject at trial start. BehaviorBase and its full concrete family are already recorded in classes/resources.json (ref_families.BehaviorBase) - not redone here.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a BehaviorBase subclass.",
+          "default": []
+        },
+        "m_linkedBehavior": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "LinkedBehaviorBase",
+          "description": "At most one 'Linked Behavior' (AB Trails / Path Tracing / Query) that ties this sub-object's instances together with ordering/response rules; each instance of this sub-object then gets a matching LBIOverrideBase (see SubTrialObjectInstance.m_linkedBehavior) auto-constructed via ConstructNewLinkedOverride(). See ref_families.LinkedBehaviorBase.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a LinkedBehaviorBase subclass."
+        }
+      },
+      "required": [
+        "m_color",
+        "m_subImage",
+        "m_subAudio",
+        "m_listBehaviors",
+        "m_linkedBehavior"
+      ],
+      "additionalProperties": false
+    },
+    "SubTrialObjectAudio": {
+      "title": "SubTrialObjectAudio",
+      "description": "Designer term: Audio resource.\n\nResource-backed audio slot shared by every Sub* object's m_subAudio, matched by name against a BasicAudio Resource the same way the Image counterpart is.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/SubObjects/Base/SubTrialObject.cs:76`.",
+      "type": "object",
+      "properties": {
+        "m_sResourceName": {
+          "type": "string",
+          "description": "Name of the BasicAudio Resource this slot should play; matched by exact string equality."
+        },
+        "m_fOnsetTime": {
+          "type": "number",
+          "description": "Declared but has no getter anywhere in the class or its callers.\n\nNote: Unused/dead field - no GetX property exposes it.",
+          "default": 0.0
+        },
+        "m_fDurationTime": {
+          "type": "number",
+          "description": "Declared but has no getter anywhere in the class or its callers.\n\nNote: Unused/dead field - no GetX property exposes it.",
+          "default": 0.0
+        },
+        "m_clip": {
+          "$ref": "#/$defs/UnityObjectRef",
+          "description": "Resolved AudioClip. UnityEngine.Object reference - serializes as `{\"instanceID\":N},` meaningless outside the editor/project; real payload is m_sResourceName."
+        }
+      },
+      "required": [
+        "m_sResourceName",
+        "m_fOnsetTime",
+        "m_fDurationTime",
+        "m_clip"
+      ],
+      "additionalProperties": false,
+      "x-unity-type": {
+        "class": "SubTrialObjectAudio",
+        "ns": "MERIT.SharedCore.TaskComponents",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "SubTrialObjectChar": {
+      "title": "SubTrialObjectChar",
+      "description": "Abstract base shared by the two 'character' sub-objects (SubNPC, SubPlayer): adds Health/Lives (used to procedurally spin up a BehaviorHealth at spawn) and its own typed instance-position list.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/SubObjects/Base/SubTrialObjectChar.cs:17`.",
+      "type": "object",
+      "properties": {
+        "m_color": {
+          "$ref": "#/$defs/Color",
+          "description": "UI-only tint used by the 2d Editor to color-code this sub-object's row/handle (each concrete subclass overwrites it in its constructor from its own GetColorString hex, e.g. SubPlayer='#00FF00'). Not the rendered sprite color (see m_colorSprite on each concrete subclass).\n\nNote: protected, not reflected (no NamedOrder) - editor bookkeeping only."
+        },
+        "m_subImage": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectImage",
+          "description": "Lazily-created image component (resource name + Sprite) used when the sub-object's SpriteType is Custom. Null until first accessed via GetTileImageData.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectImage subclass."
+        },
+        "m_subAudio": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "SubTrialObjectAudio",
+          "description": "Lazily-created audio component (resource name + AudioClip) playable on this sub-object. Null until first accessed via GetAudio.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a SubTrialObjectAudio subclass."
+        },
+        "m_listBehaviors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RidPointer"
+          },
+          "x-ref-base": "BehaviorBase",
+          "description": "Generic per-sub-object behaviors (Appear/Disappear/Flutter/Click/DrawPath/Health/motion, etc.) added to the spawned GameObject at trial start. BehaviorBase and its full concrete family are already recorded in classes/resources.json (ref_families.BehaviorBase) - not redone here.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a BehaviorBase subclass.",
+          "default": []
+        },
+        "m_linkedBehavior": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "LinkedBehaviorBase",
+          "description": "At most one 'Linked Behavior' (AB Trails / Path Tracing / Query) that ties this sub-object's instances together with ordering/response rules; each instance of this sub-object then gets a matching LBIOverrideBase (see SubTrialObjectInstance.m_linkedBehavior) auto-constructed via ConstructNewLinkedOverride(). See ref_families.LinkedBehaviorBase.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a LinkedBehaviorBase subclass."
+        },
+        "m_listInstancePositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubTrialObjectInstance"
+          },
+          "description": "One entry per placed copy of this NPC/Player (position, label, per-instance color/linked-behavior-override/rich text). Exposed via the abstract GetInstancePositions.",
+          "default": []
+        }
+      },
+      "required": [
+        "m_color",
+        "m_subImage",
+        "m_subAudio",
+        "m_listBehaviors",
+        "m_linkedBehavior",
+        "m_listInstancePositions"
+      ],
+      "additionalProperties": false,
+      "x-bases": [
+        "SubTrialObject"
+      ]
+    },
+    "SubTrialObjectImage": {
+      "title": "SubTrialObjectImage",
+      "description": "Designer term: Image resource.\n\nResource-backed image slot shared by every Sub* object's m_subImage and by PathTracingVisualUserDefined's custom line texture. Links to a BasicImage Resource purely by name (m_sResourceName), matched at play time the same way FixationVar etc. do in classes/resources.json/templates.json.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/SubObjects/Base/SubTrialObject.cs:39`.",
+      "type": "object",
+      "properties": {
+        "m_sResourceName": {
+          "type": "string",
+          "description": "Name of the BasicImage Resource this slot should display; matched by exact string equality at play/preview time."
+        },
+        "m_sprite": {
+          "$ref": "#/$defs/UnityObjectRef",
+          "description": "Resolved Sprite. UnityEngine.Object reference - serializes as `{\"instanceID\":N},` meaningless outside the editor/project; the real payload is m_sResourceName."
+        }
+      },
+      "required": [
+        "m_sResourceName",
+        "m_sprite"
+      ],
+      "additionalProperties": false,
+      "x-unity-type": {
+        "class": "SubTrialObjectImage",
+        "ns": "MERIT.SharedCore.TaskComponents",
+        "asm": "MERIT.SharedCore.TaskComponents"
+      }
+    },
+    "SubTrialObjectInstance": {
+      "title": "SubTrialObjectInstance",
+      "description": "Designer term: Instance position.\n\nOne placed copy of a Sub* object: its world position, an editor label, a per-instance color snapshot, an optional per-instance linked-behavior override, and optional rich text. Held in plain (non-SerializeReference) Lists typed per owning class (e.g. SubTrialObjectChar.m_listInstancePositions, SubBackGround/SubInstructions' own lists); SubCollider instead uses the subclass SubTileMapInstance.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/SubObjects/Instances/SubTrialObjectInstance.cs:9`.",
+      "type": "object",
+      "properties": {
+        "m_sLabel": {
+          "type": "string",
+          "description": "Optional text label rendered on this instance via its ContinousObjectCanvasHolder (falls back to GetRichTextData if set)."
+        },
+        "m_v2Position": {
+          "$ref": "#/$defs/Vector2",
+          "description": "World position this copy is spawned at.\n\nNote: Samples show m_listInstancePositions[] as a flat `{x,y}` object with no nesting - see in_samples_not_in_code; current code nests position one level deeper as m_v2Position.x/.y."
+        },
+        "m_color": {
+          "$ref": "#/$defs/Color",
+          "description": "Snapshot of the owning Sub* object's sprite color at construction time; restored by SubTrialObjectController.ResetColor after a timed color-change behavior."
+        },
+        "m_linkedBehavior": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "LBIOverrideBase",
+          "description": "Per-instance override data for whichever LinkedBehaviorBase is set on the owning Sub* object (e.g. this instance's AB-Trails visit Order); auto-constructed via the owning object's LinkedBehaviorBase.ConstructNewLinkedOverride(). See ref_families.LBIOverrideBase.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a LBIOverrideBase subclass."
+        },
+        "m_RichTextContentData": {
+          "$ref": "#/$defs/RidPointer",
+          "x-ref-base": "RichTextContentData",
+          "description": "Optional authored rich-text content (font/alignment/color) to show instead of the plain m_sLabel string.\n\nPolymorphic: a `{rid}` pointer into `references`; the target must be a RichTextContentData subclass."
+        }
+      },
+      "required": [
+        "m_sLabel",
+        "m_v2Position",
+        "m_color",
+        "m_linkedBehavior",
+        "m_RichTextContentData"
+      ],
+      "additionalProperties": false
     },
     "TargetData": {
       "title": "TargetData",
@@ -6244,6 +9269,30 @@
         "m_sName",
         "m_listPos",
         "m_sMat"
+      ],
+      "additionalProperties": false
+    },
+    "TileLocations": {
+      "title": "TileLocations",
+      "description": "Designer term: Tile location.\n\nOne image + the set of Tilemap grid cells (Vector3Int) it should be stamped onto, inside a SubTileMapInstance.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialObjects/ContinousTrialObject/SubObjects/SubCollider.cs:300`.",
+      "type": "object",
+      "properties": {
+        "m_image": {
+          "$ref": "#/$defs/SubTrialObjectImage",
+          "description": "Image resource to render at each of m_listTilePositions.\n\nNote: Declared as plain [SerializeField] rather than [SerializeReference] like every other SubTrialObjectImage reference in this subtree (SubTrialObject.m_subImage, PathTracingVisualUserDefined.m_subTrialObjectImage) - inconsistent but harmless since SubTrialObjectImage is a concrete, non-polymorphic type either way."
+        },
+        "m_listTilePositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Vector3Int"
+          },
+          "description": "Grid cell coordinates (integer x,y,z) this image is stamped onto.",
+          "default": []
+        }
+      },
+      "required": [
+        "m_image",
+        "m_listTilePositions"
       ],
       "additionalProperties": false
     },

@@ -55,6 +55,21 @@ for f in args[1:]:
         for r in (d.get("references") or {}).get("RefIds", []):
             cls = r["type"]["class"]
             if cls and cls in defs: ptrs(r.get("data", {}), defs[cls], f"ref:{cls}#{r['rid']}", out)
+        # Unity writes each Trial Type's template once: a block's trial config holder must point at the SAME rid as the
+        # library's live template (the Unity editor matches them by object identity, Task2dValidations.DeleteTrialTemplate).
+        t2 = (d.get("m_TaskData") or {}).get("m_task2d") or {}
+        lib = set()
+        for tset in t2.get("m_listTrialLibrary") or []:
+            for root in tset.get("m_listRoots") or []:
+                for k, v in root.items():
+                    if isinstance(v, dict) and v.get("rid", -2) != -2: lib.add(v["rid"])
+        for r in (d.get("references") or {}).get("RefIds", []):
+            if r["type"]["class"] == "Task2dBlockNode":
+                for i, h in enumerate((r.get("data") or {}).get("m_listTrialConfigHolders") or []):
+                    hr = (h.get("m_trial2DTemplate") or {}).get("rid", -2)
+                    if hr != -2 and lib and hr not in lib:
+                        errs.append(f"ref:Task2dBlockNode#{r['rid']}.m_listTrialConfigHolders[{i}]: rid {hr} is not a library template (write the library's rid, not a copy)")
+                        tally["holder rid not shared with library"] += 1
         for path, rid, base in out:
             if rid == -2: continue
             if rid not in refs: errs.append(f"{path}: rid {rid} not in references"); tally["dangling rid"] += 1
