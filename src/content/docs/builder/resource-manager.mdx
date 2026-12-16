@@ -1,22 +1,40 @@
 ---
 title: "Resource Manager"
-description: "Resource sets and resources, with their key properties and correct responses."
+description: "Resource sets and resources, with their assets and correct responses."
 kind: screen
-figma: "11879:53014"
+figma: "12183:56951"
 terms: [resource-set, resource, key-property, correct-response]
 sidebar: { order: 2 }
 ---
 
 import FigmaFrame from '../../../components/FigmaFrame.astro';
 
+The Resource Manager has three levels: all resource sets, one set, one resource.
+
+## Resource sets
+
 <FigmaFrame name="resource-manager" />
 
-## Parts
+- **New Resource Set** and **Import Resource Set** (shown disabled in the designs).
+- One card per set: its name, its type as a chip (**Critical Stimulus**, **Fixation**), up to four thumbnails, the resource count (*12 Resources*), and a menu.
 
-- Resource sets, each a card with a name, a role tag such as **Critical Stimulus**, thumbnails and a count (*12 Resources*).
-- Inside a set, resources: a card per asset with its name and properties, e.g. *ConLeft, Correct Response: left*.
-- **New Resource** flow: **Assets** (Add Text, Audio, Visual), **Resource Name**, **Correct Response**.
+With no sets the page says *You currently have no resource sets. Add a new resource set or import existing to get started.*
 
-## States in the designs
+<FigmaFrame name="resource-manager-empty" />
 
-Empty, Empty Resource Set, Filled Resource Set, 3 Resource Sets. Delete Resource has a confirmation dialog.
+## One resource set
+
+<FigmaFrame name="resource-set" />
+
+- **Resource Set Name** and **Resource Set Type**, **Add Resource**, **Delete Resource Set**.
+- One card per resource: thumbnail, name, *Correct Response: left*, and a menu.
+
+## One resource
+
+<FigmaFrame name="resource-editor" />
+
+- Left: the set's resources, with **Add Resource**.
+- Centre: the asset preview with its file name and original size.
+- Right, **Resource Properties**: **Resource Name**; **Resource Conditions** (marked future); **Assets**: **Visual** (a URL), **Add Text**, **Add Audio**; **Additional Properties**: **Correct Response**, and more properties marked future.
+
+Asset fields are URLs, fetched when the task plays. A `github.com/…/blob/…` link is rewritten to `raw.githubusercontent.com/…`, the way the engine rewrites it, so the file carries the raw URL. See [the config file](../../reference/#media-is-a-url).

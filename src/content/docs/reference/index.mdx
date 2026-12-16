@@ -8,6 +8,10 @@ sidebar: { order: 0 }
 
 A MERIT config file is what the builder exports and the engine plays. Read the two sections below before any field: a reader who misses them cannot read a real file.
 
+## Files are `.txt`
+
+A config file is saved with a `.txt` extension. The Unity builder's open dialog lists only `.txt` files and every Unity save writes `.txt`, so a `.json` file cannot be opened there. The host app and the web loader do not check the extension.
+
 ## 1. The header line
 
 The file starts with a line of plain text, then JSON:
@@ -51,6 +55,10 @@ Fields that can hold different kinds of object (blocks and nodes, resources, tri
 ```
 
 `type` names the exact C# class, namespace and assembly. If any of the three is wrong, Unity drops the object **without an error**. Each polymorphic type's dictionary page lists its exact strings.
+
+## Media is a URL
+
+Images, audio and other media are plain URL strings in the file, fetched when the task plays. The engine rewrites `https://github.com/<owner>/<repo>/blob/<ref>/<path>` to `https://raw.githubusercontent.com/<owner>/<repo>/<ref>/<path>` before fetching; without that rewrite a GitHub link returns an HTML page instead of the image. The builder applies the same rewrite when a URL is entered, so the file carries the raw URL, and the JS player applies it on load for files written elsewhere.
 
 ## 3. No version field
 

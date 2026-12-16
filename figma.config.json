@@ -3,12 +3,55 @@
   "file": "At493jbA60ryh1XrjlQLjI",
   "scale": 1,
   "frames": [
-    { "name": "terminology", "node": "12196:72492", "caption": "Terminology diagram: how MERIT's objects relate" },
-    { "name": "home", "node": "11896:39556", "caption": "Task / Home" },
-    { "name": "resource-manager", "node": "11879:53014", "caption": "Task / Resource Manager" },
-    { "name": "input-manager", "node": "12196:69993", "caption": "Task / Input Manager, input selected" },
-    { "name": "trial-builder", "node": "12219:50762", "caption": "Task / Trial Builder, resource mapping" },
-    { "name": "new-trial-template", "node": "12196:70675", "caption": "New Trial Template modal" },
-    { "name": "block-sequencer", "node": "12278:89588", "caption": "Task / Block Sequencer, block selected" }
+    {
+      "name": "terminology",
+      "node": "12196:72492",
+      "caption": "Terminology diagram: how MERIT's objects relate"
+    },
+    {
+      "name": "home",
+      "node": "11896:39556",
+      "caption": "Task / Home"
+    },
+    {
+      "name": "resource-manager",
+      "node": "12183:56951",
+      "caption": "Task / Resource Manager, three resource sets"
+    },
+    {
+      "name": "resource-manager-empty",
+      "node": "12182:46029",
+      "caption": "Task / Resource Manager, empty"
+    },
+    {
+      "name": "resource-set",
+      "node": "12183:56807",
+      "caption": "Task / Resource Manager / a resource set"
+    },
+    {
+      "name": "resource-editor",
+      "node": "12183:55865",
+      "caption": "Task / Resource Manager / a resource, correct response being set"
+    },
+    {
+      "name": "input-manager",
+      "node": "12196:69993",
+      "caption": "Task / Input Manager, input selected"
+    },
+    {
+      "name": "trial-builder",
+      "node": "12219:50762",
+      "caption": "Task / Trial Builder, resource mapping"
+    },
+    {
+      "name": "new-trial-template",
+      "node": "12196:70675",
+      "caption": "New Trial Template modal"
+    },
+    {
+      "name": "block-sequencer",
+      "node": "12278:89588",
+      "caption": "Task / Block Sequencer, block selected"
+    }
   ]
 }
