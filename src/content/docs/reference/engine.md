@@ -116,6 +116,21 @@ default-constructed object, never `null`; polymorphic objects go through `refere
   visible object's `m_durationStyle` is Self-Paced (0) (`TrialObjectControllerBase.ForceMove`). The expected key is the
   resource's response key; `m_sResponseKeyOverride` replaces it for a **compound** stimulus only
   (`CompoundTrialObject.cs:158`): a plain critical stimulus ignores the override.
+- **No press, and no-go trials.** A critical or compound stimulus starts each show at `Null` with accuracy 0 and response
+  time -1, and only the press handler changes that (`CriticalStimTrialObject.cs:8-9,28-47`, reset at `:65-69`;
+  `CompoundTrialObject.cs:22,51,175-178`). With no press by hide time the row is written as `Null` and the object reports
+  accuracy 0 (`CriticalStimTrialObject.cs:76-89`, `TrialObjectControllerBase.ReportTrialAccuracy`). The block averages
+  every report, pressed or not (`BlockControllerCore.cs:98-110`). So **the engine has no correct-rejection scoring**:
+  a correctly withheld no-go trial lowers the block's accuracy, and any branch or repeat on accuracy reads it as a miss.
+  The response key is compared only inside the press handler, so no resource key (`Null`, empty, or the compound
+  default `Empty`) makes a no-press score Correct. A press on a no-go stimulus scores Incorrect unless the pressed button's
+  key equals the resource's key. Unity writes a button with no key as `Null`, so a no-go resource keyed `Null` next to such
+  a button would score that press Correct (read from the code, not measured). A no-go resource should carry a key no
+  button sends. Correct rejections exist only in the CSV: on a no-go trial `ResponseCorrectness_*` is `Null` (withheld)
+  or `Incorrect` (pressed), and the object name tells go from no-go. Score a Go/No-Go task from the CSV by trial type,
+  not from the block percentage, and do not branch or repeat on accuracy in one. The [JS player](../js-player/) does the
+  same (`play.ts`: `Null` at the start, Correct or Incorrect only on a press, block accuracy over every shown response
+  object). A flag that makes no response the correct answer would be a Unity change, and it waits on Mike's decision.
 - **Late frames shift later objects.** When an object shows late, every later object's onset moves by the same lateness
   (`TrialController.UpdateIndex`, `TrialObjectControllerBase.SetUpdatedIndex`), so durations are kept and gaps are not.
 - A trial object finds its resource by **name and type**: the first resource whose `m_sName` equals the object's
