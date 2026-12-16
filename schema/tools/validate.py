@@ -67,7 +67,7 @@ for f in args[1:]:
             if r["type"]["class"] == "Task2dBlockNode":
                 for i, h in enumerate((r.get("data") or {}).get("m_listTrialConfigHolders") or []):
                     hr = (h.get("m_trial2DTemplate") or {}).get("rid", -2)
-                    if hr != -2 and lib and hr not in lib:
+                    if hr != -2 and hr not in lib:
                         errs.append(f"ref:Task2dBlockNode#{r['rid']}.m_listTrialConfigHolders[{i}]: rid {hr} is not a library template (write the library's rid, not a copy)")
                         tally["holder rid not shared with library"] += 1
         for path, rid, base in out:

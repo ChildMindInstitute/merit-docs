@@ -127,6 +127,7 @@ when `PresentTiming.Native` (device); on WebGL/Editor those columns are simply l
   (`TrialObjectControllerBase.cs:61, 538-541`); every trial object subscribes `m_actButtonPress += SetResponse` in
   `OnEnable` and unsubscribes in `OnDisable` (:162, :193) — so only the object(s) active at the moment of the press
   receive it. This is the mechanism behind the engine page's "response window is onset..onset+duration".
+- **The CSV never records which key was pressed.** `ResponseKey_Crit` holds the *correct* key, copied from the resource by `CritDataCollection.SetResponse`; only the correctness and the response time say what the participant did.
 - `SetResponse` (`CriticalStimTrialObject.cs:28-49`), first call only (`responseSet` guard): `m_sResponse =
   "Correct"` if `response == m_sResponseKey` (the resource's configured key) else `"Incorrect"`;
   `m_iAccuracy = 1` or `0` to match; `m_dResponseTime = recordedTime - m_dRequestTime`.

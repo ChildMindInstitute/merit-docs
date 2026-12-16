@@ -79,14 +79,32 @@ default-constructed object, never `null`; polymorphic objects go through `refere
   (`BlockControllerCheckAudio.cs:70-97`).
 - Repeat: `RepeatEndNode` loops back to the `RepeatStartNode` with the **same `RepeatNodePair` letter**, found by scanning
   all controllers (`BlockControllerRepeatEnd.cs:95-109`), not by pointer. Two loops sharing a letter bind to each other.
-- Trials in a block play in order by index (`BlockControllerCore.MoveToNextTrial`, `BlockControllerCore.cs:146-162`);
-  after the last one the block follows its edge.
-- Within a trial, trial objects run on one timeline in milliseconds. Each object's `m_fOnset` is the running sum of the
-  previous objects' onset + duration, recomputed by the builder (`TrialObjectValidations.cs:129-221`); the first object
-  (fixation or instructions) has onset 0. The response window of a stimulus is its own onset..onset+duration; a
-  `m_sResponseKeyOverride` replaces the resource's response key for that object.
-- A trial object finds its resource by **name** (`m_sConnectedResourceName` equals `ResourceSet.getName`, e.g.
-  `BasicRtTemplate.cs:160`).
+- Trials in a block: the order is written into the block's `m_listTrialIndexList` (each entry a list of indexes into
+  `m_listTrialConfigHolders`), and the loader plays one entry (`MERIT2dLoadTrials.LoadFromIndex`). With no index list it
+  plays the block's CSV sets (`m_trialTemplateSet`), and with neither it plays **no trials** and logs "Your Task Has No
+  Trials": a holder's `m_iCount` generates nothing by itself. With several lists it picks one with
+  `UnityEngine.Random.Range(0, Count - 1)` on integers, whose upper bound is exclusive, so **the last list is never
+  chosen** (a reported Unity bug). Trials then play in order; after the last one the block follows its edge.
+- Within a trial, trial objects run on one timeline in milliseconds, and **they may overlap**: a fixation at 0 + 1000
+  with the critical stimulus at 300 is a real deployed template. The builder only requires each onset to be at most the
+  timeline's end so far plus `OnsetBlank` (1000 ms, `TrialObjectVariables.cs:129`), pushes the End Trial node out to the
+  end, and sets onsets to running sums only as the default when a trial type is regenerated
+  (`TrialObjectValidations.cs`, around lines 95 to 221). The engine plays the stored values without re-checking them.
+  The first object (fixation or instructions) has onset 0.
+- **How a trial ends.** In every template except Instructions, the End Trial node is not in the frame loop
+  (`TrialController.EnabledStart` registers all objects but the last), and the trial ends the moment the critical or
+  compound stimulus **hides** (its end action is `MoveToNextTrial`, `TrialController.cs:127,131`). So a trial object timed
+  to start after that stimulus ends never plays. In an Instructions trial the End Trial node ends the trial at its onset.
+- **Responses.** A button press goes to every visible response object first, then to the skip check
+  (`LoadButtonHorizontalLayout.cs:55-56`). The first press scores Correct or Incorrect against the expected key, with the
+  response time measured from the show request; no press by hide time scores `Null`. The press ends the trial only if a
+  visible object's `m_durationStyle` is Self-Paced (0) (`TrialObjectControllerBase.ForceMove`). The expected key is the
+  resource's response key; `m_sResponseKeyOverride` replaces it for a **compound** stimulus only
+  (`CompoundTrialObject.cs:158`): a plain critical stimulus ignores the override.
+- **Late frames shift later objects.** When an object shows late, every later object's onset moves by the same lateness
+  (`TrialController.UpdateIndex`, `TrialObjectControllerBase.SetUpdatedIndex`), so durations are kept and gaps are not.
+- A trial object finds its resource by **name and type**: the first resource whose `m_sName` equals the object's
+  `m_sConnectedResourceName` and whose type is the one the object asks for (`MERIT2dLoadTrials.LoadFromIndex`).
 
 Results, the host protocol and frame timing are on [Player output](../player-output/).
 
@@ -100,6 +118,7 @@ Results, the host protocol and frame timing are on [Player output](../player-out
 | Wrong `class`/`ns`/`asm` on a `references` entry | Object dropped silently; the pointer reads as null |
 | `{rid}` with no `references` entry | Read as null |
 | Nested field missing | C# default |
+| A block with no `m_listTrialIndexList` and no CSV set | Block plays no trials |
 | Unknown key | Ignored |
 | Same name, different type (e.g. number where main has `Vector2`) | Value lost, default used |
 | Resource renamed without updating `m_sConnectedResourceName` | Trial object has no resource at play time (behaviour not yet read) |
