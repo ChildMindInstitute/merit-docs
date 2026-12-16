@@ -24,7 +24,7 @@ The terms are the terminology diagram's eleven entities plus the terms used only
 | Trial Types | One `TrialTemplateRoot` in `TrialTemplateSet.m_listRoots`. The builder labels the length of that list "N trial types". | |
 | Trial Objects | The trial-object instances inside one Trial Type's template. Each names its resource by **string**, `m_sConnectedResourceName`, matched against the resource's name at play time. | Agrees (one resource per trial object), but by name, not by id: renaming a resource silently breaks every trial object that used it. |
 | Trial Type Group | `TrialTemplateSet`: a named group of Trial Types that all use one template kind, one entry of `Task2d.m_listTrialLibrary`. | |
-| Conditions | No code counterpart, planned. | Mike ruled 2026-12-16 to follow the code: Trial Type Group is the current term, and Conditions is a planned concept. |
+| Conditions | No code counterpart; hypothetical (see [Condition](../../concepts/condition/)). | Mike ruled 2026-12-16 to follow the code: Trial Type Group is the current term, and Conditions is hypothetical. |
 | Trials | `Task2dBlockNode.m_listTrialConfigHolders`: each entry names a trial template set and how many trials to play from it; the block's `m_sequencerSource` says whether trials come from this sequencer list or an uploaded CSV. | |
 | Block | `Task2dBlockNode`, one node in the Block Sequencer graph. | |
 | Block Sequencer | `Task2d.m_listBlocks`, a list of `{rid}` pointers to block-graph nodes (`StartNode`, `Task2dBlockNode`, `BranchNode`, `RepeatStartNode`/`RepeatEndNode`, `CheckNodeBase`, `LSLNode`, `EndNode`). Nodes link to each other by `{rid}` pointers, not by name. | |
