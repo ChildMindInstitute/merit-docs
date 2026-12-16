@@ -75,9 +75,9 @@ Images, audio and other media are plain URL strings in the file, fetched when th
 
 Files carry no format version, and the format has already drifted: the deployed builder's templates lack fields the code on `main` has, and carry fields `main` dropped. The dictionary describes `main`. A version field written from day one is proposed for the React builder; it needs a matching change in Unity.
 
-## Timing is precomputed
+## Timing is set in the file
 
-Trial objects in a trial run on one millisecond timeline. Each object's onset is the sum of the durations of the objects before it, and the builder computes it; the engine and the player only read it.
+Trial objects in a trial run on one millisecond timeline, and each object's onset is written in the file; the engine and the player only read it. Onsets are not running sums: objects can overlap, as in real files where a fixation shows from 0 for 1000 ms and the stimulus appears at 300. The builder keeps each onset no later than the end of the timeline so far plus 1000 ms, and puts End Trial last. A running sum of durations is only the default when a trial type is regenerated.
 
 ## How the builder checks its own files
 
