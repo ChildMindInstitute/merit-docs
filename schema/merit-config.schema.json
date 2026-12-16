@@ -6570,7 +6570,7 @@
         },
         "m_fComparisionValue": {
           "type": "number",
-          "description": "The literal threshold the live metric is compared against (e.g. a percent-correctness fraction, or a reaction-time value), unless m_sStoredVar names a variable instead.\n\nNote: NodeConditionalLogic.cs:14; misspelled 'Comparision'",
+          "description": "The literal threshold the live metric is compared against, unless m_sStoredVar names a variable instead. For PercentCorrectness it is a PERCENT, 0 to 100: it is compared as stored against the block accuracy after the x100 (BlockControllerCore.cs:115; BlockControllerRepeatEnd.cs:171-173, BlockControllerBranch.cs:98-100), so 75 means 75% correct and 0.75 passes at any accuracy above 0.75%. Unity's editor bounds it 0 to 101 inclusive and does not warn (NodeInspectorRepeatEnd.cs:30-34, NodeInspectorBranch.cs:33-37). For AverageReactionTime it is compared against the block's mean correct RT.\n\nNote: NodeConditionalLogic.cs:14; misspelled 'Comparision'",
           "default": 0
         },
         "m_sStoredVar": {
@@ -9138,7 +9138,7 @@
         },
         "m_fCorrectnessPercent": {
           "type": "number",
-          "description": "Fraction (0-1, 'Correctness Percent' in UI, GetCorrectnessDispName/Task2dBlockNode.cs:94) of trials in this block the participant must answer correctly for the block to count as accurate; read by BlockControllerCore.SetBlock into m_fCorrectNessPercent and compared against the computed m_dAccuracy in CalculateAccuracy (BlockControllerCore.cs:95,104-116) \u2014 this is the value a downstream Branch/RepeatEnd's PercentCorrectness condition ultimately reads via GetCorrectnessPercentComparision.\n\nNote: Task2dBlockNode.cs:82",
+          "description": "Fraction (0-1, 'Correctness Percent' in UI, GetCorrectnessDispName/Task2dBlockNode.cs:94) of trials answered correctly below which the block's speed (mean correct RT) is reported as -1; read by BlockControllerCore.SetBlock into m_fCorrectNessPercent and compared against the accuracy FRACTION before the x100 in CalculateAccuracy (BlockControllerCore.cs:95,104-116, the comparison at :112). Unity's inspector shows it x100 and stores the typed value /100 (NodeInspectorCoreNode.cs:217-241). Its only other reader is the AverageReactionTime branch pre-check (BlockControllerBranch.cs:47-53), which compares the accuracy PERCENT with this fraction and so fires only at 0% correct; it is NOT what a Branch/RepeatEnd PercentCorrectness condition compares against (that is the condition's own m_fComparisionValue, a percent).\n\nNote: Task2dBlockNode.cs:82",
           "default": 0.5
         },
         "m_listTrialIndexList": {
