@@ -219,6 +219,7 @@ const centre = (b) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
 
 async function runTutorial(browser, P, sha, t) {
   const stage = await mkdtemp(join(tmpdir(), `merit-tutorial-${t.id}-`));
+  let kept = true;
   try {
     // Fresh context: empty storage, so the builder starts from a new task.
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light', acceptDownloads: true, deviceScaleFactor: 1 });
@@ -260,9 +261,11 @@ async function runTutorial(browser, P, sha, t) {
     for (const f of await readdir(stage)) if (f === t.file || /^\d\d-.*\.png$/.test(f)) await cp(join(stage, f), join(pub, f));
     await mkdir(join(ROOT, 'src/data/tutorials'), { recursive: true });
     await writeFile(join(ROOT, 'src/data/tutorials', `${t.id}.json`), JSON.stringify(data, null, '\t') + '\n');
+    kept = !!process.env.KEEP_STAGE;
     return { sha256, ...verdict };
   } finally {
-    if (!process.env.KEEP_STAGE) await rm(stage, { recursive: true, force: true });
+    // A failed run keeps its staging dir, which holds the screenshots and the export to look at.
+    if (!kept) await rm(stage, { recursive: true, force: true });
     else console.log(`  staged in ${stage}`);
   }
 }
