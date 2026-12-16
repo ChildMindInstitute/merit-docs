@@ -1,0 +1,28 @@
+/* MERIT docs: page-meta badges, glossary layout, figure frames. Colours ride Starlight's tokens
+   so light and dark themes both work. */
+.merit-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; align-items: center; }
+.merit-badge {
+	font-size: var(--sl-text-xs); padding: 0.1rem 0.5rem; border-radius: 999px;
+	border: 1px solid var(--sl-color-gray-5); color: var(--sl-color-gray-2); text-decoration: none; white-space: nowrap;
+}
+.merit-badge.kind-concept, .merit-badge.kind-screen, .merit-badge.kind-field { border-color: var(--sl-color-accent); color: var(--sl-color-accent-high); }
+.merit-badge.status-draft { border-color: var(--sl-color-orange); color: var(--sl-color-orange-high); }
+.merit-badge.status-reviewed { border-color: var(--sl-color-green); color: var(--sl-color-green-high); }
+.merit-link:hover { background: var(--sl-color-gray-6); }
+.merit-term, .merit-inline-term { text-decoration: underline dotted; text-underline-offset: 3px; }
+.merit-term { font-size: var(--sl-text-xs); color: var(--sl-color-gray-2); }
+.merit-letters { display: flex; flex-wrap: wrap; gap: 0.6rem; font-weight: 600; margin: 1rem 0; }
+.merit-glossary dt { font-weight: 600; font-size: var(--sl-text-lg); margin-top: 1.25rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; scroll-margin-top: 5rem; }
+.merit-glossary dd { margin-inline-start: 0; }
+.merit-glossary dd p { margin: 0.25rem 0; }
+.merit-aliases, .merit-related { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+.merit-figma { margin: 1.5rem 0; }
+.merit-figma img { border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; height: auto; }
+.merit-figma figcaption { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); margin-top: 0.4rem; }
+.merit-missing { padding: 1rem; border: 1px dashed var(--sl-color-gray-4); border-radius: 0.5rem; }
+/* Generated field tables: keep the field column readable on phones. */
+.sl-markdown-content table { display: block; overflow-x: auto; }
+.sl-markdown-content td:first-child code { white-space: nowrap; }
+/* Generated dictionary: field headings are code names; keep them field-sized, not section-sized. */
+.sl-markdown-content h3:has(> code) { font-size: var(--sl-text-xl); margin-top: 2rem; }
+.sl-markdown-content h3 > code { font-size: inherit; }

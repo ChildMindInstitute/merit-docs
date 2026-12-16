@@ -1,0 +1,40 @@
+---
+title: The builder
+description: The builder's five areas as designed, and where the React builder stands today.
+kind: screen
+figma: "11879:50933"
+sidebar: { order: 0 }
+---
+
+The designs (Figma canvas "🔵 - v1.5 new navigation") are the source of truth for the builder's UI. A left navigation rail moves between five areas; a header carries Back, a breadcrumb such as *My Flanker Task / Trial Builder / Basic RT / Resource Mapping*, and **Preview** and **Done**.
+
+| Area | Does | Page |
+|---|---|---|
+| Home | Names the task, opens the other areas, imports and exports | [Home](home/) |
+| Resource Manager | Resource sets and resources, with their key properties | [Resource Manager](resource-manager/) |
+| Input Manager | Response buttons placed in slots on the device layout | [Input Manager](input-manager/) |
+| Trial Builder | Trial templates, resource mapping, generated trial types | [Trial Builder](trial-builder/) |
+| Block Sequencer | Blocks and control nodes in session order | [Block Sequencer](block-sequencer/) |
+
+The intended flow runs top to bottom: Home, Resources, Inputs, Trials, Blocks, then Preview and Export.
+
+## Where the React builder stands (2026-12-16)
+
+An audit of [ChildMindInstitute/merit-builder](https://github.com/ChildMindInstitute/merit-builder) at its last push (2026-03-06), before the rewrite.
+
+**Carries forward**
+
+- Design tokens: `src/styles/colors.scss` (Material 3 tonal palettes, state layers, light and dark semantic maps, typography scale) and `src/styles/theme.js`, which maps them onto MUI. Live components use the tokens consistently.
+- Input Manager slot placement: drag and drop of up to eight buttons into slots, swap, delete, a property panel. The most complete interaction.
+- Block Sequencer canvas on reactflow: eight node types, auto layout with dagre.
+- Resource set create, edit and delete.
+
+**Does not carry forward**
+
+- Create React App and plain JavaScript. The rewrite is Vite and TypeScript.
+- State synced through refs and saved only on unmount, to localStorage only, with no versioning.
+- Export: only the Input Manager reaches the file; resources, the block flow and display settings are dropped, and the file downloads as `.txt`.
+- Trial Builder: a shell whose handlers only log.
+- Dead code: `TaskContext_OLD_BACKUP.js`, `HomePage_deprecated.js`, the Konva canvas, two empty files.
+
+**The rewrite's shape:** one typed internal model for the whole task, and one serializer module that alone knows the Unity file shape (header line, `m_` names, integer enums, `references`, class strings). The JS player shares that module.

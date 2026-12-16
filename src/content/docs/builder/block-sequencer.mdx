@@ -1,0 +1,26 @@
+---
+title: "Block Sequencer"
+description: "Blocks and control nodes connected into the order a participant moves through."
+kind: screen
+figma: "12278:89588"
+terms: [block-sequencer, block, block-type, trial-sequence-source, node]
+sidebar: { order: 5 }
+---
+
+import FigmaFrame from '../../../components/FigmaFrame.astro';
+
+<FigmaFrame name="block-sequencer" />
+
+## Parts
+
+- Left: a palette of nodes: **Block Node**, **Branch Node**, **Repeat Section Start/End Node**, **End Node**. The designs also show **Start**, **Check**, **Stop** and **LSL** nodes.
+- Centre: the graph, nodes joined by connectors.
+- Right, **Block Configuration**: **Block Name**, **Block Type**, **Trial Sequence Source** (Trial Sequencer, or CSV Upload), **Add Trial Types**.
+
+The panel explains: *Add trial types from the trial templates you created in the Trial Builder, then choose how they are iterated and randomized into individual trials for your task. The Block Type determines the Trial Template Type that is allowed to be used in the block.*
+
+## Validation in the designs
+
+Dialogs for: an empty sequence, no stop node, no nodes connected to start, an error in iterations, a failed CSV upload.
+
+LSL nodes are not a priority for the first builder.

@@ -1,0 +1,27 @@
+---
+title: MERIT Docs
+description: How MERIT tasks are built, and every field in a MERIT config file.
+template: splash
+hero:
+  tagline: MERIT is Child Mind Institute's no-code builder for cognitive tasks. You design a task in the builder, it exports a config file, and the MERIT engine plays it on iOS, Android and desktop.
+  actions:
+    - text: MERIT in five minutes
+      link: start/merit-in-five-minutes/
+      icon: right-arrow
+    - text: Config data dictionary
+      link: reference/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+	<LinkCard title="Concepts" description="Resource sets, trial templates, trial types, conditions, blocks: one page per idea, in the order the terminology diagram connects them." href="concepts/resource-set/" />
+	<LinkCard title="Builder" description="The builder's five areas as designed in Figma, screen by screen, and where the React builder stands today." href="builder/" />
+	<LinkCard title="Config reference" description="The file format and every field, generated from the JSON Schema so the docs cannot drift from it." href="reference/" />
+	<LinkCard title="Glossary" description="Every term used in MERIT, where it comes from, and what else it is called." href="appendix/glossary/" />
+</CardGrid>
+
+:::caution[Test site]
+Content is a first pass. Pages marked **Draft** are written from the designs and have not been checked against the Unity codebase yet. The structure is what this version is for.
+:::

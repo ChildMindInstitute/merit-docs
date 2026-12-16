@@ -1,0 +1,14 @@
+---
+// Inline glossary link: <Term slug="trial-type" /> or <Term slug="trial-type">trial types</Term>.
+// Hover shows the definition; click goes to the glossary entry. An unknown slug fails the build,
+// so a renamed term cannot leave dead links behind.
+import glossary from '../data/glossary.json';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const t = glossary.terms.find((x) => x.slug === slug);
+if (!t) throw new Error(`<Term slug="${slug}">: no such term in src/data/glossary.json`);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const label = Astro.slots.has('default') ? await Astro.slots.render('default') : t.term;
+---
+
+<a class="merit-inline-term" href={`${base}/appendix/glossary/#${t.slug}`} title={t.definition} set:html={label} />

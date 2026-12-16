@@ -1,0 +1,14 @@
+{
+  "$comment": "Design frames the docs show. `npm run figma` exports each node to src/assets/figma/<name>.png. Add a frame here, run the script, commit the PNG.",
+  "file": "At493jbA60ryh1XrjlQLjI",
+  "scale": 1,
+  "frames": [
+    { "name": "terminology", "node": "12196:72492", "caption": "Terminology diagram: how MERIT's objects relate" },
+    { "name": "home", "node": "11896:39556", "caption": "Task / Home" },
+    { "name": "resource-manager", "node": "11879:53014", "caption": "Task / Resource Manager" },
+    { "name": "input-manager", "node": "12196:69993", "caption": "Task / Input Manager, input selected" },
+    { "name": "trial-builder", "node": "12219:50762", "caption": "Task / Trial Builder, resource mapping" },
+    { "name": "new-trial-template", "node": "12196:70675", "caption": "New Trial Template modal" },
+    { "name": "block-sequencer", "node": "12278:89588", "caption": "Task / Block Sequencer, block selected" }
+  ]
+}

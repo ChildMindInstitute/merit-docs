@@ -1,0 +1,56 @@
+---
+// Replaces Starlight's page title. Under every title it shows what kind of page this is,
+// whether it has been checked against the code, its Figma frame and the glossary terms it covers.
+// All of it comes from frontmatter, so a new page gets the treatment by declaring its `kind`.
+// Starlight's page-title anchor id (@astrojs/starlight/dist/constants.js); not exported publicly.
+const PAGE_TITLE_ID = '_top';
+import glossary from '../data/glossary.json';
+
+const data = Astro.locals.starlightRoute.entry.data;
+const KIND_LABEL = {
+	guide: 'Guide',
+	concept: 'Concept',
+	screen: 'Builder screen',
+	field: 'Config reference',
+	reference: 'Reference',
+	appendix: 'Appendix',
+};
+const FIGMA_FILE = 'At493jbA60ryh1XrjlQLjI';
+const figmaUrl = data.figma
+	? `https://www.figma.com/design/${FIGMA_FILE}/MERIT?node-id=${data.figma.replace(':', '-')}`
+	: undefined;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const terms = data.terms
+	.map((slug) => glossary.terms.find((t) => t.slug === slug))
+	.filter(Boolean);
+const showMeta = data.template !== 'splash';
+---
+
+<h1 id={PAGE_TITLE_ID}>{data.title}</h1>
+{
+	showMeta && (
+		<div class="merit-meta">
+			<span class={`merit-badge kind-${data.kind}`}>{KIND_LABEL[data.kind]}</span>
+			<span class={`merit-badge status-${data.status}`} title={data.status === 'draft' ? 'Not yet checked against the codebase' : 'Checked against the codebase'}>
+				{data.status === 'draft' ? 'Draft' : 'Reviewed'}
+			</span>
+			{data.generated && <span class="merit-badge">Generated from schema</span>}
+			{figmaUrl && <a class="merit-badge merit-link" href={figmaUrl}>Figma frame {data.figma}</a>}
+			{terms.map((t) => (
+				<a class="merit-term" href={`${base}/appendix/glossary/#${t.slug}`} title={t.definition}>{t.term}</a>
+			))}
+		</div>
+	)
+}
+
+<style>
+	@layer starlight.core {
+		h1 {
+			margin-top: 1rem;
+			font-size: var(--sl-text-h1);
+			line-height: var(--sl-line-height-headings);
+			font-weight: 600;
+			color: var(--sl-color-white);
+		}
+	}
+</style>

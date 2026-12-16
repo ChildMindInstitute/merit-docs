@@ -1,0 +1,20 @@
+---
+title: "Input Manager"
+description: "Response buttons placed in slots on the device layout."
+kind: screen
+figma: "12196:69993"
+terms: [input, slot, response-key]
+sidebar: { order: 3 }
+---
+
+import FigmaFrame from '../../../components/FigmaFrame.astro';
+
+<FigmaFrame name="input-manager" />
+
+## Parts
+
+- Left: **Inputs** list. An input with no response reads *Not defined*.
+- Centre: the device canvas, **Slot 1** to **Slot 8** around the **Resource Display Area**. Portrait and landscape layouts.
+- Right, **Input Properties**: **Input Type** (Button), **Button Label Text**, **Response Key**, **Active Slot**.
+
+When no responses exist yet the panel says: *You have not mapped any responses yet. Add resources and map responses to them in the Resource Manager.*

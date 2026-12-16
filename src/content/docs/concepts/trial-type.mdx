@@ -1,0 +1,33 @@
+---
+title: "Trial Type"
+description: "One concrete combination generated from a trial template, with a resource mapped into each trial object (for example fixation_cross.png then smiling_guy_1.png)."
+kind: concept
+terms: [trial-type, trial-template, trial-object, condition, trial]
+sidebar: { order: 8 }
+---
+
+import Term from '../../../components/Term.astro';
+
+One concrete combination generated from a trial template, with a resource mapped into each trial object (for example fixation_cross.png then smiling_guy_1.png). Trial types are iterated and ordered into trials.
+
+Also called: Trial Types.
+
+## How it relates
+
+- <Term slug="trial-template" /> **is used to generate** Trial Type
+- Trial Type **contain** <Term slug="trial-object" />
+- <Term slug="condition" /> **contain** Trial Type
+- Trial Type **are iterated and ordered into** <Term slug="trial" />
+- <Term slug="block" /> **iterates and orders** Trial Type
+
+## In the builder
+
+Created and edited in the [Trial Builder](../../builder/trial-builder/).
+
+## In the config file
+
+_To be linked to its type in the [data dictionary](../../reference/) once the schema from the codebase lands._
+
+## Open questions
+
+_None recorded._

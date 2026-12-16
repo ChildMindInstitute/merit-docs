@@ -1,0 +1,22 @@
+---
+title: "Resource Manager"
+description: "Resource sets and resources, with their key properties and correct responses."
+kind: screen
+figma: "11879:53014"
+terms: [resource-set, resource, key-property, correct-response]
+sidebar: { order: 2 }
+---
+
+import FigmaFrame from '../../../components/FigmaFrame.astro';
+
+<FigmaFrame name="resource-manager" />
+
+## Parts
+
+- Resource sets, each a card with a name, a role tag such as **Critical Stimulus**, thumbnails and a count (*12 Resources*).
+- Inside a set, resources: a card per asset with its name and properties, e.g. *ConLeft, Correct Response: left*.
+- **New Resource** flow: **Assets** (Add Text, Audio, Visual), **Resource Name**, **Correct Response**.
+
+## States in the designs
+
+Empty, Empty Resource Set, Filled Resource Set, 3 Resource Sets. Delete Resource has a confirmation dialog.

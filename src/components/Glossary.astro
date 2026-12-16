@@ -1,0 +1,52 @@
+---
+// The glossary appendix, rendered from src/data/glossary.json. One entry per term, A to Z,
+// each with a stable #slug anchor, its other names, where the term comes from, and links
+// to related terms. Aliases are part of the entry text, so site search finds a term by any name.
+import glossary from '../data/glossary.json';
+const SOURCE = { diagram: 'Terminology diagram', designs: 'Builder designs', code: 'Codebase' };
+const terms = [...glossary.terms].sort((a, b) => a.term.localeCompare(b.term));
+const bySlug = Object.fromEntries(terms.map((t) => [t.slug, t]));
+const letters = [...new Set(terms.map((t) => t.term[0].toUpperCase()))];
+const counts = Object.fromEntries(Object.keys(SOURCE).map((s) => [s, terms.filter((t) => t.source === s).length]));
+---
+
+<p class="merit-glossary-summary">
+	{terms.length} terms: {counts.diagram} from the terminology diagram, {counts.designs} from the builder designs only, {counts.code} from the codebase only.
+	Terms marked <em>Draft</em> have not been checked against the code yet.
+</p>
+<nav class="merit-letters" aria-label="Jump to letter">
+	{letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}
+</nav>
+<dl class="merit-glossary">
+	{
+		terms.map((t, i) => (
+			<>
+				{(i === 0 || terms[i - 1].term[0].toUpperCase() !== t.term[0].toUpperCase()) && (
+					<h2 id={`letter-${t.term[0].toUpperCase()}`}>{t.term[0].toUpperCase()}</h2>
+				)}
+				<dt id={t.slug}>
+					<a href={`#${t.slug}`}>{t.term}</a>
+					<span class={`merit-badge source-${t.source}`}>{SOURCE[t.source]}</span>
+					{t.status === 'draft' && <span class="merit-badge status-draft">Draft</span>}
+				</dt>
+				<dd>
+					<p>{t.definition}</p>
+					{t.aliases.length > 0 && <p class="merit-aliases">Also called: {t.aliases.join(', ')}</p>}
+					{t.related.length > 0 && (
+						<p class="merit-related">
+							Related:{' '}
+							{t.related
+								.filter((r) => bySlug[r])
+								.map((r, j) => (
+									<>
+										{j > 0 && ', '}
+										<a href={`#${r}`}>{bySlug[r].term}</a>
+									</>
+								))}
+						</p>
+					)}
+				</dd>
+			</>
+		))
+	}
+</dl>

@@ -1,0 +1,257 @@
+{
+  "$comment": "One entry per MERIT term. Plain JSON so the builder can import it for in-app tooltips. source: where the term comes from (diagram = Figma terminology diagram 12196:72492, designs = Figma builder screens, code = the Unity codebase). status: draft until checked against the code.",
+  "terms": [
+    {
+      "slug": "task",
+      "term": "Task",
+      "definition": "The whole experiment a researcher builds and a participant plays. A task holds its resources, inputs, trial templates and block sequence, and is what the builder exports as one config file.",
+      "aliases": ["Experiment"],
+      "related": ["resource-set", "trial-template", "block-sequencer"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "resource-set",
+      "term": "Resource Set",
+      "definition": "A named collection of resources that play the same role in a task, such as a faces collection used as the critical stimulus.",
+      "aliases": [],
+      "related": ["resource", "critical-stimulus"],
+      "source": "diagram",
+      "status": "draft"
+    },
+    {
+      "slug": "resource",
+      "term": "Resource",
+      "definition": "One stimulus asset (image, audio or text) plus its key properties. A resource set contains resources; each trial object maps to one resource.",
+      "aliases": ["Stimulus"],
+      "related": ["resource-set", "key-property", "trial-object", "correct-response"],
+      "source": "diagram",
+      "status": "draft"
+    },
+    {
+      "slug": "key-property",
+      "term": "Key Property",
+      "definition": "A named attribute of a resource, such as Resource Name, Sex or Emotion. Key properties can be used to define trial types. Each key property maps to one study variable.",
+      "aliases": ["Key Properties", "Resource property"],
+      "related": ["resource", "study-variable", "trial-type"],
+      "source": "diagram",
+      "status": "draft"
+    },
+    {
+      "slug": "study-variable",
+      "term": "Study Variable",
+      "definition": "A variable the study manipulates or records across trials (for example Sex or Emotion), defined once and matched to resources through their key properties.",
+      "aliases": ["Study Variables"],
+      "related": ["key-property", "condition"],
+      "source": "diagram",
+      "status": "draft"
+    },
+    {
+      "slug": "trial-template",
+      "term": "Trial Template",
+      "definition": "The shape of a trial: an ordered set of trial template objects (for example Fixation then Critical Stimulus). Trial templates are used to generate trial types.",
+      "aliases": [],
+      "related": ["trial-template-object", "trial-type", "trial-template-type"],
+      "source": "diagram",
+      "status": "draft"
+    },
+    {
+      "slug": "trial-template-type",
+      "term": "Trial Template Type",
+      "definition": "The category of a trial template, chosen when it is created (for example Instructions). A block's type decides which trial template types it may use.",
+      "aliases": [],
+      "related": ["trial-template", "block-type"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "trial-template-object",
+      "term": "Trial Template Object",
+      "definition": "One slot in a trial template, such as Fixation or Critical Stimulus. It carries the default values for the trial object properties of every trial object generated from it.",
+      "aliases": ["Trial Template Objects"],
+      "related": ["trial-template", "trial-object-property", "trial-object"],
+      "source": "diagram",
+      "status": "draft"
+    },
+    {
+      "slug": "trial-object-property",
+      "term": "Trial Object Property",
+      "definition": "A setting on a trial object, such as Type, Display Duration (ms) or Opacity. Defaults come from the trial template object; each trial object holds its own values.",
+      "aliases": ["Trial Object Properties", "Trial Object Default Configs"],
+      "related": ["trial-object", "trial-template-object", "display-duration"],
+      "source": "diagram",
+      "status": "draft"
+    },
+    {
+      "slug": "trial-type",
+      "term": "Trial Type",
+      "definition": "One concrete combination generated from a trial template, with a resource mapped into each trial object (for example fixation_cross.png then smiling_guy_1.png). Trial types are iterated and ordered into trials.",
+      "aliases": ["Trial Types"],
+      "related": ["trial-template", "trial-object", "condition", "trial"],
+      "source": "diagram",
+      "status": "draft"
+    },
+    {
+      "slug": "trial-object",
+      "term": "Trial Object",
+      "definition": "One element of a trial type. It maps to one resource and contains its trial object properties.",
+      "aliases": ["Trial Objects"],
+      "related": ["trial-type", "resource", "trial-object-property"],
+      "source": "diagram",
+      "status": "draft"
+    },
+    {
+      "slug": "condition",
+      "term": "Condition",
+      "definition": "A named group of trial types, such as \"Congruent Left\" or \"Cross + (Male, Happy)\". Conditions contain trial types; trial types can be grouped into conditions.",
+      "aliases": ["Conditions", "Trial Type Group"],
+      "related": ["trial-type", "study-variable"],
+      "source": "diagram",
+      "status": "draft"
+    },
+    {
+      "slug": "trial",
+      "term": "Trial",
+      "definition": "One numbered presentation a participant sees, produced by iterating and ordering trial types.",
+      "aliases": ["Trials"],
+      "related": ["trial-type", "block"],
+      "source": "diagram",
+      "status": "draft"
+    },
+    {
+      "slug": "critical-stimulus",
+      "term": "Critical Stimulus",
+      "definition": "The trial object the participant responds to, as opposed to supporting objects such as a fixation.",
+      "aliases": [],
+      "related": ["fixation", "trial-template-object"],
+      "source": "diagram",
+      "status": "draft"
+    },
+    {
+      "slug": "fixation",
+      "term": "Fixation",
+      "definition": "A trial object shown before the critical stimulus to hold the participant's gaze, such as a cross or circle.",
+      "aliases": ["Fixation cross"],
+      "related": ["critical-stimulus", "trial-template-object"],
+      "source": "diagram",
+      "status": "draft"
+    },
+    {
+      "slug": "display-duration",
+      "term": "Display Duration (ms)",
+      "definition": "How long a trial object stays on screen, in milliseconds. \"Until Response\" keeps it up until the participant answers.",
+      "aliases": ["Duration (ms)", "Until Response"],
+      "related": ["trial-object-property"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "correct-response",
+      "term": "Correct Response",
+      "definition": "The response that counts as correct for a resource (for example left), matched against the participant's input.",
+      "aliases": [],
+      "related": ["resource", "response-key"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "resource-mapping",
+      "term": "Resource Mapping",
+      "definition": "The Trial Builder step that assigns resources or resource sets to each trial template object, then generates trial types from every combination.",
+      "aliases": ["Trial Type Combinations", "Generate Trial Types"],
+      "related": ["trial-template", "trial-type", "resource-set"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "input",
+      "term": "Input",
+      "definition": "A way the participant responds, such as an on-screen button placed in a slot, with a label and a response key.",
+      "aliases": ["Inputs"],
+      "related": ["slot", "response-key", "input-manager"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "slot",
+      "term": "Slot",
+      "definition": "A numbered position on the device layout (Slot 1 to Slot 8) where an input can be placed, around the resource display area.",
+      "aliases": ["Active Slot", "Resource Display Area"],
+      "related": ["input"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "response-key",
+      "term": "Response Key",
+      "definition": "The response value an input sends when used, compared with a resource's correct response.",
+      "aliases": [],
+      "related": ["input", "correct-response"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "block",
+      "term": "Block",
+      "definition": "A run of trials with one configuration, placed as a node in the block sequence. Its trials come from trial types or from an uploaded CSV.",
+      "aliases": ["Block Node"],
+      "related": ["block-type", "trial-sequence-source", "block-sequencer", "trial"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "block-type",
+      "term": "Block Type",
+      "definition": "The category of a block. It decides which trial template types the block may use.",
+      "aliases": [],
+      "related": ["block", "trial-template-type"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "trial-sequence-source",
+      "term": "Trial Sequence Source",
+      "definition": "Where a block gets its trials: the Trial Sequencer (trial types iterated and randomized) or a CSV upload.",
+      "aliases": ["Trial Sequencer", "CSV Upload"],
+      "related": ["block", "trial"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "block-sequencer",
+      "term": "Block Sequencer",
+      "definition": "The builder area where blocks and control nodes (start, branch, check, repeat section, stop, LSL) are connected into the order a participant moves through.",
+      "aliases": ["Block Sequence"],
+      "related": ["block", "node"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "node",
+      "term": "Node",
+      "definition": "One step in the block sequence graph: Start, Block, Branch, Check, Repeat Section Start/End, Stop, or LSL. Nodes are joined by connectors.",
+      "aliases": ["Start Node", "Stop Node", "Branch Node", "Check Node", "Repeat Section", "LSL Node", "Connector"],
+      "related": ["block-sequencer", "block", "lsl"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "lsl",
+      "term": "LSL",
+      "definition": "Lab Streaming Layer, a protocol for syncing event markers with other lab equipment. Shown in the designs as a node type; not a priority for the first builder.",
+      "aliases": ["Lab Streaming Layer", "Data Stream"],
+      "related": ["node"],
+      "source": "designs",
+      "status": "draft"
+    },
+    {
+      "slug": "config-file",
+      "term": "Config file",
+      "definition": "The JSON file the builder exports and the MERIT engine plays. Every field is listed in the data dictionary.",
+      "aliases": ["Task config", "Export"],
+      "related": ["task"],
+      "source": "code",
+      "status": "draft"
+    }
+  ]
+}

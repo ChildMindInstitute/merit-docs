@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://childmindinstitute.github.io/merit-docs/merit-config.schema.json",
+  "title": "Task file",
+  "description": "PLACEHOLDER SCHEMA. Shaped from the terminology diagram and the Unity keys the old React builder already writes (src/utils/taskConverter.js in merit-builder). The real schema, read from the Unity codebase, replaces this file as is; the dictionary pages regenerate from it.\n\nThe JSON object a MERIT config file holds after its first line. See the config overview for the `New Task Data` header line and how polymorphic objects travel through `references`.",
+  "x-status": "draft",
+  "type": "object",
+  "required": ["m_sTaskName", "m_TaskData"],
+  "properties": {
+    "m_sTaskName": {
+      "type": "string",
+      "description": "The task's display name, shown on the builder's Home screen as Task Name."
+    },
+    "m_taskType": {
+      "type": "integer",
+      "enum": [6],
+      "x-enumNames": ["2D task"],
+      "default": 6,
+      "description": "Which kind of task this file describes. Unity serializes enums as integers. The builder only makes 2D tasks. Other values exist in the engine and are not listed in this placeholder."
+    },
+    "m_TaskData": {
+      "$ref": "#/$defs/TaskData"
+    },
+    "references": {
+      "$ref": "#/$defs/References"
+    }
+  },
+  "$defs": {
+    "TaskData": {
+      "title": "TaskData",
+      "type": "object",
+      "description": "Container for the per-task-type data. A 2D task fills m_task2d; the 3D sections (sky and light, rotor, trains) are present but left at their zero values.",
+      "properties": {
+        "m_bIs2dTask": { "type": "boolean", "default": true, "description": "True for tasks made in the builder." },
+        "m_task2d": { "$ref": "#/$defs/Task2D" }
+      }
+    },
+    "Task2D": {
+      "title": "Task2D",
+      "type": "object",
+      "description": "Everything a 2D task needs: inputs, resources, trial templates and the block sequence.",
+      "properties": {
+        "m_basicInputManager": { "$ref": "#/$defs/BasicInputManager" },
+        "m_listResourceSets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ResourceSet" },
+          "default": [],
+          "description": "The task's resource sets. See Resource Set in the glossary."
+        },
+        "m_listTrialLibrary": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/RidPointer" },
+          "default": [],
+          "description": "Trial templates, as pointers into `references` because they are polymorphic."
+        },
+        "m_listBlocks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/RidPointer" },
+          "default": [],
+          "description": "Blocks and control nodes of the block sequence, as pointers into `references`."
+        }
+      }
+    },
+    "BasicInputManager": {
+      "title": "BasicInputManager",
+      "type": "object",
+      "description": "The participant's response inputs, set up in the builder's Input Manager.",
+      "properties": {
+        "m_basicButtonList": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/BasicButton" },
+          "default": [],
+          "description": "On-screen buttons, at most one per slot."
+        }
+      }
+    },
+    "BasicButton": {
+      "title": "BasicButton",
+      "type": "object",
+      "description": "One on-screen response button (an Input in the builder).",
+      "properties": {
+        "m_sButtonID": { "type": "string", "description": "Stable id of the button." },
+        "m_sName": { "type": "string", "description": "Button Label Text shown to the participant." },
+        "m_sResponseKey": {
+          "type": "string",
+          "default": "Null",
+          "description": "Response Key sent when pressed; compared with a resource's Correct Response. The literal string \"Null\" means not defined."
+        },
+        "m_iAssignedButton": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7,
+          "description": "The slot the button sits in (Slot 1 to Slot 8 in the builder, zero-based here)."
+        },
+        "m_bIsActive": { "type": "boolean", "default": true, "description": "Whether the button is shown." }
+      }
+    },
+    "ResourceSet": {
+      "title": "ResourceSet",
+      "type": "object",
+      "description": "A named collection of resources that play one role, such as the critical stimulus.",
+      "properties": {
+        "m_sName": { "type": "string", "description": "Resource set name, e.g. \"Faces Collection\"." },
+        "m_listObjectData": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/RidPointer" },
+          "default": [],
+          "description": "The set's resources, as pointers into `references`."
+        }
+      }
+    },
+    "RidPointer": {
+      "title": "RidPointer",
+      "type": "object",
+      "description": "A pointer to an entry in `references.RefIds`. Unity writes polymorphic fields this way.",
+      "required": ["rid"],
+      "properties": {
+        "rid": { "type": "integer", "description": "Matches the `rid` of one entry in `references.RefIds`." }
+      }
+    },
+    "References": {
+      "title": "References",
+      "type": "object",
+      "description": "Unity's managed-reference table. Every polymorphic object in the file (resources, trial templates, blocks, nodes) lives here once, and the rest of the file points at it by `rid`.",
+      "required": ["version", "RefIds"],
+      "properties": {
+        "version": { "type": "integer", "const": 2, "description": "Unity's reference format version." },
+        "RefIds": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ManagedReference" },
+          "description": "One entry per referenced object."
+        }
+      }
+    },
+    "ManagedReference": {
+      "title": "ManagedReference",
+      "type": "object",
+      "description": "One polymorphic object: its id, its exact C# type, and its data.",
+      "required": ["rid", "type", "data"],
+      "properties": {
+        "rid": { "type": "integer", "description": "Id other fields use to point here." },
+        "type": { "$ref": "#/$defs/UnityTypeName" },
+        "data": { "type": "object", "description": "The object's own fields. Which fields depends on `type`; each polymorphic type has its own page in this dictionary." }
+      }
+    },
+    "UnityTypeName": {
+      "title": "UnityTypeName",
+      "type": "object",
+      "description": "The exact C# type Unity uses to rebuild an object. A wrong string and Unity drops the object without an error.",
+      "required": ["class", "ns", "asm"],
+      "properties": {
+        "class": { "type": "string", "description": "C# class name." },
+        "ns": { "type": "string", "description": "C# namespace." },
+        "asm": { "type": "string", "description": "Assembly name." }
+      }
+    },
+    "Block": {
+      "title": "Block",
+      "type": "object",
+      "description": "A block node in the block sequence: a run of trials with one configuration.",
+      "x-unity-type": { "class": "PLACEHOLDER", "ns": "PLACEHOLDER", "asm": "PLACEHOLDER" },
+      "properties": {
+        "m_sName": { "type": "string", "description": "Block Name." },
+        "m_listTrials": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/RidPointer" },
+          "description": "The block's trial types or trials, per its Trial Sequence Source."
+        }
+      }
+    }
+  }
+}

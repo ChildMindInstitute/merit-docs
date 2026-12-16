@@ -1,0 +1,73 @@
+---
+title: The config file
+description: What a MERIT config file is, its header line, how polymorphic objects are stored, and how to read the data dictionary.
+kind: reference
+terms: [config-file, task]
+sidebar: { order: 0 }
+---
+
+A MERIT config file is what the builder exports and the engine plays. Read the two sections below before any field: a reader who misses them cannot read a real file.
+
+## 1. The header line
+
+The file starts with a line of plain text, then JSON:
+
+```text
+New Task Data
+{
+  "m_sTaskName": "My Flanker Task",
+  ...
+}
+```
+
+- **Writers** always emit `New Task Data` and a newline before the JSON.
+- **Loaders** accept a file with or without it. They split on the phrase, which also lets one file hold several tasks.
+
+:::danger[The phrase is reserved]
+Loaders split on `New Task Data` **anywhere** in the file. A text field containing that phrase (a task name, an instruction, a button label) corrupts the task on load. The builder refuses the phrase in every text field.
+:::
+
+## 2. Polymorphic objects live in `references`
+
+Unity writes the file with its own serializer, so:
+
+- Keys are the C# field names, prefixes and all (`m_sTaskName`, `m_listBlocks`).
+- Enums are integers (`m_taskType: 6` is a 2D task). The dictionary lists each number's meaning.
+- There are no maps, only arrays and objects.
+
+Fields that can hold different kinds of object (blocks and nodes, resources, trial templates) do not hold the object. They hold a pointer, `{ "rid": 1003 }`, into the `references` block at the end of the file:
+
+```json
+"references": {
+  "version": 2,
+  "RefIds": [
+    {
+      "rid": 1003,
+      "type": { "class": "…", "ns": "…", "asm": "…" },
+      "data": { "m_sName": "Practice" }
+    }
+  ]
+}
+```
+
+`type` names the exact C# class, namespace and assembly. If any of the three is wrong, Unity drops the object **without an error**. Each polymorphic type's dictionary page lists its exact strings.
+
+## 3. No version field
+
+Files carry no format version, and the format has already drifted: the deployed builder's templates lack fields the code on `main` has, and carry fields `main` dropped. The dictionary describes `main`. A version field written from day one is proposed for the React builder; it needs a matching change in Unity.
+
+## Walked example
+
+[MobiTesting-10mins](#) is the example these docs walk through field by field: two resource sets, three blocks (start, one trial block, end), one reaction-time template, twelve references, 34 KB.
+
+:::note
+It is the **older deployed shape**, not `main`'s. It will be replaced by the same task re-saved from the Unity editor at `main`.
+:::
+
+## Reading the data dictionary
+
+Start at [Task file](config/task-file/), the object after the header line, and follow the type links down. Every type has its own page and every field its own anchor, so you can link straight to a field. The pages are generated from `schema/merit-config.schema.json`.
+
+:::caution[Placeholder schema]
+The schema behind these pages is a placeholder shaped from the designs and the old builder's export. The schema read from the Unity codebase replaces it.
+:::

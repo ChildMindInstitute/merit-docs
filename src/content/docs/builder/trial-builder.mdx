@@ -1,0 +1,26 @@
+---
+title: "Trial Builder"
+description: "Trial templates, resource mapping and generated trial types."
+kind: screen
+figma: "12219:50762"
+terms: [trial-template, trial-template-type, resource-mapping, trial-type, trial-object-property]
+sidebar: { order: 4 }
+---
+
+import FigmaFrame from '../../../components/FigmaFrame.astro';
+
+<FigmaFrame name="trial-builder" />
+
+## Flow
+
+1. **New Trial Template** (modal): **Trial Template Name**, **Trial Template Type** (e.g. Instructions).
+2. **Resource Mapping**: pick a trial template object on the canvas (e.g. Fixation, Critical Stimulus) and **Add Resources**; the header counts **Trial Type Combinations**.
+3. **Generate Trial Types**: one trial type per combination. Warnings flag problems before generating.
+
+## Right panel: Trial Object Default Configs
+
+**Type**, **Display Duration (ms)**, **Opacity**, **Edit Resources**. These are the defaults each generated trial object starts with.
+
+The designs note: *In future updates, you will be able to create and customize your own templates.*
+
+<FigmaFrame name="new-trial-template" />

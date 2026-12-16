@@ -1,0 +1,40 @@
+---
+title: MERIT in five minutes
+description: The objects a MERIT task is made of and how they connect, from resources to trials.
+kind: guide
+figma: "12196:72492"
+terms: [resource-set, trial-template, trial-type, condition, trial, block]
+sidebar: { order: 1 }
+---
+
+import Term from '../../../components/Term.astro';
+import FigmaFrame from '../../../components/FigmaFrame.astro';
+
+A MERIT <Term slug="task" /> is built in four moves, and each one maps to an area of the builder.
+
+1. **Collect what participants will see.** Upload images, audio or text as <Term slug="resource">resources</Term>, grouped into <Term slug="resource-set">resource sets</Term>. Give each resource <Term slug="key-property">key properties</Term> such as Sex or Emotion, and a <Term slug="correct-response" />.
+2. **Decide how participants answer.** Place <Term slug="input">inputs</Term> (on-screen buttons) into <Term slug="slot">slots</Term> and give each a <Term slug="response-key" />.
+3. **Shape a trial.** A <Term slug="trial-template" /> is an ordered set of objects, for example a <Term slug="fixation" /> then a <Term slug="critical-stimulus" />. Map resource sets onto those objects and the builder generates every combination as a <Term slug="trial-type" />. Trial types can be grouped into <Term slug="condition">conditions</Term>.
+4. **Sequence the session.** In the <Term slug="block-sequencer" />, <Term slug="block">blocks</Term> iterate and order trial types into numbered <Term slug="trial">trials</Term>, and control nodes branch, check and repeat.
+
+The builder exports all of it as one [config file](../../reference/), which the MERIT engine plays.
+
+<FigmaFrame name="terminology" />
+
+## The relations, in words
+
+| From | Relation | To |
+|---|---|---|
+| Resource Set | contains | Resources |
+| Resources | contain | Key Properties |
+| Key Properties | map to one | Study Variable |
+| Trial Template | contains | Trial Template Objects |
+| Trial Template Objects | contain default values for | Trial Object Properties |
+| Trial Template | is used to generate | Trial Types |
+| Trial Types | contain | Trial Objects |
+| Trial Objects | contain | Trial Object Properties |
+| Trial Objects | each map to one | Resource |
+| Conditions | contain | Trial Types |
+| Trial Types | are iterated and ordered into | Trials |
+
+Relation labels are copied from the terminology diagram.

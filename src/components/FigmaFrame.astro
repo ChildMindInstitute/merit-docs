@@ -1,0 +1,19 @@
+---
+// A design reference image exported from Figma by `npm run figma`, with a link to the live frame.
+// <FigmaFrame name="block-sequencer" /> looks up figma.config.json for the node id and caption.
+import { Image } from 'astro:assets';
+import frames from '../../figma.config.json';
+interface Props { name: string; caption?: string }
+const { name, caption } = Astro.props;
+const frame = frames.frames.find((f) => f.name === name);
+if (!frame) throw new Error(`<FigmaFrame name="${name}">: not listed in figma.config.json`);
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/figma/*.png');
+const key = `../assets/figma/${name}.png`;
+const src = images[key] ? (await images[key]()).default : undefined;
+const url = `https://www.figma.com/design/${frames.file}/MERIT?node-id=${frame.node.replace(':', '-')}`;
+---
+
+<figure class="merit-figma">
+	{src ? <Image src={src} alt={frame.caption} /> : <p class="merit-missing">Image not exported yet. Run <code>npm run figma</code>.</p>}
+	<figcaption>{caption ?? frame.caption} · <a href={url}>Open in Figma ({frame.node})</a></figcaption>
+</figure>
