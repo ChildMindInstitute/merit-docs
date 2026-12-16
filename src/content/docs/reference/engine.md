@@ -91,6 +91,20 @@ default-constructed object, never `null`; polymorphic objects go through `refere
   condition (pass leaves, fail loops). So for a Complex repeat the count is a **ceiling on passes**, not a target, and
   `m_iRepeatCount` defaults to 1 (`RepeatEndNode.cs:30`): a Complex repeat at the default leaves after one pass whatever
   its condition says. A builder should write the count explicitly for both modes.
+- **A file holds percent correctness on two scales.** A block's accuracy is the mean of its response reports, a fraction,
+  multiplied by 100 at the end of the block (`BlockControllerCore.CalculateAccuracy`, `BlockControllerCore.cs:104-116`,
+  the x100 at `:115`). A Branch or Complex repeat on PercentCorrectness compares its `m_fComparisionValue` **as stored**
+  against that percent (`BlockControllerRepeatEnd.cs:171-173`, checks `:186-210`; `BlockControllerBranch.cs:98-100`,
+  checks `:113-127`), so the comparison value is **0 to 100**: 75 means 75% correct, and 0.75 passes at any accuracy
+  above 0.75%. Unity's editor bounds it 0 to 101 inclusive (`NodeInspectorRepeatEnd.cs:30-34`,
+  `NodeInspectorBranch.cs:33-37`) and does not warn on a value of 1 or less. The core node's `m_fCorrectnessPercent` is
+  stored as a **fraction, 0 to 1** (`Task2dBlockNode.cs:82`, default 0.5); Unity's inspector shows it x100 and stores
+  the typed value /100 (`NodeInspectorCoreNode.cs:217-241`). It is compared with the fraction **before** the x100
+  (`BlockControllerCore.cs:112`) and only sets the block's speed to -1. One check mixes the two scales: a Branch on
+  AverageReactionTime first sends the flow to its bottom edge when accuracy is below `m_fCorrectnessPercent`
+  (`BlockControllerBranch.cs:47-53`), which compares a percent with a fraction and so fires only at 0% correct. The
+  [JS player](../js-player/) does the same (`play.ts`: `blockStats`, `conditionVars`). Read from the code, not measured
+  in Unity.
 - Trials in a block: the order is written into the block's `m_listTrialIndexList` (each entry a list of indexes into
   `m_listTrialConfigHolders`), and the loader plays one entry (`MERIT2dLoadTrials.LoadFromIndex`). With no index list it
   plays the block's CSV sets (`m_trialTemplateSet`), and with neither it plays **no trials** and logs "Your Task Has No
