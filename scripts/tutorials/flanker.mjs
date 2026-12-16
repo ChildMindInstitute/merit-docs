@@ -61,6 +61,18 @@ export const trials = {
 	End: 1,
 };
 
+/**
+ * Runs through the exported task in the JS player, answering in a set way, and how often each block must play. They
+ * pin the practice loop: 75% correct moves on after one pass, anything less repeats it, three passes at most.
+ */
+const other = (k) => (k === 'left' ? 'right' : 'left');
+export const plays = [
+	{ name: 'every answer right', answer: (n, key) => key, visits: { Practice: 1, Main: 1 } },
+	{ name: '3 in 4 right (75%)', answer: (n, key) => (n % 4 === 3 ? other(key) : key), visits: { Practice: 1, Main: 1 } },
+	{ name: '1 in 2 right (50%)', answer: (n, key) => (n % 2 ? other(key) : key), visits: { Practice: PRACTICE_PASSES, Main: 1 } },
+	{ name: 'every answer wrong', answer: (n, key) => other(key), visits: { Practice: PRACTICE_PASSES, Main: 1 } },
+];
+
 // ---- the steps -------------------------------------------------------------------------------------------------------
 
 const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);

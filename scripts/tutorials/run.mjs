@@ -104,8 +104,40 @@ function checkInPlayer(P, text, tutorial) {
     if (!got || got.length !== 1 || got[0] !== want) problems.push(`block "${name}": ${got ? got.join('/') : 'missing'} trials, expected ${want}`);
   }
   for (const name of Object.keys(trials)) if (!(name in tutorial.trials)) problems.push(`block "${name}" is in the file but the tutorial expects no such block`);
+  // Plays: the tutorial's own runs through the task, each answering in a set way, and the blocks each must visit.
+  const played = [];
+  if (L.records[0]) for (const run of tutorial.plays ?? []) {
+    const r = playThrough(P, L.records[0], run.answer);
+    const visits = Object.fromEntries(Object.keys(run.visits).map((k) => [k, r.path.filter((x) => x === k).length]));
+    if (r.error) problems.push(`play "${run.name}": the player stopped: ${r.error}`);
+    else if (!r.done) problems.push(`play "${run.name}": did not reach the end`);
+    for (const [k, n] of Object.entries(run.visits)) if (visits[k] !== n) problems.push(`play "${run.name}": "${k}" played ${visits[k]} times, expected ${n}`);
+    played.push(`${run.name}: ${JSON.stringify(visits)}`);
+  }
   if (problems.length) throw new Error(`the JS player refused ${tutorial.file}:\n  ${problems.join('\n  ')}`);
-  return { trials, loadIssues: loadIssues.length, buildIssues: buildIssues.length };
+  return { trials, loadIssues: loadIssues.length, buildIssues: buildIssues.length, played };
+}
+
+/**
+ * Plays the task on a fake 60 Hz clock. Every message is tapped after 1 s; every response stimulus is answered after
+ * 0.4 s with answer(n, expectedKey), n counting answers from 0. Returns the blocks visited, in order.
+ */
+function playThrough(P, record, answer) {
+  const task = P.buildTask(record, { pick: () => 0 });
+  const clock = { t: 0, now() { return this.t; } };
+  const run = new P.TaskRun(task, { clock });
+  run.start();
+  let n = 0;
+  for (let i = 0; i < 5_000_000 && !run.done && !run.error; i++) {
+    clock.t += 1 / 60;
+    run.tick();
+    const objs = run.current?.objs ?? [];
+    const message = objs.find((o) => o.b.kind === 'instructions' && o.visible);
+    if (message && clock.t - message.requestTime >= 1) run.press(task.buttons[0].m_sResponseKey, clock.t);
+    const s = objs.find((o) => o.b.kind === 'criticalStim' && o.visible && !o.responseSet);
+    if (s && clock.t - s.requestTime >= 0.4) run.press(answer(n++, s.expectedKey), clock.t);
+  }
+  return { path: run.path, done: run.done, error: run.error };
 }
 
 // ---- driving the builder -------------------------------------------------------------------------------------------
@@ -254,6 +286,7 @@ try {
       const r = await runTutorial(browser, P, sha, t);
       console.log(`${id}: OK. ${t.file} sha256 ${r.sha256}`);
       console.log(`${id}: the JS player loaded it with ${r.loadIssues} issues, built it with ${r.buildIssues}; trials per block ${JSON.stringify(r.trials)}`);
+      for (const p of r.played) console.log(`${id}: played ${p}`);
     } catch (e) {
       failed++;
       console.error(`${id}: FAILED, nothing written. ${e.message}`);
