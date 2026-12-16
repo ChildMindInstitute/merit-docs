@@ -78,7 +78,7 @@
 		},
 		{
 			"title": "Add the other three arrows",
-			"text": "For each of these, click Add Resource at the bottom of the list, then fill in the name, text and correct response the same way: Congruent right, > > > > >, right, Incongruent left, > > < > >, left and Incongruent right, < < > < <, right.",
+			"text": "For each of these, click Add Resource at the bottom of the list, then fill in its name, text and correct response the same way. Congruent right: text > > > > >, correct response right. Incongruent left: text > > < > >, correct response left. Incongruent right: text < < > < <, correct response right.",
 			"image": "tutorials/flanker/04-all-arrows.png"
 		},
 		{
@@ -98,7 +98,7 @@
 		},
 		{
 			"title": "Add the Left button",
-			"text": "Click Done, then Go under Input Manager. Click Add Input. In Button Label Text, type Left. In Response Key, type left, which matches the arrows' correct responses. Set Active Slot to 4, the bottom of the left column, under the participant’s left thumb.",
+			"text": "Click Done, then Go under Input Manager. Click Add Input. In Button Label Text, type Left. In Response Key, type left, which matches the arrows' correct responses. Set Active Slot to 4, the bottom of the left column, under the participant's left thumb.",
 			"image": "tutorials/flanker/08-input-left.png"
 		},
 		{
@@ -153,7 +153,7 @@
 		},
 		{
 			"title": "Repeat the practice until it is passed",
-			"text": "Click the A end. Set Repeat to Until a condition holds, Measure to Percent correct and Is to at least. In Value, type 75: the field says 0 to 1, but the engine compares it with percent correct from 0 to 100, so 0.75 would pass almost anyone. In At most (passes), type 3. The practice now runs again while fewer than 75% of answers are right, 3 times at most.",
+			"text": "Click the A end. Set Repeat to Until a condition holds, Measure to Percent correct and Is to at least. In Value, type 75: the field says 0 to 1, but the engine compares it with percent correct from 0 to 100, so 0.75 would pass almost anyone. In At most (passes), type 3. The practice now repeats while fewer than 75% of answers are right, and runs 3 times at most.",
 			"image": "tutorials/flanker/19-repeat-until.png"
 		},
 		{
