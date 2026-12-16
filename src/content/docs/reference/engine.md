@@ -67,6 +67,12 @@ default-constructed object, never `null`; polymorphic objects go through `refere
   rewrites `github.com/.../blob/...` to `raw.githubusercontent.com/.../refs/heads/...`, strips `?raw=true`, fetches with
   `UnityWebRequest`, builds a Sprite. Audio: same rewrite, byte-sniffs WAV / MP3 / AAC, falls back to an NLayer MP3
   decoder (`CompoundObjectRes.cs:260-535`). **A JS player must do the same URL rewrite.**
+- Text colour: a text resource draws its text in `m_textContent.m_fontColorHex`, parsed with
+  `ColorUtility.TryParseHtmlString`; a value that does not parse, **including the empty string**, falls back to **white**
+  (`RichTextContentData.cs:159-166`). Black is the default only when the file has no `m_textContent` object at all
+  (`CustomTextResource.cs:83-87`). A text resource with no image draws on a 512 x 512 blank sprite that is solid white
+  (`SingleResourceBase.cs:301-311`), so an empty colour gives white text on white: the file passes every check and the
+  text is invisible. A builder should always write a colour.
 
 ## 5. Play phase
 
@@ -79,6 +85,12 @@ default-constructed object, never `null`; polymorphic objects go through `refere
   (`BlockControllerCheckAudio.cs:70-97`).
 - Repeat: `RepeatEndNode` loops back to the `RepeatStartNode` with the **same `RepeatNodePair` letter**, found by scanning
   all controllers (`BlockControllerRepeatEnd.cs:95-109`), not by pointer. Two loops sharing a letter bind to each other.
+- **A repeat end tests its count before its mode.** `MoveToNextBlock` runs `CheckBasicRepeat` first in both modes
+  (`BlockControllerRepeatEnd.cs:75-117`): it adds one to the end's counter, and once the counter reaches `m_iRepeatCount`
+  the flow leaves by the end's edge. Only below the count does a Basic repeat loop back, or a Complex repeat test its
+  condition (pass leaves, fail loops). So for a Complex repeat the count is a **ceiling on passes**, not a target, and
+  `m_iRepeatCount` defaults to 1 (`RepeatEndNode.cs:30`): a Complex repeat at the default leaves after one pass whatever
+  its condition says. A builder should write the count explicitly for both modes.
 - Trials in a block: the order is written into the block's `m_listTrialIndexList` (each entry a list of indexes into
   `m_listTrialConfigHolders`), and the loader plays one entry (`MERIT2dLoadTrials.LoadFromIndex`). With no index list it
   plays the block's CSV sets (`m_trialTemplateSet`), and with neither it plays **no trials** and logs "Your Task Has No
@@ -91,6 +103,9 @@ default-constructed object, never `null`; polymorphic objects go through `refere
   end, and sets onsets to running sums only as the default when a trial type is regenerated
   (`TrialObjectValidations.cs`, around lines 95 to 221). The engine plays the stored values without re-checking them.
   The first object (fixation or instructions) has onset 0.
+- Onsets and durations are snapped to whole frames at 60 Hz (16.667 ms) by the **editor**, when a value is typed
+  (`TrialObjectVariables.cs:205-208` onset, `:247-250` duration, rounding to the nearest frame). A file written by
+  another tool carries whatever values it holds. The [Trial Builder](../../builder/trial-builder/) snaps the same way.
 - **How a trial ends.** In every template except Instructions, the End Trial node is not in the frame loop
   (`TrialController.EnabledStart` registers all objects but the last), and the trial ends the moment the critical or
   compound stimulus **hides** (its end action is `MoveToNextTrial`, `TrialController.cs:127,131`). So a trial object timed
