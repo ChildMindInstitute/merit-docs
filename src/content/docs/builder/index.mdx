@@ -29,7 +29,7 @@ The intended flow runs top to bottom: Home, Resources, Inputs, Trials, Blocks, t
 | Area | State |
 |---|---|
 | Home | Built: name, Export (validated against the schema), Import (task name and buttons only, for now) |
-| Resource Manager | Built for Fixation, Critical Stimulus and Instructions sets; Compound Stimulus, Cue and Mask sets not yet |
+| Resource Manager | Built for all five Unity set types: Fixation, Critical Stimulus, Instructions (shown as Message), Compound Stimulus and Mask |
 | Input Manager | Built |
 | Trial Builder | Built; template types below |
 | Block Sequencer | Built, without CSV upload and LSL |
@@ -43,18 +43,18 @@ The type fixes a template's trial objects; a type can be made once the builder h
 |---|---|---|
 | Instructions | Message | Yes |
 | Basic RT | Fixation, Critical Stimulus | Yes |
-| Basic Compound | Fixation, Compound Stimulus | Not yet: needs Compound Stimulus sets |
-| Cued Compound RT | Fixation, Cue, Compound Stimulus | Not yet: needs Cue and Compound Stimulus sets |
-| Masked Compound RT | Fixation, Compound Stimulus, Mask | Not yet: needs Compound Stimulus and Mask sets |
-| Complex Compound RT | Fixation, Cue, Compound Stimulus, Mask | Not yet: needs Cue, Compound Stimulus and Mask sets |
-| Cue Dual Mask RT | Fixation, Cue, Compound Stimulus, Mask, Mask 2 | Not yet: needs Cue, Compound Stimulus, Mask and Mask 2 sets |
+| Basic Compound | Fixation, Compound Stimulus | Yes |
+| Cued Compound RT | Fixation, Cue, Compound Stimulus | Yes |
+| Masked Compound RT | Fixation, Compound Stimulus, Mask | Yes |
+| Complex Compound RT | Fixation, Cue, Compound Stimulus, Mask | Yes. Plays by the engine's code, but has never been run in Unity |
+| Cue Dual Mask RT | Fixation, Cue, Compound Stimulus, Mask, Mask 2 | Yes. Plays by the engine's code, but has never been run in Unity |
 | Continuous | One continuous object | No: continuous tasks have no resource mapping, in Unity either |
 
-Cues and masks are Mask resource sets in Unity. The New Trial Template list shows the types that cannot be made yet as disabled, with the reason. The designs call the Instructions resource set type **Message** (the *Create New Resource Set* type list, Figma 12182:46284); the builder shows Message, and the file keeps Unity's Instructions.
+Unity has no Cue set type: a cue is a mask object, so the Cue, Mask and Mask 2 slots all take Mask resource sets, and Unity finds each object's resource by name and type. The New Trial Template list shows the one type that cannot be made, Continuous, as disabled, with the reason. The designs call the Instructions resource set type **Message** (the *Create New Resource Set* type list, Figma 12182:46284); the builder shows Message, and the file keeps Unity's Instructions.
 
 ### Open design questions
 
-- **Which resource set feeds a Compound Critical Stimulus?** The designs draw a *Compound Critical Stimulus* trial object (Figma 12219:51045: visual and audio durations and onsets), but the resource set types they offer are Critical Stimulus, Mask, Fixation and Message, with no Compound. Unity's compound object reads Compound resource sets of its own. Until this is settled, every type that has a compound stimulus (Basic Compound and the four masked or cued types) stays disabled, and Mask sets wait with them, since no type that can be built uses a mask alone.
+- **Which resource set feeds a Compound Critical Stimulus?** Settled by the code (Mike, 2026-12-16: where a design lacks something the engine has, build from the code). The designs draw a *Compound Critical Stimulus* trial object (Figma 12219:51045) but offer no Compound set type, while Unity's compound object reads a set type of its own. So the builder has Unity's **Compound Stimulus** type, which the file names `Compound Stimulus Object`. Its resources carry a Correct Response and an Audio URL.
 - **Mask "Object Visual Offset".** Settled: the Mask panel (Figma 12219:51048) shows an *Object Visual Offset (ms)* such as −600, but Unity has no relative field; every onset is milliseconds from trial start. The builder will resolve the offset at export to an absolute onset from the stimulus it follows, refuse a result below 0, and snap it to a whole 60 Hz frame.
 
 ## Where the first React builder stood (audit, 2026-12-16)
