@@ -24,6 +24,7 @@ export default defineConfig({
 			customCss: ['./src/styles/merit.css'],
 			sidebar: [
 				{ label: 'Start here', items: [{ autogenerate: { directory: 'start' } }] },
+				{ label: 'Tutorials', items: [{ autogenerate: { directory: 'tutorials' } }] },
 				{ label: 'Concepts', items: [{ autogenerate: { directory: 'concepts' } }] },
 				{ label: 'Builder', items: [{ autogenerate: { directory: 'builder' } }] },
 				{

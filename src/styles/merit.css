@@ -27,3 +27,9 @@
 /* Generated dictionary: field headings are code names; keep them field-sized, not section-sized. */
 .sl-markdown-content h3:has(> code) { font-size: var(--sl-text-xl); margin-top: 2rem; }
 .sl-markdown-content h3 > code { font-size: inherit; }
+
+/* Tutorials: each how-to step's screenshot fills the content column, framed so a white screen still reads as a picture. */
+.merit-tutorial-steps { padding-left: 1.25rem; }
+.merit-tutorial-steps li { margin-bottom: 2.5rem; }
+.merit-tutorial-steps img { display: block; width: 100%; height: auto; border: 1px solid var(--sl-color-gray-5); border-radius: 6px; margin-top: 0.75rem; }
+.merit-tutorial-source { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }

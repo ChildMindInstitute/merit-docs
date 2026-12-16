@@ -1,0 +1,20 @@
+---
+// A tutorial's how-to: each step's words above its screenshot. The words and the clicks that took the screenshot are one
+// object in scripts/tutorials/<id>.mjs, so the page cannot describe a step the script did not perform.
+interface Props { id: string }
+const { id } = Astro.props;
+const all = import.meta.glob<{ default: any }>('../data/tutorials/*.json', { eager: true });
+const t = all[`../data/tutorials/${id}.json`]?.default;
+if (!t) throw new Error(`<TutorialSteps id="${id}">: src/data/tutorials/${id}.json is missing; run npm run tutorials`);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<ol class="merit-tutorial-steps">
+	{t.steps.map((s: any, i: number) => (
+		<li id={`step-${i + 1}`}>
+			<h3>{s.title}</h3>
+			<p>{s.text}</p>
+			<a href={`${base}${s.image}`}><img src={`${base}${s.image}`} alt={`Step ${i + 1}: ${s.title}`} loading="lazy" width="1440" height="900" /></a>
+		</li>
+	))}
+</ol>
