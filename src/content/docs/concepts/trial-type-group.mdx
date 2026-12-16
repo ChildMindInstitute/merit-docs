@@ -1,0 +1,25 @@
+---
+title: "Trial Type Group"
+description: "A named set of trial types that share one trial template type."
+kind: concept
+status: draft
+terms: [trial-type-group, trial-type, trial-template]
+sidebar: { order: 8.5 }
+---
+
+import Term from '../../../components/Term.astro';
+
+A named set of trial types that share one trial template type. In the file it is a TrialTemplateSet (`m_sName`, `m_listRoots`). It is what the Unity builder groups trial types into today.
+
+## How it relates
+
+- Trial Type Group **contains** <Term slug="trial-type">trial types</Term> of one <Term slug="trial-template" /> type
+- <Term slug="block" /> **runs** Trial Type Groups of its template type
+
+## In the config file
+
+Stored as [TrialTemplateSet](../../reference/config/trial-template-set/).
+
+## Open questions
+
+_None recorded._

@@ -37,4 +37,6 @@ With no sets the page says *You currently have no resource sets. Add a new resou
 - Centre: the asset preview with its file name and original size.
 - Right, **Resource Properties**: **Resource Name**; **Resource Conditions** (marked future); **Assets**: **Visual** (a URL), **Add Text**, **Add Audio**; **Additional Properties**: **Correct Response**, and more properties marked future.
 
+Text is written into the file as the resource's text content (TextMeshPro rich-text markup). The engine draws it only when the resource is marked as using its modified image, so the builder sets that mark exactly when the text is not empty, and leaves it off for image-only resources.
+
 Asset fields are URLs, fetched when the task plays. A `github.com/…/blob/…` link is rewritten to `raw.githubusercontent.com/…`, the way the engine rewrites it, so the file carries the raw URL. See [the config file](../../reference/#media-is-a-url).

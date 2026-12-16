@@ -14,7 +14,7 @@ A MERIT <Term slug="task" /> is built in four moves, and each one maps to an are
 
 1. **Collect what participants will see.** Upload images, audio or text as <Term slug="resource">resources</Term>, grouped into <Term slug="resource-set">resource sets</Term>. Give each resource <Term slug="key-property">key properties</Term> such as Sex or Emotion, and a <Term slug="correct-response" />.
 2. **Decide how participants answer.** Place <Term slug="input">inputs</Term> (on-screen buttons) into <Term slug="slot">slots</Term> and give each a <Term slug="response-key" />.
-3. **Shape a trial.** A <Term slug="trial-template" /> is an ordered set of objects, for example a <Term slug="fixation" /> then a <Term slug="critical-stimulus" />. Map resource sets onto those objects and the builder generates every combination as a <Term slug="trial-type" />. Trial types can be grouped into <Term slug="condition">conditions</Term>.
+3. **Shape a trial.** A <Term slug="trial-template" /> is an ordered set of objects, for example a <Term slug="fixation" /> then a <Term slug="critical-stimulus" />. Map resource sets onto those objects and the builder generates every combination as a <Term slug="trial-type" />. Trial types are grouped into a <Term slug="trial-type-group" />; <Term slug="condition">conditions</Term>, a hypothetical grouping by what trials show, are not built yet.
 4. **Sequence the session.** In the <Term slug="block-sequencer" />, <Term slug="block">blocks</Term> iterate and order trial types into numbered <Term slug="trial">trials</Term>, and control nodes branch, check and repeat.
 
 The builder exports all of it as one [config file](../../reference/), which the MERIT engine plays.
@@ -34,7 +34,8 @@ The builder exports all of it as one [config file](../../reference/), which the 
 | Trial Types | contain | Trial Objects |
 | Trial Objects | contain | Trial Object Properties |
 | Trial Objects | each map to one | Resource |
-| Conditions | contain | Trial Types |
+| Conditions (hypothetical) | contain | Trial Types |
+| Trial Type Group | contains | Trial Types |
 | Trial Types | are iterated and ordered into | Trials |
 
 Relation labels are copied from the terminology diagram.

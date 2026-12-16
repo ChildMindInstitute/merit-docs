@@ -1,29 +1,39 @@
 ---
 title: "Condition"
-description: "A named group of trial types, such as \"Congruent Left\" or \"Cross + (Male, Happy)\"."
+description: "Hypothetical: grouping trial types by what they show. Designed on the terminology diagram, not in the code yet."
 kind: concept
-terms: [condition, trial-type, study-variable]
+status: hypothetical
+terms: [condition, trial-type-group, trial-type, study-variable]
 sidebar: { order: 10 }
 ---
 
 import Term from '../../../components/Term.astro';
 
-A named group of trial types, such as "Congruent Left" or "Cross + (Male, Happy)". Conditions contain trial types; trial types can be grouped into conditions.
+:::caution[Hypothetical]
+Conditions are on the terminology diagram but not in the MERIT code yet. Today the code groups trial types as a <Term slug="trial-type-group" />. This page describes how Conditions would work if they are built.
+:::
 
-Also called: Conditions, Trial Type Group.
+## What it would be
 
-## How it relates
+Conditions would contain <Term slug="trial-type">trial types</Term>; trial types could be grouped into conditions. On the diagram, "Cross + (Male, Happy)" is a condition with 3 trial types, and "Congruent Left" is a condition with 1 trial type.
 
-- Condition **contain** <Term slug="trial-type" />
+## How it would sit over Trial Type Group
 
-## In the builder
-
-Created and edited in the [Trial Builder](../../builder/trial-builder/).
-
-## In the config file
-
-_To be linked to its type in the [data dictionary](../../reference/) once the schema from the codebase lands._
+A <Term slug="trial-type-group" /> is fixed by trial template type. A Condition would cut across it by <Term slug="key-property">key properties</Term> such as Sex and Emotion, which the diagram links to <Term slug="study-variable">Study Variables</Term>. So one Trial Type Group could hold trial types from several Conditions.
 
 ## Open questions
 
-- The terminology diagram shows **Trial Type Group** faded beside Conditions. Is it a retired name, or a separate grouping? Pending Mike.
+- Would a Condition be stored in the config file, and as which class?
+- Would conditions be defined from study variables automatically, or by hand?
+- Can one trial type belong to more than one condition?
+- Do blocks pick trial types by condition?
+
+## Current direction
+
+A Condition is builder-side only: a sidecar in the builder's model, never written to the config file. The builder expands it at export into the trial config holders the engine already reads. Each holder's `m_sSetName` keeps its Trial Type Group's own name, not the Condition's.
+
+## What a Condition would take in today's format
+
+From beto's read of the Unity code:
+
+> What a Condition would take in today's format. Trial Types (TrialTemplateRoot) are stored inline in TrialTemplateSet.m_listRoots, a plain list and not a [SerializeReference] one, so they have no rid and nothing can point at one by reference. A block reaches its trials in two ways: Task2dBlockNode.m_listTrialConfigHolders, where each TrialConfigHolders holds a `{rid}` pointer to a Trial2d template plus m_iCount and the set name m_sSetName, and m_listTrialIndexList (TrialIndexIteration: a name plus an index list). So there are two options. (1) No engine change: the builder treats a Condition as a design-time grouping and expands it at export into the trial config holders the engine already reads. Nothing in the file says Condition, and the player cannot report one. (2) A real Condition: a new [Serializable] class on Task2d, for example a named list of Trial Type names in the same by-name style a trial object uses to name its resource, or a new [SerializeReference] class in the references block, which would first require Trial Types to become [SerializeReference] themselves (a format break for every existing file). The loader would then need a way to play one: a third Task2dSequencerSource value beside Sequencer and CSV, and a branch in MERIT2dLoadTrials that builds trial controllers from it. One trap in the raw-text validators: TaskDataValidations collects every [SerializeField] field of Task2d by reflection, so a new Task2d field becomes mandatory at once, and every existing file lacking it is REJECTED on the React Native path unless the field joins m_listExceptions, as m_listPaletteMap did. A new field on a nested class is not checked.

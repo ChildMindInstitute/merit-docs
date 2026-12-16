@@ -31,8 +31,17 @@ const showMeta = data.template !== 'splash';
 	showMeta && (
 		<div class="merit-meta">
 			<span class={`merit-badge kind-${data.kind}`}>{KIND_LABEL[data.kind]}</span>
-			<span class={`merit-badge status-${data.status}`} title={data.status === 'draft' ? 'Not yet checked against the codebase' : 'Checked against the codebase'}>
-				{data.status === 'draft' ? 'Draft' : 'Reviewed'}
+			<span
+				class={`merit-badge status-${data.status}`}
+				title={
+					data.status === 'draft'
+						? 'Not yet checked against the codebase'
+						: data.status === 'hypothetical'
+							? 'Not in the code yet'
+							: 'Checked against the codebase'
+				}
+			>
+				{data.status === 'draft' ? 'Draft' : data.status === 'hypothetical' ? 'Hypothetical' : 'Reviewed'}
 			</span>
 			{data.generated && <span class="merit-badge">Generated from schema</span>}
 			{figmaUrl && <a class="merit-badge merit-link" href={figmaUrl}>Figma frame {data.figma}</a>}

@@ -21,7 +21,7 @@ Every page declares a `kind` in its frontmatter, and the header under the title 
 
 Other frontmatter every page can carry:
 
-- `status`: `draft` (written from designs or inference) or `reviewed` (checked against the codebase). Shown as a badge.
+- `status`: `draft` (written from designs or inference), `reviewed` (checked against the codebase), or `hypothetical` (designed but not in the code; the page says so in a banner). Shown as a badge.
 - `figma`: a node id such as `"12219:50762"`. Shown as a link to the frame.
 - `terms`: glossary slugs the page is about. Shown under the title; hovering shows the definition.
 

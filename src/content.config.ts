@@ -15,7 +15,8 @@ export const collections = {
 				kind: z.enum(KINDS).default('guide'),
 				// draft: written from designs or inference, not yet checked against the code.
 				// reviewed: checked against the codebase and the designs.
-				status: z.enum(['draft', 'reviewed']).default('draft'),
+				// hypothetical: designed but not in the code; the page says so in a banner.
+				status: z.enum(['draft', 'reviewed', 'hypothetical']).default('draft'),
 				// Figma node id (e.g. "12219:50762"); links the page to its design frame.
 				figma: z.string().optional(),
 				// Glossary slugs this page is about; shown under the title and used for cross-links.

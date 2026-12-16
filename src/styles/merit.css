@@ -8,6 +8,7 @@
 .merit-badge.kind-concept, .merit-badge.kind-screen, .merit-badge.kind-field { border-color: var(--sl-color-accent); color: var(--sl-color-accent-high); }
 .merit-badge.status-draft { border-color: var(--sl-color-orange); color: var(--sl-color-orange-high); }
 .merit-badge.status-reviewed { border-color: var(--sl-color-green); color: var(--sl-color-green-high); }
+.merit-badge.status-hypothetical { border-color: var(--sl-color-purple); color: var(--sl-color-purple-high); }
 .merit-link:hover { background: var(--sl-color-gray-6); }
 .merit-term, .merit-inline-term { text-decoration: underline dotted; text-underline-offset: 3px; }
 .merit-term { font-size: var(--sl-text-xs); color: var(--sl-color-gray-2); }

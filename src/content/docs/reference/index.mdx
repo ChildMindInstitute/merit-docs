@@ -75,6 +75,14 @@ Images, audio and other media are plain URL strings in the file, fetched when th
 
 Files carry no format version, and the format has already drifted: the deployed builder's templates lack fields the code on `main` has, and carry fields `main` dropped. The dictionary describes `main`. A version field written from day one is proposed for the React builder; it needs a matching change in Unity.
 
+## Timing is precomputed
+
+Trial objects in a trial run on one millisecond timeline. Each object's onset is the sum of the durations of the objects before it, and the builder computes it; the engine and the player only read it.
+
+## How the builder checks its own files
+
+Every export is validated against the schema, and its raw text is checked for the two things the player tests before parsing (all field names present; the task type readable). Field order is compared with two references known to load: real files written by Unity, and the first React builder's export.
+
 ## Walked example
 
 [MobiTesting-10mins](#) is the example these docs walk through field by field: two resource sets, three blocks (start, one trial block, end), one reaction-time template, twelve references, 34 KB.

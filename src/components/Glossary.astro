@@ -28,6 +28,7 @@ const counts = Object.fromEntries(Object.keys(SOURCE).map((s) => [s, terms.filte
 					<a href={`#${t.slug}`}>{t.term}</a>
 					<span class={`merit-badge source-${t.source}`}>{SOURCE[t.source]}</span>
 					{t.status === 'draft' && <span class="merit-badge status-draft">Draft</span>}
+					{t.status === 'hypothetical' && <span class="merit-badge status-hypothetical">Hypothetical</span>}
 				</dt>
 				<dd>
 					<p>{t.definition}</p>

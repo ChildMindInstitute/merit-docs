@@ -87,7 +87,7 @@
       "term": "Trial Type",
       "definition": "One concrete combination generated from a trial template, with a resource mapped into each trial object (for example fixation_cross.png then smiling_guy_1.png). Trial types are iterated and ordered into trials.",
       "aliases": ["Trial Types"],
-      "related": ["trial-template", "trial-object", "condition", "trial"],
+      "related": ["trial-template", "trial-object", "condition", "trial", "trial-type-group"],
       "source": "diagram",
       "status": "draft"
     },
@@ -101,13 +101,22 @@
       "status": "draft"
     },
     {
+      "slug": "trial-type-group",
+      "term": "Trial Type Group",
+      "definition": "A named set of trial types that share one trial template type. In the file it is a TrialTemplateSet (m_sName, m_listRoots). It is what the Unity builder groups trial types into today.",
+      "aliases": ["TrialTemplateSet"],
+      "related": ["trial-type", "trial-template", "condition"],
+      "source": "code",
+      "status": "draft"
+    },
+    {
       "slug": "condition",
       "term": "Condition",
-      "definition": "A named group of trial types, such as \"Congruent Left\" or \"Cross + (Male, Happy)\". Conditions contain trial types; trial types can be grouped into conditions.",
-      "aliases": ["Conditions", "Trial Type Group"],
-      "related": ["trial-type", "study-variable"],
+      "definition": "Hypothetical: a named grouping of trial types by what they show, such as \"Congruent Left\" or \"Cross + (Male, Happy)\". It is on the terminology diagram but not in the code; today the code groups trial types as a Trial Type Group.",
+      "aliases": ["Conditions"],
+      "related": ["trial-type-group", "trial-type", "study-variable"],
       "source": "diagram",
-      "status": "draft"
+      "status": "hypothetical"
     },
     {
       "slug": "trial",
