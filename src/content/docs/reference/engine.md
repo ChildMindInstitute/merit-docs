@@ -121,6 +121,46 @@ default-constructed object, never `null`; polymorphic objects go through `refere
 - A trial object finds its resource by **name and type**: the first resource whose `m_sName` equals the object's
   `m_sConnectedResourceName` and whose type is the one the object asks for (`MERIT2dLoadTrials.LoadFromIndex`).
 
+### Resource set types
+
+A resource set holds one type, from the `ResourceSetType` enum (`ResourceSetUtilites.cs:6-16`). The 2D editor's set-type list offers
+all seven (`SetResourceDropdown.cs:34-40`). Each `ResourceRoot` entry fills the one slot whose class reports that type; the editor
+finds the slot by reflection (`ResourceRoot.CreateNewSet`).
+
+| Value | Set type | Resource class | `ResourceRoot` slot | Fields beyond the shared ones |
+|---|---|---|---|---|
+| 0 | Instructions | `InstructionsRes` | `instructionsRes` | `m_sImageURL` |
+| 1 | Fixation | `FixationRes` | `fixationRes` | `m_sImageURL`, `m_fixationVar` |
+| 2 | Critical Stimulus | `CriticalStimRes` | `criticalRes` | `m_sImageURL`, `m_sResponce` (response key), `m_criticalStimVar` |
+| 3 | Compound Stimulus Object | `CompoundObjectRes` | `compoundRes` | `m_sImageURL`, `m_sResponce` (default `"Empty"`), `m_sAudioURL`, `m_criticalStimVar` |
+| 4 | Mask | `MaskRes` | `m_maskRes` | `m_sImageURL`, `m_iLayer` (default 0), `m_sAudioURL` |
+| 5 | Basic Image | `BasicImage` | `m_baseImage` | `m_sImageURL` |
+| 6 | Basic Audio | `BasicAudio` | `m_bBasicAudio` | `m_sAudioURL`, `m_sImageURL` (no text overlay) |
+
+Every class also carries `m_type`, its own enum value. Types 5 and 6 are used only by Continuous trial objects, not by any
+reaction-time template.
+
+- **There is no Cue set type.** A cue is a `MaskTrialObjectVar`, the same class as a mask (`MaskTrialObjectVar.cs:10,18`). Its
+  resource picker takes Mask sets only (`MaskTrialObjectVar.cs:218`), and it asks for type Mask (`:232`). The loader matches name
+  and type (`MERIT2dLoadTrials.cs:236-237`), so a cue whose resource sits in any other set type finds nothing. Cue and mask differ
+  only by the template field that holds them.
+- **The compound templates and their object order** (the template's field order):
+
+| Template | Class | Objects in order |
+|---|---|---|
+| Basic Compound | `BasicCompundTemplate` | Fixation, Compound |
+| Cued Compound RT | `CuedRTTemplate` | Fixation, Cue (held as `m_maskVar`), Compound |
+| Masked Compound RT | `MaskedRtTemplate` | Fixation, Compound, Mask |
+| Complex Compound RT | `ComplexRTCueMaskTemplate` | Fixation, Cue (`m_cueVar`), Compound, Mask (`m_maskVar`) |
+| Cue Dual Mask RT | `CuedDualMaskTemplate` | Fixation, Cue, Compound, Mask, Mask 2 (`m_maskVar2`) |
+
+  Because a trial ends when the compound stimulus hides (above), a mask timed to start after the compound hides never plays.
+- **Complex Compound RT and Cue Dual Mask RT are playable by the code; no Unity run has played one yet.** Their `CreateTrials`
+  throws `NotImplementedException` (line 16 in each), but that method only builds preview objects for the old editor preview
+  (`Preview/Scripts/Old/SingleBlockPreview/LoadTaskSingleBlockPreview.cs:77`). The editor makes their trial types with
+  `GetNewTrialTemplate`, implemented in both (`ComplexRTCueMaskTemplate.cs:58`, `CuedDualMaskTemplate.cs:60`), and the engine plays
+  any template's trials from the file's trial objects (`MERIT2dLoadTrials.cs:219`).
+
 Results, the host protocol and frame timing are on [Player output](../player-output/).
 
 ## 6. What breaks on a missing or wrong field

@@ -1321,7 +1321,7 @@
     },
     "ComplexRTCueMaskTemplate": {
       "title": "ComplexRTCueMaskTemplate",
-      "description": "The 'Fixation + Cue + Compound Critical Stim + Mask' Trial Type: Fixation, Cue, Compound Critical Stimulus, Mask in sequence. CreateTrials is unimplemented (throws NotImplementedException, line 16).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialTemplates/ComplexRTCueMaskTemplate.cs:8`.",
+      "description": "The 'Fixation + Cue + Compound Critical Stim + Mask' Trial Type: Fixation, Cue, Compound Critical Stimulus, Mask in sequence. Its CreateTrials throws NotImplementedException (line 16), but that method only builds preview GameObjects and its one caller is the old editor preview (Editors/2dEditor/Modules/Preview/Scripts/Old/SingleBlockPreview/LoadTaskSingleBlockPreview.cs:77). The editor generates this template's trial types with GetNewTrialTemplate (implemented, line 58), and the engine plays its trials from the file's trial objects (MERIT2dLoadTrials.cs:219), so it is playable by the code. No Unity run has played one yet.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialTemplates/ComplexRTCueMaskTemplate.cs:8`.",
       "type": "object",
       "properties": {
         "trialName": {
@@ -2056,7 +2056,7 @@
     },
     "CuedDualMaskTemplate": {
       "title": "CuedDualMaskTemplate",
-      "description": "The 'Fixation + Cue + Compound Critical Stim + Mask + Mask' Trial Type: the most complex template, with two sequential Mask trial objects. CreateTrials is unimplemented (line 16).\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialTemplates/CuedDualMaskTemplate.cs:8`.",
+      "description": "The 'Fixation + Cue + Compound Critical Stim + Mask + Mask' Trial Type: the most complex template, with two sequential Mask trial objects. Its CreateTrials throws NotImplementedException (line 16), but that method only builds preview GameObjects and its one caller is the old editor preview (Editors/2dEditor/Modules/Preview/Scripts/Old/SingleBlockPreview/LoadTaskSingleBlockPreview.cs:77). The editor generates this template's trial types with GetNewTrialTemplate (implemented, line 60), and the engine plays its trials from the file's trial objects (MERIT2dLoadTrials.cs:219), so it is playable by the code. No Unity run has played one yet.\n\nDefined at `Assets/Core/MERIT/SharedCore/Scripts/CogTaskComponents/2d/Task2d/Core/TrialTemplates/CuedDualMaskTemplate.cs:8`.",
       "type": "object",
       "properties": {
         "trialName": {
