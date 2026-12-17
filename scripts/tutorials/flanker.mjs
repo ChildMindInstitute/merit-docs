@@ -38,15 +38,18 @@ const INPUTS = [
 	{ label: 'Right', key: 'right', slot: 8 },
 ];
 
+/** A count as the prose says it. */
+const word = (n) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] ?? String(n);
+
 export const design = [
-	{ what: 'Trial types', value: '4: congruent left, congruent right, incongruent left, incongruent right', why: 'Crossing congruence with direction keeps left and right answers equally common, so a bias to one side cannot pass for accuracy.' },
+	{ what: 'Trial types', value: `${ARROWS.length}: ${ARROWS.map((a) => a.name.toLowerCase()).join(', ')}`, why: 'Crossing congruence with direction keeps left and right answers equally common, so a bias to one side cannot pass for accuracy.' },
 	{ what: 'Stimuli', value: 'Text arrows, e.g. < < > < <', why: 'Text needs no image files, so the task runs anywhere the file goes.' },
 	{ what: 'Fixation', value: `+ for ${FIXATION_MS} ms`, why: 'Long enough to bring the eyes to the centre, short enough that the wait does not drag.' },
 	{ what: 'Arrows', value: `Until a response, up to ${ARROW_MS} ms`, why: 'Most answers come well inside 1 s; 2 s leaves room for slow ones without letting a missed trial stall the task.' },
 	{ what: 'Practice', value: `${ARROWS.length * PRACTICE_EACH} trials (${PRACTICE_EACH} of each type)`, why: 'Enough to show every trial type twice; short enough that people who get it are not bored before the real thing.' },
-	{ what: 'Practice: max repeat in a row', value: String(PRACTICE_MAX_REPEAT), why: 'In 8 trials, a run of three of a kind would leave too few of the others.' },
+	{ what: 'Practice: max repeat in a row', value: String(PRACTICE_MAX_REPEAT), why: `In ${ARROWS.length * PRACTICE_EACH} trials, a run of ${word(PRACTICE_MAX_REPEAT + 1)} of a kind would leave too few of the others.` },
 	{ what: 'Practice pass mark', value: `${PASS_PERCENT}% correct`, why: "Most people who understood the task reach it in one pass; below it, the instructions didn't land." },
-	{ what: 'Practice passes', value: `At most ${PRACTICE_PASSES}`, why: 'Someone who has not passed after three tries is unlikely to on a fourth; the task moves on so the session still ends.' },
+	{ what: 'Practice passes', value: `At most ${PRACTICE_PASSES}`, why: `Someone who has not passed after ${word(PRACTICE_PASSES)} tries is unlikely to on one more; the task moves on so the session still ends.` },
 	{ what: 'Main block', value: `${ARROWS.length * MAIN_EACH} trials (${MAIN_EACH} of each type)`, why: 'Twelve per type gives a stable average reaction time per condition in a few minutes.' },
 	{ what: 'Main block: max repeat in a row', value: String(MAIN_MAX_REPEAT), why: 'Stops long runs of one type, which people learn to expect, while leaving the order hard to predict.' },
 	{ what: 'Messages', value: 'Welcome, Ready, End; each waits for a tap', why: 'The first tap also lets the browser player start sound and full screen.' },
@@ -208,7 +211,7 @@ export const steps = [
 		},
 	},
 	{
-		title: 'Add the other three arrows',
+		title: `Add the other ${word(ARROWS.length - 1)} arrows`,
 		text: `For each of these, click Add Resource at the bottom of the list, then fill in its name, text and correct response the same way. ${ARROWS.slice(1).map((a) => `${a.name}: text ${a.text}, correct response ${a.response}.`).join(' ')}`,
 		shot: 'all-arrows',
 		do: async (h) => {
@@ -232,7 +235,7 @@ export const steps = [
 	},
 	{
 		title: 'Make the messages set',
-		text: `Click Back twice, then New Resource Set. Name it Messages and set Resource Set Type to Message. Add three resources, each with a name and a text and no correct response: ${list(MESSAGES.map((m) => `${m.name} ("${m.text}")`))}.`,
+		text: `Click Back twice, then New Resource Set. Name it Messages and set Resource Set Type to Message. Add ${word(MESSAGES.length)} resources, each with a name and a text and no correct response: ${list(MESSAGES.map((m) => `${m.name} ("${m.text}")`))}.`,
 		shot: 'messages',
 		do: async (h) => {
 			await h.click('Back');
@@ -248,7 +251,7 @@ export const steps = [
 	},
 	{
 		title: 'Check the three sets',
-		text: 'Click Back twice. The Resource Manager shows Arrows with 4 resources, Fixation with 1 and Messages with 3.',
+		text: `Click Back twice. The Resource Manager shows Arrows with ${ARROWS.length} resources, Fixation with 1 and Messages with ${MESSAGES.length}.`,
 		shot: 'resource-sets',
 		do: async (h) => {
 			await h.click('Back');
@@ -301,7 +304,7 @@ export const steps = [
 	},
 	{
 		title: 'Map the arrows',
-		text: `Click the Critical Stimulus card, tick all four arrows and click Save. On the right, set Duration Type to Self paced (until response) and Duration (ms) to ${ARROW_MS}: the arrows stay until the participant answers, or ${ARROW_MS / 1000} s.`,
+		text: `Click the Critical Stimulus card, tick all ${word(ARROWS.length)} arrows and click Save. On the right, set Duration Type to Self paced (until response) and Duration (ms) to ${ARROW_MS}: the arrows stay until the participant answers, or ${ARROW_MS / 1000} s.`,
 		shot: 'map-arrows',
 		do: async (h) => {
 			await mapResources(h, 'Critical Stimulus', ARROWS.map((a) => a.name));
@@ -309,8 +312,8 @@ export const steps = [
 		},
 	},
 	{
-		title: 'Generate the four trial types',
-		text: 'Trial Type Combinations reads 4. Click Generate Trial Types. The list below shows one trial type per arrow, each a fixation then the arrows.',
+		title: `Generate the ${word(ARROWS.length)} trial types`,
+		text: `Trial Type Combinations reads ${ARROWS.length}. Click Generate Trial Types. The list below shows one trial type per arrow, each a fixation then the arrows.`,
 		shot: 'trial-types',
 		do: async (h) => {
 			await h.click('Generate Trial Types');
@@ -319,7 +322,7 @@ export const steps = [
 	},
 	{
 		title: 'Make the messages trial template',
-		text: 'Click Back, then New Trial Template. Name it Messages, set Trial Template Type to Instructions, and click Create. Click the Message card, tick all three messages and click Save. Leave Duration Type at Self paced: each message waits for a tap. Click Generate Trial Types.',
+		text: `Click Back, then New Trial Template. Name it Messages, set Trial Template Type to Instructions, and click Create. Click the Message card, tick all ${word(MESSAGES.length)} messages and click Save. Leave Duration Type at Self paced: each message waits for a tap. Click Generate Trial Types.`,
 		shot: 'messages-template',
 		do: async (h) => {
 			await h.click('Back');
@@ -357,7 +360,7 @@ export const steps = [
 	},
 	{
 		title: 'Add the practice loop',
-		text: 'Click Add Repeat Section Start. It adds a loop: an A start and an A end. Drag the A start to the right of Welcome and the A end to the second row. Connect Welcome to the A start. The box at the bottom of the canvas lists what is not connected yet; it clears by step 22.',
+		text: 'Click Add Repeat Section Start. It adds a loop: an A start and an A end. Drag the A start to the right of Welcome and the A end to the second row. Connect Welcome to the A start. The box at the bottom of the canvas lists what is not connected yet; it clears once End connects to Stop.',
 		shot: 'loop',
 		do: async (h) => {
 			await h.page.getByRole('button', { name: 'Add Repeat Section Start', exact: true }).click();
@@ -368,7 +371,7 @@ export const steps = [
 	},
 	{
 		title: 'Add the Practice block',
-		text: `Click Add Block, name it Practice and drag it to the left of the A end. Set Block Type to Basic RT. Click + Add Trial Types, tick the four Flanker trial types and click Add. Set each Count to ${PRACTICE_EACH} and Max repeat in a row to ${PRACTICE_MAX_REPEAT}. The panel reads ${trials.Practice} trials per session. Connect the A start to Practice, and Practice to the A end.`,
+		text: `Click Add Block, name it Practice and drag it to the left of the A end. Set Block Type to Basic RT. Click + Add Trial Types, tick the ${word(ARROWS.length)} Flanker trial types and click Add. Set each Count to ${PRACTICE_EACH} and Max repeat in a row to ${PRACTICE_MAX_REPEAT}. The panel reads ${trials.Practice} trials per session. Connect the A start to Practice, and Practice to the A end.`,
 		shot: 'practice',
 		do: async (h) => {
 			await addBlock(h, 'Practice', 'Basic RT', ARROW_TYPES);
@@ -403,7 +406,7 @@ export const steps = [
 	},
 	{
 		title: 'Add the Main block',
-		text: `Click Add Block, name it Main and drag it to the start of the third row. Set Block Type to Basic RT, add the four Flanker trial types, set each Count to ${MAIN_EACH} and Max repeat in a row to ${MAIN_MAX_REPEAT}. The panel reads ${trials.Main} trials per session. Connect Ready to Main.`,
+		text: `Click Add Block, name it Main and drag it to the start of the third row. Set Block Type to Basic RT, add the ${word(ARROWS.length)} Flanker trial types, set each Count to ${MAIN_EACH} and Max repeat in a row to ${MAIN_MAX_REPEAT}. The panel reads ${trials.Main} trials per session. Connect Ready to Main.`,
 		shot: 'main',
 		do: async (h) => {
 			await addBlock(h, 'Main', 'Basic RT', ARROW_TYPES);

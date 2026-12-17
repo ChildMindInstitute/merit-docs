@@ -40,7 +40,7 @@
 		{
 			"what": "Practice passes",
 			"value": "At most 3",
-			"why": "Someone who has not passed after three tries is unlikely to on a fourth; the task moves on so the session still ends."
+			"why": "Someone who has not passed after three tries is unlikely to on one more; the task moves on so the session still ends."
 		},
 		{
 			"what": "Main block",
@@ -148,7 +148,7 @@
 		},
 		{
 			"title": "Add the practice loop",
-			"text": "Click Add Repeat Section Start. It adds a loop: an A start and an A end. Drag the A start to the right of Welcome and the A end to the second row. Connect Welcome to the A start. The box at the bottom of the canvas lists what is not connected yet; it clears by step 22.",
+			"text": "Click Add Repeat Section Start. It adds a loop: an A start and an A end. Drag the A start to the right of Welcome and the A end to the second row. Connect Welcome to the A start. The box at the bottom of the canvas lists what is not connected yet; it clears once End connects to Stop.",
 			"image": "tutorials/flanker/18-loop.png"
 		},
 		{

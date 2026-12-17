@@ -9,10 +9,10 @@
 //   MERIT_JS  a merit-js checkout whose apps/builder/dist was built with BASE=/merit-js
 //   CHROME    a Chromium executable for playwright-core
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, realpathSync, statSync } from 'node:fs';
 import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, extname, join, resolve } from 'node:path';
+import { dirname, extname, join, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -36,6 +36,7 @@ const MERIT_JS = resolve(need('MERIT_JS', 'the path to a merit-js checkout whose
 const CHROME = need('CHROME', 'the path to a Chromium executable');
 const DIST = join(MERIT_JS, 'apps/builder/dist');
 if (!existsSync(join(DIST, 'index.html'))) fail(`${DIST}/index.html is missing; build the builder with BASE=/merit-js first`);
+const DIST_REAL = realpathSync(DIST);
 if (!existsSync(CHROME)) fail(`CHROME=${CHROME} does not exist`);
 
 function fail(msg) {
@@ -50,10 +51,16 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 /** Files under /merit-js/ from dist; any other path gets dist/404.html with status 404, which boots the SPA there. */
 function serve() {
   const server = createServer((req, res) => {
-    const u = decodeURIComponent((req.url ?? '/').split('?')[0]);
-    let f = u.startsWith(BASE) ? join(DIST, u.slice(BASE.length)) : null;
+    let u = null;
+    try {
+      u = decodeURIComponent((req.url ?? '/').split('?')[0]);
+    } catch {
+      // A malformed escape names no file.
+    }
+    let f = u?.startsWith(BASE) ? join(DIST, u.slice(BASE.length)) : null;
     if (f && u.endsWith('/')) f = join(f, 'index.html');
-    if (f && f.startsWith(DIST) && existsSync(f) && statSync(f).isFile()) {
+    // Inside dist itself, not a sibling that shares its prefix (dist-x), and not through a link out of it (codex tu-r1 P1).
+    if (f && existsSync(f) && statSync(f).isFile() && realpathSync(f).startsWith(DIST_REAL + sep)) {
       res.writeHead(200, { 'content-type': TYPES[extname(f)] ?? 'application/octet-stream' });
       return createReadStream(f).pipe(res);
     }
@@ -209,10 +216,17 @@ async function normalise(page) {
     // The saved task (flanker.task.json, the builder's template) as well as the file: every other id is random too, so
     // each is renumbered by first appearance, apart from the inputs' above (upper, alisse-internal 176616). Canvas
     // positions are left as dragged: the file writes them in grid units, so snapping them changes the file.
+    // Only a string that is a whole UUID, as a value or a key, in the order JSON writes them; a UUID-shaped run inside
+    // other text is left alone (codex tu-r1 P1).
+    const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
     const seen = new Map();
-    const renumbered = JSON.stringify(t).replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, (id) =>
-      id.startsWith('00000000-0000-4000-8000-') ? id : (seen.get(id) ?? seen.set(id, `00000000-0000-4000-9000-${String(seen.size + 1).padStart(12, '0')}`).get(id)));
-    localStorage.setItem(KEY, renumbered);
+    const id = (s) => (!UUID.test(s) || s.startsWith('00000000-0000-4000-8000-') ? s : seen.get(s) ?? seen.set(s, `00000000-0000-4000-9000-${String(seen.size + 1).padStart(12, '0')}`).get(s));
+    const walk = (v) =>
+      typeof v === 'string' ? id(v)
+        : Array.isArray(v) ? v.map(walk)
+          : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [id(k), walk(x)]))
+            : v;
+    localStorage.setItem(KEY, JSON.stringify(walk(t)));
   }, 'merit-builder/task');
   await page.reload();
   await page.waitForLoadState('networkidle');
