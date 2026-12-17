@@ -15,8 +15,8 @@ import TutorialOverview from '../../../../components/TutorialOverview.astro';
 MERIT counts a correctly withheld X as a miss: with no press, the letter scores `Null` and accuracy 0, and the block's percent correct averages that in. So the percent goes down when the participant does exactly the right thing. Do not read Go/No-Go from it, and do not repeat or branch on it. The [engine reference](../../reference/engine/#5-play-phase) has the detail, under "No press, and no-go trials".
 :::
 
-Score from the results file instead, by trial type. Each letter row names its resource (`ObjectName_Crit`) and how it scored (`ResponseCorrectness_Crit`). In the Main block:
+Score from the results file instead, by trial type. Each letter row names its resource (`ObjectName_Crit_2`) and how it scored (`ResponseCorrectness_Crit_2`). After `Repeat_Count`, each trial-object column name ends in the object's place in the trial, so the + is `_0` and the letter is `_2` here; [Player output](../../reference/player-output/) explains the suffix under *Header row*. In the Main block:
 
 - **Hits:** the go rows (Go M, Go P, Go R, Go W) scored `Correct`, out of 36. A go row scored `Null` is a miss.
 - **Commissions:** the No-go X rows scored `Incorrect`, out of 12: a press on X. The rest, scored `Null`, are correct stops.
-- **Response time** (`ResponseTime_Crit`, seconds from the letter's show request): read it on the go rows only. A correct stop has none, and its row reads -1.
+- **Response time** (`ResponseTime_Crit_2`, seconds from the letter's show request): read it on the go rows only. A correct stop has none, and its row reads -1.
