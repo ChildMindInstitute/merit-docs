@@ -1,0 +1,201 @@
+{
+	"id": "stroop",
+	"summary": "The Stroop task measures how well someone holds back a habit: reading. A colour word appears in coloured ink, and the participant answers the colour of the INK, not the word. When the word names another colour (incongruent, BLUE in red ink), answers are slower and less accurate than when word and ink agree (congruent, RED in red ink), and the size of that difference is the measure.",
+	"design": [
+		{
+			"what": "Inks and words",
+			"value": "Red, Green, Blue, Yellow; every word in every ink (16 stimuli)",
+			"why": "Four colours is the classic set, and two per side puts every answer under a thumb."
+		},
+		{
+			"what": "Stimuli",
+			"value": "Text, coloured with a rich-text tag, e.g. <color=#D32F2F>BLUE</color>",
+			"why": "The builder has no colour control for text yet, so the ink is typed into the word itself. The tag is TextMeshPro rich text: the file carries it with the word, and Unity and the JS player both draw it. Text also needs no image files."
+		},
+		{
+			"what": "Fixation",
+			"value": "+ for 500 ms",
+			"why": "Long enough to bring the eyes to the centre, short enough that the wait does not drag."
+		},
+		{
+			"what": "Words",
+			"value": "Until a response, up to 3000 ms",
+			"why": "Naming an ink against the word is slower than a flanker answer; 3 s leaves room without letting a missed trial stall the task."
+		},
+		{
+			"what": "Practice",
+			"value": "8 trials: the 4 congruent and 4 incongruent words, 1 each",
+			"why": "Half of each kind, so the practice shows the conflict before it counts."
+		},
+		{
+			"what": "Practice: max repeat in a row",
+			"value": "2",
+			"why": "In 8 trials, a run of three of a kind would leave too few of the others."
+		},
+		{
+			"what": "Practice pass mark",
+			"value": "75% correct",
+			"why": "Most people who understood the task reach it in one pass; below it, the instructions didn't land."
+		},
+		{
+			"what": "Practice passes",
+			"value": "At most 3",
+			"why": "Someone who has not passed after three tries is unlikely to on one more; the task moves on so the session still ends."
+		},
+		{
+			"what": "Main block",
+			"value": "48 trials: each congruent word 6 times, each incongruent word 2 times",
+			"why": "Half congruent and half incongruent, so neither kind is rare enough to expect, and every ink is the answer equally often."
+		},
+		{
+			"what": "Main block: max repeat in a row",
+			"value": "3",
+			"why": "Stops long runs of one word, which people learn to expect, while leaving the order hard to predict."
+		},
+		{
+			"what": "Messages",
+			"value": "Welcome, Ready, End; each waits for a tap",
+			"why": "The first tap also lets the browser player start sound and full screen."
+		}
+	],
+	"file": "Stroop.txt",
+	"fileSha256": "0c8d35158582b672c88219483c2c12dc9e5d360c90c34919acd73b2c63994ebd",
+	"meritJsSha": "ae78ca443059dcb4e98bebd5354cc6438c4689ea",
+	"steps": [
+		{
+			"title": "Start a new task",
+			"text": "Open the builder. The Load a New Task window opens by itself: click New Task From Scratch. (The Curious mark at the top of the rail opens the window again.)",
+			"image": "tutorials/stroop/01-new-task.png"
+		},
+		{
+			"title": "Name the task",
+			"text": "At the top, click the task name (Untitled Task), type Stroop and press Enter. The exported file takes this name.",
+			"image": "tutorials/stroop/02-name.png"
+		},
+		{
+			"title": "Make the words set",
+			"text": "In the rail on the left, click Resources, then New Resource Set. In Resource Set Name, type Words. Leave Resource Set Type at Critical Stimulus: these are what the participant answers.",
+			"image": "tutorials/stroop/03-words-set.png"
+		},
+		{
+			"title": "Add the first word",
+			"text": "Click Add Resource. In Resource Name, type Red in red. Click Add Text and type <color=#D32F2F>RED</color>: the word RED, with a colour tag that sets its ink (#D32F2F is a red). In Correct Response, type red: the colour of the ink.",
+			"image": "tutorials/stroop/04-first-word.png"
+		},
+		{
+			"title": "Add the other congruent words",
+			"text": "The same way, add the other three words written in their own ink: Green in green: text <color=#2E7D32>GREEN</color>, correct response green. Blue in blue: text <color=#1565C0>BLUE</color>, correct response blue. Yellow in yellow: text <color=#E0A000>YELLOW</color>, correct response yellow.",
+			"image": "tutorials/stroop/05-congruent.png"
+		},
+		{
+			"title": "Add the incongruent words",
+			"text": "Now every word in each of the other three inks, twelve in all. The correct response is always the ink, never the word. Red in green: text <color=#2E7D32>RED</color>, correct response green. Red in blue: text <color=#1565C0>RED</color>, correct response blue. Red in yellow: text <color=#E0A000>RED</color>, correct response yellow. Green in red: text <color=#D32F2F>GREEN</color>, correct response red. Green in blue: text <color=#1565C0>GREEN</color>, correct response blue. Green in yellow: text <color=#E0A000>GREEN</color>, correct response yellow. Blue in red: text <color=#D32F2F>BLUE</color>, correct response red. Blue in green: text <color=#2E7D32>BLUE</color>, correct response green. Blue in yellow: text <color=#E0A000>BLUE</color>, correct response yellow. Yellow in red: text <color=#D32F2F>YELLOW</color>, correct response red. Yellow in green: text <color=#2E7D32>YELLOW</color>, correct response green. Yellow in blue: text <color=#1565C0>YELLOW</color>, correct response blue.",
+			"image": "tutorials/stroop/06-incongruent.png"
+		},
+		{
+			"title": "Make the fixation set",
+			"text": "Click Back twice to return to the Resource Manager, then New Resource Set. Name it Fixation and set Resource Set Type to Fixation. Click Add Resource, name it Plus, click Add Text and type +. Leave Correct Response empty: nobody answers a fixation.",
+			"image": "tutorials/stroop/07-fixation.png"
+		},
+		{
+			"title": "Make the messages set",
+			"text": "Click Back twice, then New Resource Set. Name it Messages and set Resource Set Type to Message. Add three resources, each with a name and a text and no correct response: Welcome (\"Welcome. A colour word will appear. Tap the button for the colour of its INK, not the word it spells: for BLUE written in red, tap Red. Answer as fast as you can without making mistakes. First, a short practice. Tap any button to start.\"), Ready (\"Practice done. The real task works the same way: tap the colour of the ink. Tap any button to begin.\") and End (\"All done. Thank you!\").",
+			"image": "tutorials/stroop/08-messages.png"
+		},
+		{
+			"title": "Check the three sets",
+			"text": "Click Back twice. The Resource Manager shows Words with 16 resources, Fixation with 1 and Messages with 3.",
+			"image": "tutorials/stroop/09-resource-sets.png"
+		},
+		{
+			"title": "Add the Red button",
+			"text": "Click Done, then Inputs in the rail. Click Add Input. In Button Label Text, type Red. In Response Key, type red, which matches the words' correct responses. Set Active Slot to 3: red and green take the bottom two slots of the left column, blue and yellow the bottom two of the right.",
+			"image": "tutorials/stroop/10-input-red.png"
+		},
+		{
+			"title": "Add the Green button",
+			"text": "Click Add Input. In Button Label Text, type Green. In Response Key, type green, which matches the words' correct responses. Set Active Slot to 4.",
+			"image": "tutorials/stroop/11-input-green.png"
+		},
+		{
+			"title": "Add the Blue button",
+			"text": "Click Add Input. In Button Label Text, type Blue. In Response Key, type blue, which matches the words' correct responses. Set Active Slot to 7.",
+			"image": "tutorials/stroop/12-input-blue.png"
+		},
+		{
+			"title": "Add the Yellow button",
+			"text": "Click Add Input. In Button Label Text, type Yellow. In Response Key, type yellow, which matches the words' correct responses. Set Active Slot to 8.",
+			"image": "tutorials/stroop/13-input-yellow.png"
+		},
+		{
+			"title": "Make the Stroop trial template",
+			"text": "Click Done, then Trials in the rail. Click New Trial Template. Name it Stroop, set Trial Template Type to Basic RT (a fixation, then a stimulus to answer), and click Create.",
+			"image": "tutorials/stroop/14-template.png"
+		},
+		{
+			"title": "Map the fixation",
+			"text": "Click the Fixation card, tick Plus and click Save. On the right, set Duration Type to Fixed duration and Duration (ms) to 500.",
+			"image": "tutorials/stroop/15-map-fixation.png"
+		},
+		{
+			"title": "Map the words",
+			"text": "Click the Critical Stimulus card, tick all 16 words and click Save. On the right, set Duration Type to Self paced (until response) and Duration (ms) to 3000: each word stays until the participant answers, or 3 s.",
+			"image": "tutorials/stroop/16-map-words.png"
+		},
+		{
+			"title": "Generate the 16 trial types",
+			"text": "Trial Type Combinations reads 16. Click Generate Trial Types. The list below shows one trial type per word, each a fixation then the word.",
+			"image": "tutorials/stroop/17-trial-types.png"
+		},
+		{
+			"title": "Make the messages trial template",
+			"text": "Click Back, then New Trial Template. Name it Messages, set Trial Template Type to Instructions, and click Create. Click the Message card, tick all three messages and click Save. Leave Duration Type at Self paced: each message waits for a tap. Click Generate Trial Types.",
+			"image": "tutorials/stroop/18-messages-template.png"
+		},
+		{
+			"title": "Open the Block Sequencer",
+			"text": "Click Done, then Blocks in the rail. A new task starts with Start connected to Stop. Drag Start to the top left of the canvas and Stop to the bottom right; Stop ends the task, so everything else goes between them.",
+			"image": "tutorials/stroop/19-sequencer.png"
+		},
+		{
+			"title": "Add the Welcome block",
+			"text": "Click Add Block. In Block Name, type Welcome, and drag the block to the right of Start. Leave Block Type at Instructions. Click + Add Trial Types, tick Welcome and click Add. Set Randomization to Fixed Order. Then drag from the dot on the right of Start to the dot on the left of Welcome; this replaces the line to Stop.",
+			"image": "tutorials/stroop/20-welcome-block.png"
+		},
+		{
+			"title": "Add the practice loop",
+			"text": "Click Add Repeat Section Start. It adds a loop: an A start and an A end. Drag the A start to the right of Welcome and the A end to the second row. Connect Welcome to the A start. The box at the bottom of the canvas lists what is not connected yet; it clears once End connects to Stop.",
+			"image": "tutorials/stroop/21-loop.png"
+		},
+		{
+			"title": "Add the Practice block",
+			"text": "Click Add Block, name it Practice and drag it to the left of the A end. Set Block Type to Basic RT. Click + Add Trial Types and tick these 8: the four congruent words (Red in red, Green in green, Blue in blue and Yellow in yellow) and Red in green, Green in blue, Blue in yellow and Yellow in red. Click Add. Set each Count to 1 and Max repeat in a row to 2. The panel reads 8 trials per session. Connect the A start to Practice, and Practice to the A end.",
+			"image": "tutorials/stroop/22-practice.png"
+		},
+		{
+			"title": "Repeat the practice until it is passed",
+			"text": "Click the A end. Set Repeat to Until a condition holds, Measure to Percent correct and Is to at least. In Value (percent, 0 to 100), type 75. In At most (passes), type 3. The practice now repeats while fewer than 75% of answers are right, and runs 3 times at most.",
+			"image": "tutorials/stroop/23-repeat-until.png"
+		},
+		{
+			"title": "Add the Ready message",
+			"text": "Click Add Block, name it Ready and drag it to the right of the A end. Click + Add Trial Types, tick Ready and click Add. Set Randomization to Fixed Order. Connect the A end to Ready.",
+			"image": "tutorials/stroop/24-ready.png"
+		},
+		{
+			"title": "Add the Main block",
+			"text": "Click Add Block, name it Main and drag it to the start of the third row. Set Block Type to Basic RT and add all 16 Stroop trial types. Set the Count of each congruent word (Red in red, Green in green, Blue in blue and Yellow in yellow) to 6, and each of the twelve incongruent to 2. Set Max repeat in a row to 3. The panel reads 48 trials per session. Connect Ready to Main.",
+			"image": "tutorials/stroop/25-main.png"
+		},
+		{
+			"title": "Add the End message",
+			"text": "Click Add Block, name it End and drag it between Main and Stop. Add the End trial type and set Randomization to Fixed Order. Connect Main to End, and End to Stop. Click Fit View (the last button at the bottom left of the canvas) to see the whole sequence. No problem box shows, so the sequence will play.",
+			"image": "tutorials/stroop/26-sequence.png"
+		},
+		{
+			"title": "Export the task",
+			"text": "Click Done, then Export. The builder saves Stroop.txt, the config file Unity and the JS player load.",
+			"image": "tutorials/stroop/27-export.png"
+		}
+	]
+}
