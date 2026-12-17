@@ -22,7 +22,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PORT = 4803;
 const BASE = '/merit-js/';
-const ALL = ['flanker', 'stroop', 'gonogo'];
+const ALL = ['flanker', 'stroop', 'gonogo', 'simplert'];
 
 function need(name, what) {
   const v = process.env[name];

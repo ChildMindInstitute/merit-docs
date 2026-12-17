@@ -1,0 +1,20 @@
+---
+title: Simple RT
+description: The Simple RT task, built in the MERIT builder; its design, how to score it, and the finished config file to play or download.
+kind: guide
+sidebar: { order: 7 }
+---
+
+import TutorialOverview from '../../../../components/TutorialOverview.astro';
+
+<TutorialOverview id="simplert" />
+
+## Scoring
+
+Every trial here wants a press, so MERIT's scores mean what they say: a press while the O is up is `Correct`, and no press by the time it hides is `Null`, a miss. The block's percent correct is the response rate. That is why the practice can use a pass mark, unlike [Go/No-Go](../gonogo/#scoring).
+
+Score from the results file. In the Main block, each row names the O (`ObjectName_Crit`) and the wait before it (`ObjectName_Fix`: Wait 500, Wait 1000 or Wait 1500).
+
+- **Response time** (`ResponseTime_Crit`, seconds from the O's show request to the press): read it on the rows scored `Correct`, as a mean or a median. Drop times too fast to be a reaction to the O (under about 0.1 s). Split by `ObjectName_Fix` to see how the wait changes the time.
+- **Misses:** the rows scored `Null`, out of 30. Their response time reads -1.
+- **Early presses** are not in the file: only a stimulus on screen takes a press, and the + is fixed, so a press during the wait does nothing.
