@@ -74,18 +74,44 @@ export const trials = {
  * results file must then record on the go and no-go rows. The block percent is never checked: it is the measure this
  * task does not use. Every block plays once in every run, since nothing repeats.
  */
-const rows = (results) => results.flatMap((b) => b.trials.flatMap((t) => t.objects.filter((o) => o.kind === 'criticalStim').map((o) => ({ block: b.blockName, name: o.objectName, scored: o.responseCorrectness, rt: o.responseTime }))));
+const rows = (results) =>
+	results.flatMap((b) =>
+		b.trials.flatMap((t) =>
+			t.objects
+				.filter((o) => o.kind === 'criticalStim')
+				.map((o) => ({ block: b.blockName, name: o.objectName, scored: o.responseCorrectness, rt: o.responseTime, key: o.responseKey, hide: o.hideReason, seconds: o.timeDuration })),
+		),
+	);
+/** Each letter's resource name, the key its row must record, and how many rows each block must hold of it. */
+const EXPECTED = LETTERS.map((l) => ({ name: l.name, key: l.response, Practice: l.go ? PRACTICE_GO_EACH : PRACTICE_NOGO, Main: l.go ? MAIN_GO_EACH : MAIN_NOGO }));
+/** A timed hide lands on the frame after LETTER_MS; a row more than a frame or two off it did not hide on its timer. */
+const HIDE_SLACK_S = 0.05;
 const expect = (want) => (results) => {
 	const problems = [];
 	const got = rows(results);
 	for (const [block, n] of [['Practice', PRACTICE_TRIALS], ['Main', MAIN_TRIALS]]) {
 		const inBlock = got.filter((r) => r.block === block);
 		if (inBlock.length !== n) problems.push(`${block}: ${inBlock.length} letter rows, expected ${n}`);
+		for (const e of EXPECTED) {
+			const count = inBlock.filter((r) => r.name === e.name).length;
+			if (count !== e[block]) problems.push(`${block}: ${count} ${e.name} rows, expected ${e[block]}`);
+		}
 	}
 	for (const r of got) {
+		const e = EXPECTED.find((x) => x.name === r.name);
+		if (!e) {
+			problems.push(`${r.block}: a letter row named ${r.name}, which is not one of ${list(EXPECTED.map((x) => x.name))}`);
+			continue;
+		}
+		// The engine records the expected key on every response row, pressed or not: withhold on X, the button's key on go.
+		if (r.key !== e.key) problems.push(`${r.block} ${r.name}: recorded key ${r.key}, expected ${e.key}`);
 		const w = r.name === NOGO.name ? want.nogo : want.go;
 		if (r.scored !== w) problems.push(`${r.block} ${r.name}: scored ${r.scored}, expected ${w}`);
 		if ((r.scored === 'Null') !== (r.rt === -1)) problems.push(`${r.block} ${r.name}: scored ${r.scored} with response time ${r.rt}`);
+		// Fixed, not self paced: every letter hides on its own timer, pressed or not.
+		if (r.hide !== 'timed' || typeof r.seconds !== 'number' || Math.abs(r.seconds - LETTER_MS / 1000) > HIDE_SLACK_S) {
+			problems.push(`${r.block} ${r.name}: hid ${r.hide} after ${r.seconds} s, expected timed after ${LETTER_MS / 1000} s`);
+		}
 	}
 	return problems;
 };
