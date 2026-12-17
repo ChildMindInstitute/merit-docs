@@ -1,6 +1,8 @@
 ---
 // A tutorial's how-to: each step's words above its screenshot. The words and the clicks that took the screenshot are one
 // object in scripts/tutorials/<id>.mjs, so the page cannot describe a step the script did not perform.
+import TutorialLinks from './TutorialLinks.astro';
+
 interface Props { id: string }
 const { id } = Astro.props;
 const all = import.meta.glob<{ default: any }>('../data/tutorials/*.json', { eager: true });
@@ -18,3 +20,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 		</li>
 	))}
 </ol>
+
+<h2 id="the-finished-task">The finished task</h2>
+<p>The file the steps above export, checked in the JS player before it was published.</p>
+<TutorialLinks id={id} />

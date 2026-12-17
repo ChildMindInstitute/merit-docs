@@ -285,7 +285,7 @@ async function runTutorial(browser, P, sha, t) {
     const verdict = checkInPlayer(P, text, t);
     const sha256 = createHash('sha256').update(text).digest('hex');
 
-    const data = { id: t.id, summary: t.summary, design: t.design, file: t.file, meritJsSha: sha, steps };
+    const data = { id: t.id, summary: t.summary, design: t.design, file: t.file, fileSha256: sha256, meritJsSha: sha, steps };
     // Every check passed: only now do the outputs replace what was published.
     const pub = join(ROOT, 'public/tutorials', t.id);
     await rm(pub, { recursive: true, force: true });

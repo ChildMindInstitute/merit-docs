@@ -32,4 +32,9 @@
 .merit-tutorial-steps { padding-left: 1.25rem; }
 .merit-tutorial-steps li { margin-bottom: 2.5rem; }
 .merit-tutorial-steps img { display: block; width: 100%; height: auto; border: 1px solid var(--sl-color-gray-5); border-radius: 6px; margin-top: 0.75rem; }
+.merit-tutorial-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 1rem 0 1.5rem; }
+.merit-tutorial-link { display: inline-block; padding: 0.5rem 1.1rem; border: 1px solid var(--sl-color-accent); border-radius: 999px; font-weight: 600; text-decoration: none; }
+.merit-tutorial-link:first-child { background: var(--sl-color-accent); color: var(--sl-color-black); }
+.merit-tutorial-sha { flex-basis: 100%; margin: 0; font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+.merit-tutorial-sha code { white-space: normal; word-break: break-all; }
 .merit-tutorial-source { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
