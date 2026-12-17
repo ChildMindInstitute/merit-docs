@@ -166,8 +166,18 @@ const ARROW_TYPES = ARROWS.map((a) => `${FIXATION.name} + ${a.name}`);
 
 export const steps = [
 	{
+		title: 'Start a new task',
+		text: 'Open the builder. The Load a New Task window opens by itself: click New Task From Scratch. (The same window holds this tutorial\'s finished task as the Basic Flanker Task template; the Curious mark at the top of the rail opens it again.)',
+		shot: 'new-task',
+		do: async (h) => {
+			await h.page.getByRole('dialog', { name: 'Load a New Task' }).waitFor();
+			await h.click('New Task From Scratch');
+			await h.page.getByRole('dialog', { name: 'Load a New Task' }).waitFor({ state: 'detached' });
+		},
+	},
+	{
 		title: 'Name the task',
-		text: 'Open the builder. At the top, click the task name (Untitled Task), type Flanker and press Enter. The exported file takes this name.',
+		text: 'At the top, click the task name (Untitled Task), type Flanker and press Enter. The exported file takes this name.',
 		shot: 'name',
 		do: async (h) => {
 			await h.page.getByRole('button', { name: 'Untitled Task', exact: true }).click();

@@ -196,8 +196,8 @@ function helpers(page, stage) {
   return h;
 }
 /**
- * Makes the export byte-stable. Two runs of the same steps differed in exactly these places, and nothing else that
- * varies reaches the file; each is rewritten in the saved task, and the builder reloads it before Export.
+ * Makes the export and the saved task byte-stable. Two runs of the same steps differed in exactly these places; each is
+ * rewritten in the saved task, and the builder reloads it before Export.
  */
 async function normalise(page) {
   await page.evaluate((KEY) => {
@@ -206,7 +206,13 @@ async function normalise(page) {
     t.inputs.forEach((input, i) => { input.id = `00000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`; });
     // m_listTrialIndexList: Add Block gives each block a random seed (Math.random), which shuffles its written trial orders.
     t.blocks.forEach((b, i) => { if (b.block) b.block.seed = 1000 + i; });
-    localStorage.setItem(KEY, JSON.stringify(t));
+    // The saved task (flanker.task.json, the builder's template) as well as the file: every other id is random too, so
+    // each is renumbered by first appearance, apart from the inputs' above (upper, alisse-internal 176616). Canvas
+    // positions are left as dragged: the file writes them in grid units, so snapping them changes the file.
+    const seen = new Map();
+    const renumbered = JSON.stringify(t).replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, (id) =>
+      id.startsWith('00000000-0000-4000-8000-') ? id : (seen.get(id) ?? seen.set(id, `00000000-0000-4000-9000-${String(seen.size + 1).padStart(12, '0')}`).get(id)));
+    localStorage.setItem(KEY, renumbered);
   }, 'merit-builder/task');
   await page.reload();
   await page.waitForLoadState('networkidle');
