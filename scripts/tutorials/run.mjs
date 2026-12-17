@@ -185,6 +185,8 @@ function helpers(page, stage) {
     exported: null,
     exportFile: async () => {
       await normalise(page);
+      // The task as the builder holds it when it exports: the builder's template for this tutorial (merit-js PR B).
+      await writeFile(join(stage, 'task.json'), (await page.evaluate(() => localStorage.getItem('merit-builder/task'))) + '\n');
       const [download] = await Promise.all([page.waitForEvent('download'), h.click('Export')]);
       const path = join(stage, download.suggestedFilename());
       await download.saveAs(path);
@@ -257,6 +259,7 @@ async function runTutorial(browser, P, sha, t) {
     await rm(pub, { recursive: true, force: true });
     await mkdir(pub, { recursive: true });
     for (const f of await readdir(stage)) if (f === t.file || /^\d\d-.*\.png$/.test(f)) await cp(join(stage, f), join(pub, f));
+    await cp(join(stage, 'task.json'), join(pub, `${t.id}.task.json`));
     await mkdir(join(ROOT, 'src/data/tutorials'), { recursive: true });
     await writeFile(join(ROOT, 'src/data/tutorials', `${t.id}.json`), JSON.stringify(data, null, '\t') + '\n');
     kept = !!process.env.KEEP_STAGE;

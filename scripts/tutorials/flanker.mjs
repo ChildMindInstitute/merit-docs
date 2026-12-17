@@ -76,8 +76,13 @@ export const plays = [
 // ---- the steps -------------------------------------------------------------------------------------------------------
 
 const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+/** Opens an area from the navigation rail. Home's cards lost their Go buttons in merit-js #14; the rail names each area. */
+const RAIL = { 'Resource Manager': 'Resources', 'Input Manager': 'Inputs', 'Trial Builder': 'Trials', 'Block Sequencer': 'Blocks' };
 const goArea = async (h, area) => {
-	await h.page.getByRole('region', { name: area, exact: true }).getByRole('button', { name: 'Go', exact: true }).click();
+	await h.page.getByRole('navigation', { name: 'Builder areas' }).getByRole('link', { name: RAIL[area], exact: true }).click();
+	// Home's Task Flow draws the same node-<name> test ids as the Block Sequencer; until it is gone, a node lookup can find
+	// Home's copy and a drag lands at its place.
+	await h.page.getByRole('region', { name: 'Task Flow', exact: true }).waitFor({ state: 'detached' });
 };
 /** In the resource editor: one new resource with a name, a text asset and, when given, a correct response. */
 const addTextResource = async (h, r) => {
@@ -162,15 +167,17 @@ const ARROW_TYPES = ARROWS.map((a) => `${FIXATION.name} + ${a.name}`);
 export const steps = [
 	{
 		title: 'Name the task',
-		text: 'Open the builder. In Task Name, type Flanker. The exported file takes this name.',
+		text: 'Open the builder. At the top, click the task name (Untitled Task), type Flanker and press Enter. The exported file takes this name.',
 		shot: 'name',
 		do: async (h) => {
+			await h.page.getByRole('button', { name: 'Untitled Task', exact: true }).click();
 			await h.type('Task Name', 'Flanker');
+			await h.page.getByLabel('Task Name', { exact: true }).press('Enter');
 		},
 	},
 	{
 		title: 'Make the arrows set',
-		text: 'Under Resource Manager, click Go, then New Resource Set. In Resource Set Name, type Arrows. Leave Resource Set Type at Critical Stimulus: these are what the participant answers.',
+		text: 'In the rail on the left, click Resources, then New Resource Set. In Resource Set Name, type Arrows. Leave Resource Set Type at Critical Stimulus: these are what the participant answers.',
 		shot: 'arrows-set',
 		do: async (h) => {
 			await goArea(h, 'Resource Manager');
@@ -241,7 +248,7 @@ export const steps = [
 	...INPUTS.map((input, i) => ({
 		title: `Add the ${input.label} button`,
 		text:
-			(i === 0 ? 'Click Done, then Go under Input Manager. ' : '') +
+			(i === 0 ? 'Click Done, then Inputs in the rail. ' : '') +
 			`Click Add Input. In Button Label Text, type ${input.label}. In Response Key, type ${input.key}, which matches the arrows' correct responses. Set Active Slot to ${input.slot}` +
 			(i === 0 ? ", the bottom of the left column, under the participant's left thumb." : ', the bottom of the right column.'),
 		shot: `input-${input.key}`,
@@ -260,7 +267,7 @@ export const steps = [
 	})),
 	{
 		title: 'Make the flanker trial template',
-		text: 'Click Done, then Go under Trial Builder. Click New Trial Template. Name it Flanker, set Trial Template Type to Basic RT (a fixation, then a stimulus to answer), and click Create.',
+		text: 'Click Done, then Trials in the rail. Click New Trial Template. Name it Flanker, set Trial Template Type to Basic RT (a fixation, then a stimulus to answer), and click Create.',
 		shot: 'template',
 		do: async (h) => {
 			await h.click('Done');
@@ -319,7 +326,7 @@ export const steps = [
 	},
 	{
 		title: 'Open the Block Sequencer',
-		text: 'Click Done, then Go under Block Sequencer. A new task starts with Start connected to Stop. Drag Start to the top left of the canvas and Stop to the bottom right; Stop ends the task, so everything else goes between them.',
+		text: 'Click Done, then Blocks in the rail. A new task starts with Start connected to Stop. Drag Start to the top left of the canvas and Stop to the bottom right; Stop ends the task, so everything else goes between them.',
 		shot: 'sequencer',
 		do: async (h) => {
 			await h.click('Done');
@@ -340,7 +347,7 @@ export const steps = [
 	},
 	{
 		title: 'Add the practice loop',
-		text: 'Click Add Repeat Section Start. It adds a loop: an A start and an A end. Drag the A start to the right of Welcome and the A end to the second row. Connect Welcome to the A start.',
+		text: 'Click Add Repeat Section Start. It adds a loop: an A start and an A end. Drag the A start to the right of Welcome and the A end to the second row. Connect Welcome to the A start. The box at the bottom of the canvas lists what is not connected yet; it clears by step 22.',
 		shot: 'loop',
 		do: async (h) => {
 			await h.page.getByRole('button', { name: 'Add Repeat Section Start', exact: true }).click();
@@ -364,14 +371,14 @@ export const steps = [
 	},
 	{
 		title: 'Repeat the practice until it is passed',
-		text: `Click the A end. Set Repeat to Until a condition holds, Measure to Percent correct and Is to at least. In Value, type ${PASS_PERCENT}: the field says 0 to 1, but the engine compares it with percent correct from 0 to 100, so 0.75 would pass almost anyone. In At most (passes), type ${PRACTICE_PASSES}. The practice now repeats while fewer than ${PASS_PERCENT}% of answers are right, and runs ${PRACTICE_PASSES} times at most.`,
+		text: `Click the A end. Set Repeat to Until a condition holds, Measure to Percent correct and Is to at least. In Value (percent, 0 to 100), type ${PASS_PERCENT}. In At most (passes), type ${PRACTICE_PASSES}. The practice now repeats while fewer than ${PASS_PERCENT}% of answers are right, and runs ${PRACTICE_PASSES} times at most.`,
 		shot: 'repeat-until',
 		do: async (h) => {
 			await node(h, 'Repeat Section End').click();
 			await h.choose('Repeat', 'Until a condition holds', config(h));
 			await h.choose('Measure', 'Percent correct', config(h));
 			await h.choose('Is', 'at least', config(h));
-			await h.type('Value (0 to 1)', PASS_PERCENT, config(h));
+			await h.type('Value (percent, 0 to 100)', PASS_PERCENT, config(h));
 			await h.type('At most (passes)', PRACTICE_PASSES, config(h));
 		},
 	},
