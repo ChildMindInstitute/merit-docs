@@ -91,6 +91,20 @@ default-constructed object, never `null`; polymorphic objects go through `refere
   condition (pass leaves, fail loops). So for a Complex repeat the count is a **ceiling on passes**, not a target, and
   `m_iRepeatCount` defaults to 1 (`RepeatEndNode.cs:30`): a Complex repeat at the default leaves after one pass whatever
   its condition says. A builder should write the count explicitly for both modes.
+- **A file holds percent correctness on two scales.** A block's accuracy is the mean of its response reports, a fraction,
+  multiplied by 100 at the end of the block (`BlockControllerCore.CalculateAccuracy`, `BlockControllerCore.cs:104-116`,
+  the x100 at `:115`). A Branch or Complex repeat on PercentCorrectness compares its `m_fComparisionValue` **as stored**
+  against that percent (`BlockControllerRepeatEnd.cs:171-173`, checks `:186-210`; `BlockControllerBranch.cs:98-100`,
+  checks `:113-127`), so the comparison value is **0 to 100**: 75 means 75% correct, and 0.75 passes at any accuracy
+  above 0.75%. Unity's editor bounds it 0 to 101 inclusive (`NodeInspectorRepeatEnd.cs:30-34`,
+  `NodeInspectorBranch.cs:33-37`) and does not warn on a value of 1 or less. The core node's `m_fCorrectnessPercent` is
+  stored as a **fraction, 0 to 1** (`Task2dBlockNode.cs:82`, default 0.5); Unity's inspector shows it x100 and stores
+  the typed value /100 (`NodeInspectorCoreNode.cs:217-241`). It is compared with the fraction **before** the x100
+  (`BlockControllerCore.cs:112`) and only sets the block's speed to -1. One check mixes the two scales: a Branch on
+  AverageReactionTime first sends the flow to its bottom edge when accuracy is below `m_fCorrectnessPercent`
+  (`BlockControllerBranch.cs:47-53`), which compares a percent with a fraction and so fires only at 0% correct. The
+  [JS player](../js-player/) does the same (`play.ts`: `blockStats`, `conditionVars`). Read from the code, not measured
+  in Unity.
 - Trials in a block: the order is written into the block's `m_listTrialIndexList` (each entry a list of indexes into
   `m_listTrialConfigHolders`), and the loader plays one entry (`MERIT2dLoadTrials.LoadFromIndex`). With no index list it
   plays the block's CSV sets (`m_trialTemplateSet`), and with neither it plays **no trials** and logs "Your Task Has No
@@ -116,6 +130,21 @@ default-constructed object, never `null`; polymorphic objects go through `refere
   visible object's `m_durationStyle` is Self-Paced (0) (`TrialObjectControllerBase.ForceMove`). The expected key is the
   resource's response key; `m_sResponseKeyOverride` replaces it for a **compound** stimulus only
   (`CompoundTrialObject.cs:158`): a plain critical stimulus ignores the override.
+- **No press, and no-go trials.** A critical or compound stimulus starts each show at `Null` with accuracy 0 and response
+  time -1, and only the press handler changes that (`CriticalStimTrialObject.cs:8-9,28-47`, reset at `:65-69`;
+  `CompoundTrialObject.cs:22,51,175-178`). With no press by hide time the row is written as `Null` and the object reports
+  accuracy 0 (`CriticalStimTrialObject.cs:76-89`, `TrialObjectControllerBase.ReportTrialAccuracy`). The block averages
+  every report, pressed or not (`BlockControllerCore.cs:98-110`). So **the engine has no correct-rejection scoring**:
+  a correctly withheld no-go trial lowers the block's accuracy, and any branch or repeat on accuracy reads it as a miss.
+  The response key is compared only inside the press handler, so no resource key (`Null`, empty, or the compound
+  default `Empty`) makes a no-press score Correct. A press on a no-go stimulus scores Incorrect unless the pressed button's
+  key equals the resource's key. Unity writes a button with no key as `Null`, so a no-go resource keyed `Null` next to such
+  a button would score that press Correct (read from the code, not measured). A no-go resource should carry a key no
+  button sends. Correct rejections exist only in the CSV: on a no-go trial `ResponseCorrectness_*` is `Null` (withheld)
+  or `Incorrect` (pressed), and the object name tells go from no-go. Score a Go/No-Go task from the CSV by trial type,
+  not from the block percentage, and do not branch or repeat on accuracy in one. The [JS player](../js-player/) does the
+  same (`play.ts`: `Null` at the start, Correct or Incorrect only on a press, block accuracy over every shown response
+  object). A flag that makes no response the correct answer would be a Unity change, and it waits on Mike's decision.
 - **Late frames shift later objects.** When an object shows late, every later object's onset moves by the same lateness
   (`TrialController.UpdateIndex`, `TrialObjectControllerBase.SetUpdatedIndex`), so durations are kept and gaps are not.
 - A trial object finds its resource by **name and type**: the first resource whose `m_sName` equals the object's
@@ -180,6 +209,8 @@ Results, the host protocol and frame timing are on [Player output](../player-out
 | `New Task Data` inside any text | File splits in the wrong place |
 | A block's trial config holder points at a copy of a template, not the library's own rid | Plays, but the next template delete in the Unity editor strips the holder: `Task2dValidations.DeleteTrialTemplate` matches by object identity (`Task2dValidations.cs:373-416`) |
 | `m_sSetName` on a holder is not the Trial Type Group's name | Plays (the player never reads it), but renaming the group in the Unity editor no longer updates the holder (`Task2dValidations.RenameTrialTemplateSet`, `Task2dValidations.cs:171-190`) |
+| A Mask resource's `m_iLayer`, any value | No effect at play: nothing reads it (`MaskRes.GetLayer` has no caller). The draw order is the **trial object's** `m_iLayer`, used raw as the canvas `sortingOrder` with no clamp (`TrialObjectControllerBase.cs:404`) |
+| A layer outside 0 to 10, on a Mask resource or a trial object | Loads and plays: the 0 to 10 bound is the editor's input check only (`MaskRes.cs:55-71`; `TrialObjectVariables.cs:131,300-317`), never applied when a file is loaded. A trial object's out-of-range layer is used as given |
 
 ## 7. Testing builder output in Unity (Mac, editor 6000.3.8f1 installed; project pins 6000.3.13f1)
 
