@@ -1,0 +1,22 @@
+---
+title: Go/No-Go
+description: The Go/No-Go task, built in the MERIT builder; its design, how to score it, and the finished config file to play or download.
+kind: guide
+sidebar: { order: 5 }
+---
+
+import TutorialOverview from '../../../../components/TutorialOverview.astro';
+
+<TutorialOverview id="gonogo" />
+
+## Scoring
+
+:::caution[Do not read the block percent]
+MERIT counts a correctly withheld X as a miss: with no press, the letter scores `Null` and accuracy 0, and the block's percent correct averages that in. So the percent goes down when the participant does exactly the right thing. Do not read Go/No-Go from it, and do not repeat or branch on it. The [engine reference](../../reference/engine/#5-play-phase) has the detail, under "No press, and no-go trials".
+:::
+
+Score from the results file instead, by trial type. Each letter row names its resource (`ObjectName_Crit`) and how it scored (`ResponseCorrectness_Crit`). In the Main block:
+
+- **Hits:** the go rows (Go M, Go P, Go R, Go W) scored `Correct`, out of 36. A go row scored `Null` is a miss.
+- **Commissions:** the No-go X rows scored `Incorrect`, out of 12: a press on X. The rest, scored `Null`, are correct stops.
+- **Response time** (`ResponseTime_Crit`, seconds from the letter's show request): read it on the go rows only. A correct stop has none, and its row reads -1.

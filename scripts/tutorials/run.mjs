@@ -22,7 +22,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PORT = 4803;
 const BASE = '/merit-js/';
-const ALL = ['flanker', 'stroop'];
+const ALL = ['flanker', 'stroop', 'gonogo'];
 
 function need(name, what) {
   const v = process.env[name];
@@ -119,6 +119,8 @@ function checkInPlayer(P, text, tutorial) {
     if (r.error) problems.push(`play "${run.name}": the player stopped: ${r.error}`);
     else if (!r.done) problems.push(`play "${run.name}": did not reach the end`);
     for (const [k, n] of Object.entries(run.visits)) if (visits[k] !== n) problems.push(`play "${run.name}": "${k}" played ${visits[k]} times, expected ${n}`);
+    // A play may also check what the results file records, row by row (Go/No-Go is scored from the CSV, not the block).
+    if (run.check && r.done) for (const p of run.check(r.results)) problems.push(`play "${run.name}": ${p}`);
     played.push(`${run.name}: ${JSON.stringify(visits)}`);
   }
   if (problems.length) throw new Error(`the JS player refused ${tutorial.file}:\n  ${problems.join('\n  ')}`);
@@ -127,7 +129,8 @@ function checkInPlayer(P, text, tutorial) {
 
 /**
  * Plays the task on a fake 60 Hz clock. Every message is tapped after 1 s; every response stimulus is answered after
- * 0.4 s with answer(n, expectedKey), n counting answers from 0. Returns the blocks visited, in order.
+ * 0.4 s with answer(n, expectedKey), n counting answers from 0. An answer of null presses nothing: the stimulus runs to
+ * its hide. Returns the blocks visited, in order, and the results the player recorded.
  */
 function playThrough(P, record, answer) {
   const task = P.buildTask(record, { pick: () => 0 });
@@ -135,6 +138,8 @@ function playThrough(P, record, answer) {
   const run = new P.TaskRun(task, { clock });
   run.start();
   let n = 0;
+  // A stimulus already answered with null, by the show it was answered in: it is asked once per show, not every frame.
+  const withheld = new Map();
   for (let i = 0; i < 5_000_000 && !run.done && !run.error; i++) {
     clock.t += 1 / 60;
     run.tick();
@@ -142,9 +147,13 @@ function playThrough(P, record, answer) {
     const message = objs.find((o) => o.b.kind === 'instructions' && o.visible);
     if (message && clock.t - message.requestTime >= 1) run.press(task.buttons[0].m_sResponseKey, clock.t);
     const s = objs.find((o) => o.b.kind === 'criticalStim' && o.visible && !o.responseSet);
-    if (s && clock.t - s.requestTime >= 0.4) run.press(answer(n++, s.expectedKey), clock.t);
+    if (s && clock.t - s.requestTime >= 0.4 && withheld.get(s) !== s.requestTime) {
+      const key = answer(n++, s.expectedKey);
+      if (key === null) withheld.set(s, s.requestTime);
+      else run.press(key, clock.t);
+    }
   }
-  return { path: run.path, done: run.done, error: run.error };
+  return { path: run.path, done: run.done, error: run.error, results: run.results };
 }
 
 // ---- driving the builder -------------------------------------------------------------------------------------------

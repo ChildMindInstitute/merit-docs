@@ -1,0 +1,186 @@
+{
+	"id": "gonogo",
+	"summary": "The Go/No-Go task measures how well someone stops a response they have started to make a habit of. Letters appear one at a time, and the participant presses for every letter except one, X. Most letters are go, so pressing becomes automatic; the measure is how often they press on X anyway (a commission error), next to how fast and reliably they press on the rest.",
+	"design": [
+		{
+			"what": "Letters",
+			"value": "Go: M, P, R and W. No-go: X",
+			"why": "Four go letters keep \"go\" from being one memorised shape, so the participant has to see that a letter is not X. X is the classic no-go letter."
+		},
+		{
+			"what": "Stimuli",
+			"value": "Text, in black",
+			"why": "The letter itself is the only cue, so stopping depends on reading it. Text also needs no image files."
+		},
+		{
+			"what": "Button",
+			"value": "One, Press, in slot 8 (bottom of the right column); key go",
+			"why": "Every go letter expects go. The keyboard's 8 presses it too."
+		},
+		{
+			"what": "No-go response key",
+			"value": "withhold",
+			"why": "A key no button sends. MERIT checks the key only on a press, so a press on X scores Incorrect, and a withheld X scores Null. A no-go resource keyed Null next to a button with no key could score a press on X as Correct."
+		},
+		{
+			"what": "Fixation",
+			"value": "+ for 500 ms",
+			"why": "Long enough to bring the eyes to the centre, short enough that the wait does not drag."
+		},
+		{
+			"what": "Letters on screen",
+			"value": "Fixed, 800 ms",
+			"why": "In MERIT the time to answer is the letter's time on screen: the trial ends when it hides. Fixed, not self paced, so a press does not end the trial early and every trial takes the same time; the steady pace is what makes pressing a habit. 800 ms is long enough to press and short enough to keep pressing quick."
+		},
+		{
+			"what": "Practice",
+			"value": "12 trials: each go letter 2 times, X 4 times (33% no-go)",
+			"why": "More X than in the real task, so stopping is shown several times before it counts."
+		},
+		{
+			"what": "Practice: max repeat in a row",
+			"value": "2",
+			"why": "Keeps the X trials from bunching up in so short a block."
+		},
+		{
+			"what": "Practice runs",
+			"value": "Once, with no pass mark",
+			"why": "MERIT scores a correctly withheld X as a miss (Null, accuracy 0), so a percent-correct loop would hold back exactly the participant who stopped every time. The practice plays once and moves on."
+		},
+		{
+			"what": "Main block",
+			"value": "48 trials: each go letter 9 times, X 12 times (25% no-go)",
+			"why": "Rare enough that pressing becomes the habit to stop, often enough to measure."
+		},
+		{
+			"what": "Main block: max repeat in a row",
+			"value": "2",
+			"why": "Stops long runs of one letter, which people learn to expect, while leaving the order hard to predict."
+		},
+		{
+			"what": "Messages",
+			"value": "Welcome, Ready, End; each waits for a tap",
+			"why": "The first tap also lets the browser player start sound and full screen."
+		},
+		{
+			"what": "Scoring",
+			"value": "From the results file, by trial type; not from the block percent",
+			"why": "MERIT's block percent counts every correct stop as wrong, so it says nothing about Go/No-Go; do not read it, or repeat or branch on it. In the Main block's rows: hits are the go rows (Go M, Go P, Go R and Go W) scored Correct, out of 36; commissions are the No-go X rows scored Incorrect, out of 12 (the rest, Null, are correct stops). Response time is read on the go rows only: a correct stop has none."
+		}
+	],
+	"file": "Go No-Go.txt",
+	"fileSha256": "36e89f7b873709323d803d0520351032a0d65338498a34156009a284dd52128b",
+	"meritJsSha": "19b0e0ca54bf9d3c3d151c694c9c2f591ea14dd9",
+	"steps": [
+		{
+			"title": "Start a new task",
+			"text": "Open the builder. The Load a New Task window opens by itself: click New Task From Scratch. (The Curious mark at the top of the rail opens the window again.)",
+			"image": "tutorials/gonogo/01-new-task.png"
+		},
+		{
+			"title": "Name the task",
+			"text": "At the top, click the task name (Untitled Task), type Go No-Go and press Enter. The exported file takes this name.",
+			"image": "tutorials/gonogo/02-name.png"
+		},
+		{
+			"title": "Make the letters set",
+			"text": "In the rail on the left, click Resources, then New Resource Set. In Resource Set Name, type Letters. Leave Resource Set Type at Critical Stimulus: these are what the participant responds to.",
+			"image": "tutorials/gonogo/03-letters-set.png"
+		},
+		{
+			"title": "Add the first go letter",
+			"text": "Click Add Resource. In Resource Name, type Go M. Click Add Text and type M. In Correct Response, type go: the key the Press button will send.",
+			"image": "tutorials/gonogo/04-first-letter.png"
+		},
+		{
+			"title": "Add the other go letters",
+			"text": "The same way, add Go P (text P), Go R (text R) and Go W (text W), each with correct response go.",
+			"image": "tutorials/gonogo/05-go-letters.png"
+		},
+		{
+			"title": "Add the no-go letter",
+			"text": "Add No-go X: text X, and in Correct Response type withhold. No button sends withhold, so pressing on X scores Incorrect; doing nothing scores Null, which is the right answer here. Do not leave it empty: see Scoring in the design.",
+			"image": "tutorials/gonogo/06-nogo-letter.png"
+		},
+		{
+			"title": "Make the fixation set",
+			"text": "Click Back twice to return to the Resource Manager, then New Resource Set. Name it Fixation and set Resource Set Type to Fixation. Click Add Resource, name it Plus, click Add Text and type +. Leave Correct Response empty: nobody answers a fixation.",
+			"image": "tutorials/gonogo/07-fixation.png"
+		},
+		{
+			"title": "Make the messages set",
+			"text": "Click Back twice, then New Resource Set. Name it Messages and set Resource Set Type to Message. Add three resources, each with a name and a text and no correct response: Welcome (\"Welcome. Letters will appear one at a time. Tap Press as fast as you can for every letter, EXCEPT X: when you see X, do nothing. First, a short practice. Tap Press to start.\"), Ready (\"Practice done. The real task works the same way: tap Press for every letter, and do nothing for X. Tap Press to begin.\") and End (\"All done. Thank you!\").",
+			"image": "tutorials/gonogo/08-messages.png"
+		},
+		{
+			"title": "Check the three sets",
+			"text": "Click Back twice. The Resource Manager shows Letters with 5 resources, Fixation with 1 and Messages with 3.",
+			"image": "tutorials/gonogo/09-resource-sets.png"
+		},
+		{
+			"title": "Add the Press button",
+			"text": "Click Done, then Inputs in the rail. Click Add Input. In Button Label Text, type Press. In Response Key, type go, which matches the go letters' correct response. Set Active Slot to 8, the bottom of the right column. This is the only button.",
+			"image": "tutorials/gonogo/10-input.png"
+		},
+		{
+			"title": "Make the Go No-Go trial template",
+			"text": "Click Done, then Trials in the rail. Click New Trial Template. Name it Go No-Go, set Trial Template Type to Basic RT (a fixation, then a stimulus to respond to), and click Create.",
+			"image": "tutorials/gonogo/11-template.png"
+		},
+		{
+			"title": "Map the fixation",
+			"text": "Click the Fixation card, tick Plus and click Save. On the right, set Duration Type to Fixed duration and Duration (ms) to 500.",
+			"image": "tutorials/gonogo/12-map-fixation.png"
+		},
+		{
+			"title": "Map the letters",
+			"text": "Click the Critical Stimulus card, tick all five letters and click Save. On the right, set Duration Type to Fixed duration and Duration (ms) to 800: each letter stays 800 ms whether or not the participant presses, and that is the time they have to press.",
+			"image": "tutorials/gonogo/13-map-letters.png"
+		},
+		{
+			"title": "Generate the five trial types",
+			"text": "Trial Type Combinations reads 5. Click Generate Trial Types. The list below shows one trial type per letter, each a fixation then the letter.",
+			"image": "tutorials/gonogo/14-trial-types.png"
+		},
+		{
+			"title": "Make the messages trial template",
+			"text": "Click Back, then New Trial Template. Name it Messages, set Trial Template Type to Instructions, and click Create. Click the Message card, tick all three messages and click Save. Leave Duration Type at Self paced: each message waits for a tap. Click Generate Trial Types.",
+			"image": "tutorials/gonogo/15-messages-template.png"
+		},
+		{
+			"title": "Open the Block Sequencer",
+			"text": "Click Done, then Blocks in the rail. A new task starts with Start connected to Stop. Drag Start to the top left of the canvas and Stop to the bottom right; Stop ends the task, so everything else goes between them.",
+			"image": "tutorials/gonogo/16-sequencer.png"
+		},
+		{
+			"title": "Add the Welcome block",
+			"text": "Click Add Block. In Block Name, type Welcome, and drag the block to the right of Start. Leave Block Type at Instructions. Click + Add Trial Types, tick Welcome and click Add. Set Randomization to Fixed Order. Then drag from the dot on the right of Start to the dot on the left of Welcome; this replaces the line to Stop.",
+			"image": "tutorials/gonogo/17-welcome-block.png"
+		},
+		{
+			"title": "Add the Practice block",
+			"text": "Click Add Block, name it Practice and drag it to the start of the second row. Set Block Type to Basic RT. Click + Add Trial Types and tick all five Go No-Go trial types. Click Add. Set the Count of each go letter (Go M, Go P, Go R and Go W) to 2 and of No-go X to 4, and Max repeat in a row to 2. The panel reads 12 trials per session. Connect Welcome to Practice. There is no practice loop: see Practice runs in the design.",
+			"image": "tutorials/gonogo/18-practice.png"
+		},
+		{
+			"title": "Add the Ready message",
+			"text": "Click Add Block, name it Ready and drag it to the right of Practice. Click + Add Trial Types, tick Ready and click Add. Set Randomization to Fixed Order. Connect Practice to Ready.",
+			"image": "tutorials/gonogo/19-ready.png"
+		},
+		{
+			"title": "Add the Main block",
+			"text": "Click Add Block, name it Main and drag it to the start of the third row. Set Block Type to Basic RT and add all five Go No-Go trial types. Set the Count of each go letter to 9 and of No-go X to 12, and Max repeat in a row to 2. The panel reads 48 trials per session. Connect Ready to Main.",
+			"image": "tutorials/gonogo/20-main.png"
+		},
+		{
+			"title": "Add the End message",
+			"text": "Click Add Block, name it End and drag it between Main and Stop. Add the End trial type and set Randomization to Fixed Order. Connect Main to End, and End to Stop. Click Fit View (the last button at the bottom left of the canvas) to see the whole sequence. No problem box shows, so the sequence will play.",
+			"image": "tutorials/gonogo/21-sequence.png"
+		},
+		{
+			"title": "Export the task",
+			"text": "Click Done, then Export. The builder saves Go No-Go.txt, the config file Unity and the JS player load.",
+			"image": "tutorials/gonogo/22-export.png"
+		}
+	]
+}
