@@ -65,7 +65,7 @@
 		{
 			"what": "Scoring",
 			"value": "From the results file: response times, and misses as a count",
-			"why": "In the Main block's rows: the response time (ResponseTime_Crit) of each row scored Correct, as a mean or median; misses are the rows scored Null, out of 30. ObjectName_Fix names the wait, so the times can be split by wait too. The block percent is just the response rate."
+			"why": "In the Main block's rows: the response time (ResponseTime_Crit_2) of each row scored Correct in ResponseCorrectness_Crit_2, as a mean or median; misses are the rows scored Null, out of 30. ObjectName_Fix_0 names the wait, so the times can be split by wait too. The block percent is just the response rate."
 		}
 	],
 	"file": "Simple RT.txt",

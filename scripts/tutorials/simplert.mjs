@@ -54,7 +54,7 @@ export const design = [
 	{ what: 'Main block', value: `${MAIN_TRIALS} trials: each wait ${MAIN_EACH} times`, why: 'Enough response times for a steady average, short enough to keep attention.' },
 	{ what: 'Main block: max repeat in a row', value: String(MAIN_MAX_REPEAT), why: 'Stops long runs of one wait, which people learn to expect, while leaving the order hard to predict.' },
 	{ what: 'Messages', value: `${MESSAGES.map((m) => m.name).join(', ')}; each waits for a tap`, why: 'The first tap also lets the browser player start sound and full screen.' },
-	{ what: 'Scoring', value: 'From the results file: response times, and misses as a count', why: `In the Main block's rows: the response time (ResponseTime_Crit) of each row scored Correct, as a mean or median; misses are the rows scored Null, out of ${MAIN_TRIALS}. ObjectName_Fix names the wait, so the times can be split by wait too. The block percent is just the response rate.` },
+	{ what: 'Scoring', value: 'From the results file: response times, and misses as a count', why: `In the Main block's rows: the response time (ResponseTime_Crit_2) of each row scored Correct in ResponseCorrectness_Crit_2, as a mean or median; misses are the rows scored Null, out of ${MAIN_TRIALS}. ObjectName_Fix_0 names the wait, so the times can be split by wait too. The block percent is just the response rate.` },
 ];
 
 /** Trials one session plays in each block, as the JS player builds the export. */
