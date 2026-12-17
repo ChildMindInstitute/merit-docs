@@ -17,6 +17,7 @@ const FIXATION_MS = 500;
 const WORD_MS = 3000;
 const PASS_PERCENT = 75;
 const PRACTICE_PASSES = 3;
+const PRACTICE_EACH = 1;
 const PRACTICE_MAX_REPEAT = 2;
 const MAIN_CONGRUENT_EACH = 6;
 const MAIN_INCONGRUENT_EACH = 2;
@@ -59,9 +60,9 @@ export const design = [
 	{ what: 'Inks and words', value: `${INKS.map((i) => i.label).join(', ')}; every word in every ink (${WORDS.length} stimuli)`, why: 'Four colours is the classic set, and two per side puts every answer under a thumb.' },
 	{ what: 'Stimuli', value: `Text, coloured with a rich-text tag, e.g. ${WORDS.find((w) => w.name === 'Blue in red').text}`, why: 'The builder has no colour control for text yet, so the ink is typed into the word itself. The tag is TextMeshPro rich text: the file carries it with the word, and Unity and the JS player both draw it. Text also needs no image files.' },
 	{ what: 'Fixation', value: `+ for ${FIXATION_MS} ms`, why: 'Long enough to bring the eyes to the centre, short enough that the wait does not drag.' },
-	{ what: 'Words', value: `Until a response, up to ${WORD_MS} ms`, why: 'Naming an ink against the word is slower than a flanker answer; 3 s leaves room without letting a missed trial stall the task.' },
-	{ what: 'Practice', value: `${PRACTICE_WORDS.length} trials: the ${CONGRUENT.length} congruent and ${PRACTICE_WORDS.length - CONGRUENT.length} incongruent words, 1 each`, why: 'Half of each kind, so the practice shows the conflict before it counts.' },
-	{ what: 'Practice: max repeat in a row', value: String(PRACTICE_MAX_REPEAT), why: `In ${PRACTICE_WORDS.length} trials, a run of ${word(PRACTICE_MAX_REPEAT + 1)} of a kind would leave too few of the others.` },
+	{ what: 'Words', value: `Until a response, up to ${WORD_MS} ms`, why: `Naming an ink against the word is slower than a flanker answer; ${WORD_MS / 1000} s leaves room without letting a missed trial stall the task.` },
+	{ what: 'Practice', value: `${PRACTICE_WORDS.length * PRACTICE_EACH} trials: the ${CONGRUENT.length} congruent and ${PRACTICE_WORDS.length - CONGRUENT.length} incongruent words, ${PRACTICE_EACH} each`, why: 'Half of each kind, so the practice shows the conflict before it counts.' },
+	{ what: 'Practice: max repeat in a row', value: String(PRACTICE_MAX_REPEAT), why: `In ${PRACTICE_WORDS.length * PRACTICE_EACH} trials, a run of ${word(PRACTICE_MAX_REPEAT + 1)} of a kind would leave too few of the others.` },
 	{ what: 'Practice pass mark', value: `${PASS_PERCENT}% correct`, why: "Most people who understood the task reach it in one pass; below it, the instructions didn't land." },
 	{ what: 'Practice passes', value: `At most ${PRACTICE_PASSES}`, why: `Someone who has not passed after ${word(PRACTICE_PASSES)} tries is unlikely to on one more; the task moves on so the session still ends.` },
 	{ what: 'Main block', value: `${CONGRUENT.length * MAIN_CONGRUENT_EACH + INCONGRUENT.length * MAIN_INCONGRUENT_EACH} trials: each congruent word ${MAIN_CONGRUENT_EACH} times, each incongruent word ${MAIN_INCONGRUENT_EACH} times`, why: 'Half congruent and half incongruent, so neither kind is rare enough to expect, and every ink is the answer equally often.' },
@@ -72,7 +73,7 @@ export const design = [
 /** Trials one session plays in each block, as the JS player builds the export. */
 export const trials = {
 	Welcome: 1,
-	Practice: PRACTICE_WORDS.length,
+	Practice: PRACTICE_WORDS.length * PRACTICE_EACH,
 	Ready: 1,
 	Main: CONGRUENT.length * MAIN_CONGRUENT_EACH + INCONGRUENT.length * MAIN_INCONGRUENT_EACH,
 	End: 1,
@@ -313,10 +314,11 @@ export const steps = [
 	},
 	{
 		title: 'Add the Practice block',
-		text: `Click Add Block, name it Practice and drag it to the left of the A end. Set Block Type to Basic RT. Click + Add Trial Types and tick these ${PRACTICE_WORDS.length}: the ${word(CONGRUENT.length)} congruent words (${list(CONGRUENT.map((w) => w.name))}) and ${list(PRACTICE_WORDS.filter((w) => !w.congruent).map((w) => w.name))}. Click Add. Leave each Count at 1 and set Max repeat in a row to ${PRACTICE_MAX_REPEAT}. The panel reads ${trials.Practice} trials per session. Connect the A start to Practice, and Practice to the A end.`,
+		text: `Click Add Block, name it Practice and drag it to the left of the A end. Set Block Type to Basic RT. Click + Add Trial Types and tick these ${PRACTICE_WORDS.length}: the ${word(CONGRUENT.length)} congruent words (${list(CONGRUENT.map((w) => w.name))}) and ${list(PRACTICE_WORDS.filter((w) => !w.congruent).map((w) => w.name))}. Click Add. Set each Count to ${PRACTICE_EACH} and Max repeat in a row to ${PRACTICE_MAX_REPEAT}. The panel reads ${trials.Practice} trials per session. Connect the A start to Practice, and Practice to the A end.`,
 		shot: 'practice',
 		do: async (h) => {
 			await addBlock(h, 'Practice', 'Basic RT', PRACTICE_TYPES);
+			await setCounts(h, 'Stroop', PRACTICE_TYPES, PRACTICE_EACH);
 			await h.type('Max repeat in a row', PRACTICE_MAX_REPEAT, config(h));
 			await config(h).getByText(`${trials.Practice} trials per session`).waitFor();
 			await connect(h, 'Repeat Section Start', 'Practice');

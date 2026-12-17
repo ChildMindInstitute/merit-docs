@@ -169,7 +169,7 @@
 		},
 		{
 			"title": "Add the Practice block",
-			"text": "Click Add Block, name it Practice and drag it to the left of the A end. Set Block Type to Basic RT. Click + Add Trial Types and tick these 8: the four congruent words (Red in red, Green in green, Blue in blue and Yellow in yellow) and Red in green, Green in blue, Blue in yellow and Yellow in red. Click Add. Leave each Count at 1 and set Max repeat in a row to 2. The panel reads 8 trials per session. Connect the A start to Practice, and Practice to the A end.",
+			"text": "Click Add Block, name it Practice and drag it to the left of the A end. Set Block Type to Basic RT. Click + Add Trial Types and tick these 8: the four congruent words (Red in red, Green in green, Blue in blue and Yellow in yellow) and Red in green, Green in blue, Blue in yellow and Yellow in red. Click Add. Set each Count to 1 and Max repeat in a row to 2. The panel reads 8 trials per session. Connect the A start to Practice, and Practice to the A end.",
 			"image": "tutorials/stroop/22-practice.png"
 		},
 		{
