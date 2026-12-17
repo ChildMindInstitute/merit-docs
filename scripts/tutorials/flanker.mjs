@@ -33,6 +33,10 @@ const MESSAGES = [
 	{ name: 'Ready', text: 'Practice done. The real task works the same way: tap the side the middle arrow points to. Tap either button to begin.' },
 	{ name: 'End', text: 'All done. Thank you!' },
 ];
+/** The builder's defaults the steps tell the reader to leave as they are; each is checked where it is left. */
+const SET_DEFAULT = 'Critical Stimulus';
+const DURATION_DEFAULT = 'Self paced';
+const BLOCK_DEFAULT = 'Instructions';
 const INPUTS = [
 	{ label: 'Left', key: 'left', slot: 4 },
 	{ label: 'Right', key: 'right', slot: 8 },
@@ -43,7 +47,7 @@ const word = (n) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seve
 
 export const design = [
 	{ what: 'Trial types', value: `${ARROWS.length}: ${ARROWS.map((a) => a.name.toLowerCase()).join(', ')}`, why: 'Crossing congruence with direction keeps left and right answers equally common, so a bias to one side cannot pass for accuracy.' },
-	{ what: 'Stimuli', value: 'Text arrows, e.g. < < > < <', why: 'Text needs no image files, so the task runs anywhere the file goes.' },
+	{ what: 'Stimuli', value: `Text arrows, e.g. ${ARROWS[3].text}`, why: 'Text needs no image files, so the task runs anywhere the file goes.' },
 	{ what: 'Fixation', value: `+ for ${FIXATION_MS} ms`, why: 'Long enough to bring the eyes to the centre, short enough that the wait does not drag.' },
 	{ what: 'Arrows', value: `Until a response, up to ${ARROW_MS} ms`, why: 'Most answers come well inside 1 s; 2 s leaves room for slow ones without letting a missed trial stall the task.' },
 	{ what: 'Practice', value: `${ARROWS.length * PRACTICE_EACH} trials (${PRACTICE_EACH} of each type)`, why: 'Enough to show every trial type twice; short enough that people who get it are not bored before the real thing.' },
@@ -52,7 +56,7 @@ export const design = [
 	{ what: 'Practice passes', value: `At most ${PRACTICE_PASSES}`, why: `Someone who has not passed after ${word(PRACTICE_PASSES)} tries is unlikely to on one more; the task moves on so the session still ends.` },
 	{ what: 'Main block', value: `${ARROWS.length * MAIN_EACH} trials (${MAIN_EACH} of each type)`, why: 'Twelve per type gives a stable average reaction time per condition in a few minutes.' },
 	{ what: 'Main block: max repeat in a row', value: String(MAIN_MAX_REPEAT), why: 'Stops long runs of one type, which people learn to expect, while leaving the order hard to predict.' },
-	{ what: 'Messages', value: 'Welcome, Ready, End; each waits for a tap', why: 'The first tap also lets the browser player start sound and full screen.' },
+	{ what: 'Messages', value: `${MESSAGES.map((m) => m.name).join(', ')}; each waits for a tap`, why: 'The first tap also lets the browser player start sound and full screen.' },
 ];
 
 /** Trials one session plays in each block, as the JS player builds the export. */
@@ -95,6 +99,13 @@ const addTextResource = async (h, r) => {
 	await props.getByRole('button', { name: 'Add Text', exact: true }).click();
 	await h.type('Text', r.text, props);
 	if (r.response) await h.type('Correct Response', r.response, props);
+};
+/** Checks a labelled select already shows the value a step says to leave it at, so a changed builder default fails the
+ * step instead of quietly building something else (codex tu-r2 P2). */
+const leftAt = async (h, label, value, scope = h.page) => {
+	const box = scope.getByRole('combobox', { name: new RegExp(`^${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`) });
+	const shown = (await box.textContent()) ?? '';
+	if (!shown.includes(value)) throw new Error(`${label} shows "${shown}", the step says to leave it at ${value}`);
 };
 const newSet = async (h, name, type) => {
 	await h.click('New Resource Set');
@@ -151,7 +162,8 @@ const addBlock = async (h, name, type, trialTypes) => {
 	await h.type('Block Name', name, config(h));
 	await node(h, name).waitFor();
 	await place(h, name);
-	if (type !== 'Instructions') await h.choose('Block Type', type, config(h));
+	if (type === BLOCK_DEFAULT) await leftAt(h, 'Block Type', BLOCK_DEFAULT, config(h));
+	else await h.choose('Block Type', type, config(h));
 	await config(h).getByRole('button', { name: '+ Add Trial Types', exact: true }).click();
 	const dialog = h.page.getByRole('dialog');
 	for (const t of trialTypes) await h.check(t, dialog);
@@ -162,7 +174,7 @@ const setCounts = async (h, template, names, count) => {
 	for (const n of names) await h.type(`Count of ${template}: ${n}`, count, config(h));
 };
 const messageBlock = async (h, name) => {
-	await addBlock(h, name, 'Instructions', [name]);
+	await addBlock(h, name, BLOCK_DEFAULT, [name]);
 	await h.choose('Randomization', 'Fixed Order', config(h));
 };
 const ARROW_TYPES = ARROWS.map((a) => `${FIXATION.name} + ${a.name}`);
@@ -190,11 +202,12 @@ export const steps = [
 	},
 	{
 		title: 'Make the arrows set',
-		text: 'In the rail on the left, click Resources, then New Resource Set. In Resource Set Name, type Arrows. Leave Resource Set Type at Critical Stimulus: these are what the participant answers.',
+		text: `In the rail on the left, click Resources, then New Resource Set. In Resource Set Name, type Arrows. Leave Resource Set Type at ${SET_DEFAULT}: these are what the participant answers.`,
 		shot: 'arrows-set',
 		do: async (h) => {
 			await goArea(h, 'Resource Manager');
 			await newSet(h, 'Arrows');
+			await leftAt(h, 'Resource Set Type', SET_DEFAULT);
 		},
 	},
 	{
@@ -322,7 +335,7 @@ export const steps = [
 	},
 	{
 		title: 'Make the messages trial template',
-		text: `Click Back, then New Trial Template. Name it Messages, set Trial Template Type to Instructions, and click Create. Click the Message card, tick all ${word(MESSAGES.length)} messages and click Save. Leave Duration Type at Self paced: each message waits for a tap. Click Generate Trial Types.`,
+		text: `Click Back, then New Trial Template. Name it Messages, set Trial Template Type to Instructions, and click Create. Click the Message card, tick all ${word(MESSAGES.length)} messages and click Save. Leave Duration Type at ${DURATION_DEFAULT}: each message waits for a tap. Click Generate Trial Types.`,
 		shot: 'messages-template',
 		do: async (h) => {
 			await h.click('Back');
@@ -333,6 +346,7 @@ export const steps = [
 			await dialog.getByRole('button', { name: 'Create', exact: true }).click();
 			await dialog.waitFor({ state: 'detached' });
 			await mapResources(h, 'Message', MESSAGES.map((m) => m.name));
+			await leftAt(h, 'Duration Type', DURATION_DEFAULT, h.page.getByRole('region', { name: 'Trial Object Default Configs' }));
 			await h.click('Generate Trial Types');
 			await h.page.getByRole('heading', { name: `Trial Types (${MESSAGES.length})` }).waitFor();
 		},
@@ -351,7 +365,7 @@ export const steps = [
 	},
 	{
 		title: 'Add the Welcome block',
-		text: 'Click Add Block. In Block Name, type Welcome, and drag the block to the right of Start. Leave Block Type at Instructions. Click + Add Trial Types, tick Welcome and click Add. Set Randomization to Fixed Order. Then drag from the dot on the right of Start to the dot on the left of Welcome; this replaces the line to Stop.',
+		text: `Click Add Block. In Block Name, type Welcome, and drag the block to the right of Start. Leave Block Type at ${BLOCK_DEFAULT}. Click + Add Trial Types, tick Welcome and click Add. Set Randomization to Fixed Order. Then drag from the dot on the right of Start to the dot on the left of Welcome; this replaces the line to Stop.`,
 		shot: 'welcome-block',
 		do: async (h) => {
 			await messageBlock(h, 'Welcome');

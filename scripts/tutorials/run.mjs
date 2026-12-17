@@ -254,12 +254,14 @@ async function runTutorial(browser, P, sha, t) {
       process.stdout.write(`  ${n} ${s.title}\n`);
       try {
         await s.do(h);
+        await h.settle();
+        // A browser error stops the step it happened in, with that step's screenshot and task (codex tu-r2 P2).
+        if (errors.length) throw new Error(`the builder threw: ${errors.join('; ')}`);
       } catch (e) {
         await page.screenshot({ path: join(stage, `FAILED-${n}.png`) }).catch(() => {});
         await writeFile(join(stage, `FAILED-${n}.json`), (await page.evaluate(() => localStorage.getItem('merit-builder/task')).catch(() => null)) ?? 'null');
         throw new Error(`step ${n} "${s.title}" failed: ${e.message.split('\n')[0]} (screenshot ${join(stage, `FAILED-${n}.png`)})`);
       }
-      await h.settle();
       const image = `${n}-${s.shot}.png`;
       await page.screenshot({ path: join(stage, image) });
       steps.push({ title: s.title, text: s.text, image: `tutorials/${t.id}/${image}` });
