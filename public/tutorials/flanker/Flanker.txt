@@ -1,0 +1,2845 @@
+New Task Data
+{
+    "m_sTaskName": "Flanker",
+    "m_iTaskIndex": 0,
+    "m_taskTypeCurrent": 6,
+    "m_bIsGroundActive": true,
+    "m_listTerrainData": [],
+    "m_listObjectData": [],
+    "m_skyLightData": {
+        "m_sIdName": "",
+        "m_fLightTemp": 0,
+        "m_fLightIntensity": 0,
+        "m_qLightRot": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 0
+        },
+        "m_sSkyPrefab": "",
+        "m_bIsFog": false,
+        "m_colorFog": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0
+        },
+        "m_fFogDensity": 0,
+        "m_colorLight": {
+            "r": 0,
+            "g": 0,
+            "b": 0,
+            "a": 0
+        }
+    },
+    "m_groundType": 0,
+    "m_TaskData": {
+        "m_nvldRotorTask": {
+            "m_pathData": {
+                "m_type": 0,
+                "m_listPathPoints": []
+            },
+            "TaskTargetData": {
+                "m_name": "",
+                "m_pos": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "m_rot": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "w": 0
+                }
+            },
+            "m_bIsInitializedAndSet": false,
+            "m_trial": {},
+            "m_listTrials": [],
+            "m_taskType": 2
+        },
+        "m_task2d": {
+            "m_pathData": {
+                "m_type": 0,
+                "m_listPathPoints": []
+            },
+            "TaskTargetData": {
+                "m_name": "",
+                "m_pos": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "m_rot": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "w": 0
+                }
+            },
+            "m_bIsInitializedAndSet": false,
+            "m_listResourceSets": [
+                {
+                    "getName": "Arrows",
+                    "m_resourceType": 2,
+                    "m_listResourceSetRoots": [
+                        {
+                            "m_maskRes": {
+                                "rid": -2
+                            },
+                            "m_baseImage": {
+                                "rid": -2
+                            },
+                            "m_bBasicAudio": {
+                                "rid": -2
+                            },
+                            "currentResourceSetType": 2,
+                            "instructionsRes": {
+                                "rid": -2
+                            },
+                            "fixationRes": {
+                                "rid": -2
+                            },
+                            "criticalRes": {
+                                "rid": 1000
+                            },
+                            "compoundRes": {
+                                "rid": -2
+                            }
+                        },
+                        {
+                            "m_maskRes": {
+                                "rid": -2
+                            },
+                            "m_baseImage": {
+                                "rid": -2
+                            },
+                            "m_bBasicAudio": {
+                                "rid": -2
+                            },
+                            "currentResourceSetType": 2,
+                            "instructionsRes": {
+                                "rid": -2
+                            },
+                            "fixationRes": {
+                                "rid": -2
+                            },
+                            "criticalRes": {
+                                "rid": 1001
+                            },
+                            "compoundRes": {
+                                "rid": -2
+                            }
+                        },
+                        {
+                            "m_maskRes": {
+                                "rid": -2
+                            },
+                            "m_baseImage": {
+                                "rid": -2
+                            },
+                            "m_bBasicAudio": {
+                                "rid": -2
+                            },
+                            "currentResourceSetType": 2,
+                            "instructionsRes": {
+                                "rid": -2
+                            },
+                            "fixationRes": {
+                                "rid": -2
+                            },
+                            "criticalRes": {
+                                "rid": 1002
+                            },
+                            "compoundRes": {
+                                "rid": -2
+                            }
+                        },
+                        {
+                            "m_maskRes": {
+                                "rid": -2
+                            },
+                            "m_baseImage": {
+                                "rid": -2
+                            },
+                            "m_bBasicAudio": {
+                                "rid": -2
+                            },
+                            "currentResourceSetType": 2,
+                            "instructionsRes": {
+                                "rid": -2
+                            },
+                            "fixationRes": {
+                                "rid": -2
+                            },
+                            "criticalRes": {
+                                "rid": 1003
+                            },
+                            "compoundRes": {
+                                "rid": -2
+                            }
+                        }
+                    ],
+                    "m_sType": "Critical Stimulus"
+                },
+                {
+                    "getName": "Fixation",
+                    "m_resourceType": 1,
+                    "m_listResourceSetRoots": [
+                        {
+                            "m_maskRes": {
+                                "rid": -2
+                            },
+                            "m_baseImage": {
+                                "rid": -2
+                            },
+                            "m_bBasicAudio": {
+                                "rid": -2
+                            },
+                            "currentResourceSetType": 1,
+                            "instructionsRes": {
+                                "rid": -2
+                            },
+                            "fixationRes": {
+                                "rid": 1004
+                            },
+                            "criticalRes": {
+                                "rid": -2
+                            },
+                            "compoundRes": {
+                                "rid": -2
+                            }
+                        }
+                    ],
+                    "m_sType": "Fixation"
+                },
+                {
+                    "getName": "Messages",
+                    "m_resourceType": 0,
+                    "m_listResourceSetRoots": [
+                        {
+                            "m_maskRes": {
+                                "rid": -2
+                            },
+                            "m_baseImage": {
+                                "rid": -2
+                            },
+                            "m_bBasicAudio": {
+                                "rid": -2
+                            },
+                            "currentResourceSetType": 0,
+                            "instructionsRes": {
+                                "rid": 1005
+                            },
+                            "fixationRes": {
+                                "rid": -2
+                            },
+                            "criticalRes": {
+                                "rid": -2
+                            },
+                            "compoundRes": {
+                                "rid": -2
+                            }
+                        },
+                        {
+                            "m_maskRes": {
+                                "rid": -2
+                            },
+                            "m_baseImage": {
+                                "rid": -2
+                            },
+                            "m_bBasicAudio": {
+                                "rid": -2
+                            },
+                            "currentResourceSetType": 0,
+                            "instructionsRes": {
+                                "rid": 1006
+                            },
+                            "fixationRes": {
+                                "rid": -2
+                            },
+                            "criticalRes": {
+                                "rid": -2
+                            },
+                            "compoundRes": {
+                                "rid": -2
+                            }
+                        },
+                        {
+                            "m_maskRes": {
+                                "rid": -2
+                            },
+                            "m_baseImage": {
+                                "rid": -2
+                            },
+                            "m_bBasicAudio": {
+                                "rid": -2
+                            },
+                            "currentResourceSetType": 0,
+                            "instructionsRes": {
+                                "rid": 1007
+                            },
+                            "fixationRes": {
+                                "rid": -2
+                            },
+                            "criticalRes": {
+                                "rid": -2
+                            },
+                            "compoundRes": {
+                                "rid": -2
+                            }
+                        }
+                    ],
+                    "m_sType": "Instructions"
+                }
+            ],
+            "m_listBlocks": [
+                {
+                    "rid": 1019
+                },
+                {
+                    "rid": 1020
+                },
+                {
+                    "rid": 1021
+                },
+                {
+                    "rid": 1022
+                },
+                {
+                    "rid": 1023
+                },
+                {
+                    "rid": 1024
+                },
+                {
+                    "rid": 1025
+                },
+                {
+                    "rid": 1026
+                },
+                {
+                    "rid": 1027
+                }
+            ],
+            "m_basicInputManager": {
+                "m_basicButtonList": [
+                    {
+                        "m_sName": "Left",
+                        "m_sResponseKey": "left",
+                        "m_sButtonID": "00000000-0000-4000-8000-000000000001",
+                        "m_iAssignedButton": 3,
+                        "m_bIsActive": true,
+                        "m_bIsManualResponse": true
+                    },
+                    {
+                        "m_sName": "Right",
+                        "m_sResponseKey": "right",
+                        "m_sButtonID": "00000000-0000-4000-8000-000000000002",
+                        "m_iAssignedButton": 7,
+                        "m_bIsActive": true,
+                        "m_bIsManualResponse": true
+                    }
+                ]
+            },
+            "m_listTrialLibrary": [
+                {
+                    "m_sName": "Flanker",
+                    "m_sSetTypeName": "BasicRtTemplate",
+                    "m_listRoots": [
+                        {
+                            "m_basicRtTemplate": {
+                                "rid": 1008
+                            },
+                            "m_instructionsTemplate": {
+                                "rid": -2
+                            },
+                            "m_basicCompundTemplate": {
+                                "rid": -2
+                            },
+                            "m_cuedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_maskedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_complexRT": {
+                                "rid": -2
+                            },
+                            "m_cuedDualMask": {
+                                "rid": -2
+                            },
+                            "m_continousTemplate": {
+                                "rid": -2
+                            },
+                            "m_trialTemplate": 2,
+                            "m_sName": "Plus + Congruent left"
+                        },
+                        {
+                            "m_basicRtTemplate": {
+                                "rid": 1009
+                            },
+                            "m_instructionsTemplate": {
+                                "rid": -2
+                            },
+                            "m_basicCompundTemplate": {
+                                "rid": -2
+                            },
+                            "m_cuedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_maskedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_complexRT": {
+                                "rid": -2
+                            },
+                            "m_cuedDualMask": {
+                                "rid": -2
+                            },
+                            "m_continousTemplate": {
+                                "rid": -2
+                            },
+                            "m_trialTemplate": 2,
+                            "m_sName": "Plus + Congruent right"
+                        },
+                        {
+                            "m_basicRtTemplate": {
+                                "rid": 1010
+                            },
+                            "m_instructionsTemplate": {
+                                "rid": -2
+                            },
+                            "m_basicCompundTemplate": {
+                                "rid": -2
+                            },
+                            "m_cuedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_maskedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_complexRT": {
+                                "rid": -2
+                            },
+                            "m_cuedDualMask": {
+                                "rid": -2
+                            },
+                            "m_continousTemplate": {
+                                "rid": -2
+                            },
+                            "m_trialTemplate": 2,
+                            "m_sName": "Plus + Incongruent left"
+                        },
+                        {
+                            "m_basicRtTemplate": {
+                                "rid": 1011
+                            },
+                            "m_instructionsTemplate": {
+                                "rid": -2
+                            },
+                            "m_basicCompundTemplate": {
+                                "rid": -2
+                            },
+                            "m_cuedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_maskedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_complexRT": {
+                                "rid": -2
+                            },
+                            "m_cuedDualMask": {
+                                "rid": -2
+                            },
+                            "m_continousTemplate": {
+                                "rid": -2
+                            },
+                            "m_trialTemplate": 2,
+                            "m_sName": "Plus + Incongruent right"
+                        }
+                    ],
+                    "m_trialTemplateEnum": 2,
+                    "m_trialTemplateRootResMapping": {
+                        "rid": 1013
+                    }
+                },
+                {
+                    "m_sName": "Messages",
+                    "m_sSetTypeName": "InstructionsTemplate",
+                    "m_listRoots": [
+                        {
+                            "m_basicRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_instructionsTemplate": {
+                                "rid": 1014
+                            },
+                            "m_basicCompundTemplate": {
+                                "rid": -2
+                            },
+                            "m_cuedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_maskedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_complexRT": {
+                                "rid": -2
+                            },
+                            "m_cuedDualMask": {
+                                "rid": -2
+                            },
+                            "m_continousTemplate": {
+                                "rid": -2
+                            },
+                            "m_trialTemplate": 8,
+                            "m_sName": "Welcome"
+                        },
+                        {
+                            "m_basicRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_instructionsTemplate": {
+                                "rid": 1015
+                            },
+                            "m_basicCompundTemplate": {
+                                "rid": -2
+                            },
+                            "m_cuedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_maskedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_complexRT": {
+                                "rid": -2
+                            },
+                            "m_cuedDualMask": {
+                                "rid": -2
+                            },
+                            "m_continousTemplate": {
+                                "rid": -2
+                            },
+                            "m_trialTemplate": 8,
+                            "m_sName": "Ready"
+                        },
+                        {
+                            "m_basicRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_instructionsTemplate": {
+                                "rid": 1016
+                            },
+                            "m_basicCompundTemplate": {
+                                "rid": -2
+                            },
+                            "m_cuedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_maskedRtTemplate": {
+                                "rid": -2
+                            },
+                            "m_complexRT": {
+                                "rid": -2
+                            },
+                            "m_cuedDualMask": {
+                                "rid": -2
+                            },
+                            "m_continousTemplate": {
+                                "rid": -2
+                            },
+                            "m_trialTemplate": 8,
+                            "m_sName": "End"
+                        }
+                    ],
+                    "m_trialTemplateEnum": 8,
+                    "m_trialTemplateRootResMapping": {
+                        "rid": 1018
+                    }
+                }
+            ],
+            "m_listPaletteMap": []
+        },
+        "m_vmiTrainsTask": {
+            "m_pathData": {
+                "m_type": 0,
+                "m_listPathPoints": []
+            },
+            "TaskTargetData": {
+                "m_name": "",
+                "m_pos": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                },
+                "m_rot": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0,
+                    "w": 0
+                }
+            },
+            "m_bIsInitializedAndSet": false,
+            "m_trial": {},
+            "m_listTrials": [],
+            "m_taskType": 1,
+            "isTrainLightsOn": false
+        }
+    },
+    "m_bIs2dTask": true,
+    "m_meritSettings": {
+        "m_iFrameRate": 60,
+        "m_bIsDevelopmentFile": false,
+        "m_orientation": 1,
+        "m_iExpectedFrameBuffer": 2
+    },
+    "references": {
+        "version": 2,
+        "RefIds": [
+            {
+                "rid": -2,
+                "type": {
+                    "class": "",
+                    "ns": "",
+                    "asm": ""
+                },
+                "data": {}
+            },
+            {
+                "rid": 1000,
+                "type": {
+                    "class": "CriticalStimRes",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_sName": "Congruent left",
+                    "m_bIsFromWeb": false,
+                    "m_Sprite": {
+                        "instanceID": 0
+                    },
+                    "m_imageWidth": 0,
+                    "m_imageHeight": 0,
+                    "m_fHeight": 0,
+                    "m_fWidth": 0,
+                    "m_bUseModifiedSprite": true,
+                    "m_textContent": {
+                        "m_richText": "< < < < <",
+                        "m_defaultFontSize": 32,
+                        "m_fontSizeImageHeightRatio": -1,
+                        "m_horizontalAlignment": 2,
+                        "m_verticalAlignment": 512,
+                        "m_enableAutoScale": false,
+                        "m_fontColorHex": "#000000",
+                        "m_fontIndex": 0
+                    },
+                    "m_spriteModified": {
+                        "instanceID": 0
+                    },
+                    "m_sImageURL": "",
+                    "m_sResponce": "left",
+                    "m_criticalStimVar": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 2
+                        },
+                        "m_fOnset": 0,
+                        "m_durationStyle": 1,
+                        "m_fDuration": 600,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sResponseKeyOverride": "",
+                        "m_sConnectedResourceName": ""
+                    },
+                    "m_type": 2
+                }
+            },
+            {
+                "rid": 1001,
+                "type": {
+                    "class": "CriticalStimRes",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_sName": "Congruent right",
+                    "m_bIsFromWeb": false,
+                    "m_Sprite": {
+                        "instanceID": 0
+                    },
+                    "m_imageWidth": 0,
+                    "m_imageHeight": 0,
+                    "m_fHeight": 0,
+                    "m_fWidth": 0,
+                    "m_bUseModifiedSprite": true,
+                    "m_textContent": {
+                        "m_richText": "> > > > >",
+                        "m_defaultFontSize": 32,
+                        "m_fontSizeImageHeightRatio": -1,
+                        "m_horizontalAlignment": 2,
+                        "m_verticalAlignment": 512,
+                        "m_enableAutoScale": false,
+                        "m_fontColorHex": "#000000",
+                        "m_fontIndex": 0
+                    },
+                    "m_spriteModified": {
+                        "instanceID": 0
+                    },
+                    "m_sImageURL": "",
+                    "m_sResponce": "right",
+                    "m_criticalStimVar": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 2
+                        },
+                        "m_fOnset": 0,
+                        "m_durationStyle": 1,
+                        "m_fDuration": 600,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sResponseKeyOverride": "",
+                        "m_sConnectedResourceName": ""
+                    },
+                    "m_type": 2
+                }
+            },
+            {
+                "rid": 1002,
+                "type": {
+                    "class": "CriticalStimRes",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_sName": "Incongruent left",
+                    "m_bIsFromWeb": false,
+                    "m_Sprite": {
+                        "instanceID": 0
+                    },
+                    "m_imageWidth": 0,
+                    "m_imageHeight": 0,
+                    "m_fHeight": 0,
+                    "m_fWidth": 0,
+                    "m_bUseModifiedSprite": true,
+                    "m_textContent": {
+                        "m_richText": "> > < > >",
+                        "m_defaultFontSize": 32,
+                        "m_fontSizeImageHeightRatio": -1,
+                        "m_horizontalAlignment": 2,
+                        "m_verticalAlignment": 512,
+                        "m_enableAutoScale": false,
+                        "m_fontColorHex": "#000000",
+                        "m_fontIndex": 0
+                    },
+                    "m_spriteModified": {
+                        "instanceID": 0
+                    },
+                    "m_sImageURL": "",
+                    "m_sResponce": "left",
+                    "m_criticalStimVar": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 2
+                        },
+                        "m_fOnset": 0,
+                        "m_durationStyle": 1,
+                        "m_fDuration": 600,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sResponseKeyOverride": "",
+                        "m_sConnectedResourceName": ""
+                    },
+                    "m_type": 2
+                }
+            },
+            {
+                "rid": 1003,
+                "type": {
+                    "class": "CriticalStimRes",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_sName": "Incongruent right",
+                    "m_bIsFromWeb": false,
+                    "m_Sprite": {
+                        "instanceID": 0
+                    },
+                    "m_imageWidth": 0,
+                    "m_imageHeight": 0,
+                    "m_fHeight": 0,
+                    "m_fWidth": 0,
+                    "m_bUseModifiedSprite": true,
+                    "m_textContent": {
+                        "m_richText": "< < > < <",
+                        "m_defaultFontSize": 32,
+                        "m_fontSizeImageHeightRatio": -1,
+                        "m_horizontalAlignment": 2,
+                        "m_verticalAlignment": 512,
+                        "m_enableAutoScale": false,
+                        "m_fontColorHex": "#000000",
+                        "m_fontIndex": 0
+                    },
+                    "m_spriteModified": {
+                        "instanceID": 0
+                    },
+                    "m_sImageURL": "",
+                    "m_sResponce": "right",
+                    "m_criticalStimVar": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 2
+                        },
+                        "m_fOnset": 0,
+                        "m_durationStyle": 1,
+                        "m_fDuration": 600,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sResponseKeyOverride": "",
+                        "m_sConnectedResourceName": ""
+                    },
+                    "m_type": 2
+                }
+            },
+            {
+                "rid": 1004,
+                "type": {
+                    "class": "FixationRes",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_sName": "Plus",
+                    "m_bIsFromWeb": false,
+                    "m_Sprite": {
+                        "instanceID": 0
+                    },
+                    "m_imageWidth": 0,
+                    "m_imageHeight": 0,
+                    "m_fHeight": 0,
+                    "m_fWidth": 0,
+                    "m_bUseModifiedSprite": true,
+                    "m_textContent": {
+                        "m_richText": "+",
+                        "m_defaultFontSize": 32,
+                        "m_fontSizeImageHeightRatio": -1,
+                        "m_horizontalAlignment": 2,
+                        "m_verticalAlignment": 512,
+                        "m_enableAutoScale": false,
+                        "m_fontColorHex": "#000000",
+                        "m_fontIndex": 0
+                    },
+                    "m_spriteModified": {
+                        "instanceID": 0
+                    },
+                    "m_sImageURL": "",
+                    "m_fixationVar": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 1
+                        },
+                        "m_fOnset": -1,
+                        "m_durationStyle": 1,
+                        "m_fDuration": 600,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sConnectedResourceName": ""
+                    },
+                    "m_type": 1
+                }
+            },
+            {
+                "rid": 1005,
+                "type": {
+                    "class": "InstructionsRes",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_sName": "Welcome",
+                    "m_bIsFromWeb": false,
+                    "m_Sprite": {
+                        "instanceID": 0
+                    },
+                    "m_imageWidth": 0,
+                    "m_imageHeight": 0,
+                    "m_fHeight": 0,
+                    "m_fWidth": 0,
+                    "m_bUseModifiedSprite": true,
+                    "m_textContent": {
+                        "m_richText": "Welcome. You will see five arrows in a row. Tap the button on the side the MIDDLE arrow points to, and ignore the others. Answer as fast as you can without making mistakes. First, a short practice. Tap either button to start.",
+                        "m_defaultFontSize": 32,
+                        "m_fontSizeImageHeightRatio": -1,
+                        "m_horizontalAlignment": 2,
+                        "m_verticalAlignment": 512,
+                        "m_enableAutoScale": false,
+                        "m_fontColorHex": "#000000",
+                        "m_fontIndex": 0
+                    },
+                    "m_spriteModified": {
+                        "instanceID": 0
+                    },
+                    "m_sImageURL": "",
+                    "m_type": 0
+                }
+            },
+            {
+                "rid": 1006,
+                "type": {
+                    "class": "InstructionsRes",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_sName": "Ready",
+                    "m_bIsFromWeb": false,
+                    "m_Sprite": {
+                        "instanceID": 0
+                    },
+                    "m_imageWidth": 0,
+                    "m_imageHeight": 0,
+                    "m_fHeight": 0,
+                    "m_fWidth": 0,
+                    "m_bUseModifiedSprite": true,
+                    "m_textContent": {
+                        "m_richText": "Practice done. The real task works the same way: tap the side the middle arrow points to. Tap either button to begin.",
+                        "m_defaultFontSize": 32,
+                        "m_fontSizeImageHeightRatio": -1,
+                        "m_horizontalAlignment": 2,
+                        "m_verticalAlignment": 512,
+                        "m_enableAutoScale": false,
+                        "m_fontColorHex": "#000000",
+                        "m_fontIndex": 0
+                    },
+                    "m_spriteModified": {
+                        "instanceID": 0
+                    },
+                    "m_sImageURL": "",
+                    "m_type": 0
+                }
+            },
+            {
+                "rid": 1007,
+                "type": {
+                    "class": "InstructionsRes",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_sName": "End",
+                    "m_bIsFromWeb": false,
+                    "m_Sprite": {
+                        "instanceID": 0
+                    },
+                    "m_imageWidth": 0,
+                    "m_imageHeight": 0,
+                    "m_fHeight": 0,
+                    "m_fWidth": 0,
+                    "m_bUseModifiedSprite": true,
+                    "m_textContent": {
+                        "m_richText": "All done. Thank you!",
+                        "m_defaultFontSize": 32,
+                        "m_fontSizeImageHeightRatio": -1,
+                        "m_horizontalAlignment": 2,
+                        "m_verticalAlignment": 512,
+                        "m_enableAutoScale": false,
+                        "m_fontColorHex": "#000000",
+                        "m_fontIndex": 0
+                    },
+                    "m_spriteModified": {
+                        "instanceID": 0
+                    },
+                    "m_sImageURL": "",
+                    "m_type": 0
+                }
+            },
+            {
+                "rid": 1008,
+                "type": {
+                    "class": "BasicRtTemplate",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "trialName": "Plus + Congruent left",
+                    "m_fixationVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Plus + Congruent left",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 1
+                        },
+                        "m_fOnset": 0,
+                        "m_durationStyle": 1,
+                        "m_fDuration": 500,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sConnectedResourceName": "Plus"
+                    },
+                    "m_moveToNextNode": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Plus + Congruent left",
+                        "m_fOnset": 0,
+                        "m_fDuration": 0
+                    },
+                    "m_criticalStimVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1500
+                        ],
+                        "m_sTrialName": "Plus + Congruent left",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 2
+                        },
+                        "m_fOnset": 500,
+                        "m_durationStyle": 0,
+                        "m_fDuration": 2000,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sResponseKeyOverride": "",
+                        "m_sConnectedResourceName": "Congruent left"
+                    },
+                    "m_endTrialNode": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Plus + Congruent left",
+                        "m_fOnset": 2500,
+                        "m_fDuration": 0
+                    },
+                    "m_trialTemplate": 2
+                }
+            },
+            {
+                "rid": 1009,
+                "type": {
+                    "class": "BasicRtTemplate",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "trialName": "Plus + Congruent right",
+                    "m_fixationVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Plus + Congruent right",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 1
+                        },
+                        "m_fOnset": 0,
+                        "m_durationStyle": 1,
+                        "m_fDuration": 500,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sConnectedResourceName": "Plus"
+                    },
+                    "m_moveToNextNode": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Plus + Congruent right",
+                        "m_fOnset": 0,
+                        "m_fDuration": 0
+                    },
+                    "m_criticalStimVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1500
+                        ],
+                        "m_sTrialName": "Plus + Congruent right",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 2
+                        },
+                        "m_fOnset": 500,
+                        "m_durationStyle": 0,
+                        "m_fDuration": 2000,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sResponseKeyOverride": "",
+                        "m_sConnectedResourceName": "Congruent right"
+                    },
+                    "m_endTrialNode": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Plus + Congruent right",
+                        "m_fOnset": 2500,
+                        "m_fDuration": 0
+                    },
+                    "m_trialTemplate": 2
+                }
+            },
+            {
+                "rid": 1010,
+                "type": {
+                    "class": "BasicRtTemplate",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "trialName": "Plus + Incongruent left",
+                    "m_fixationVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Plus + Incongruent left",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 1
+                        },
+                        "m_fOnset": 0,
+                        "m_durationStyle": 1,
+                        "m_fDuration": 500,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sConnectedResourceName": "Plus"
+                    },
+                    "m_moveToNextNode": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Plus + Incongruent left",
+                        "m_fOnset": 0,
+                        "m_fDuration": 0
+                    },
+                    "m_criticalStimVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1500
+                        ],
+                        "m_sTrialName": "Plus + Incongruent left",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 2
+                        },
+                        "m_fOnset": 500,
+                        "m_durationStyle": 0,
+                        "m_fDuration": 2000,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sResponseKeyOverride": "",
+                        "m_sConnectedResourceName": "Incongruent left"
+                    },
+                    "m_endTrialNode": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Plus + Incongruent left",
+                        "m_fOnset": 2500,
+                        "m_fDuration": 0
+                    },
+                    "m_trialTemplate": 2
+                }
+            },
+            {
+                "rid": 1011,
+                "type": {
+                    "class": "BasicRtTemplate",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "trialName": "Plus + Incongruent right",
+                    "m_fixationVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Plus + Incongruent right",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 1
+                        },
+                        "m_fOnset": 0,
+                        "m_durationStyle": 1,
+                        "m_fDuration": 500,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sConnectedResourceName": "Plus"
+                    },
+                    "m_moveToNextNode": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Plus + Incongruent right",
+                        "m_fOnset": 0,
+                        "m_fDuration": 0
+                    },
+                    "m_criticalStimVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1500
+                        ],
+                        "m_sTrialName": "Plus + Incongruent right",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 2
+                        },
+                        "m_fOnset": 500,
+                        "m_durationStyle": 0,
+                        "m_fDuration": 2000,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sResponseKeyOverride": "",
+                        "m_sConnectedResourceName": "Incongruent right"
+                    },
+                    "m_endTrialNode": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Plus + Incongruent right",
+                        "m_fOnset": 2500,
+                        "m_fDuration": 0
+                    },
+                    "m_trialTemplate": 2
+                }
+            },
+            {
+                "rid": 1012,
+                "type": {
+                    "class": "BasicRtTemplate",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "trialName": "ResourceMappingRoot_BasicRtTemplate",
+                    "m_fixationVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "ResourceMappingRoot_BasicRtTemplate",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                "Plus"
+                            ],
+                            "m_resourceSetType": 1
+                        },
+                        "m_fOnset": 0,
+                        "m_durationStyle": 1,
+                        "m_fDuration": 500,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sConnectedResourceName": "Plus"
+                    },
+                    "m_moveToNextNode": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "ResourceMappingRoot_BasicRtTemplate",
+                        "m_fOnset": 0,
+                        "m_fDuration": 0
+                    },
+                    "m_criticalStimVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1500
+                        ],
+                        "m_sTrialName": "ResourceMappingRoot_BasicRtTemplate",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                "Congruent left",
+                                "Congruent right",
+                                "Incongruent left",
+                                "Incongruent right"
+                            ],
+                            "m_resourceSetType": 2
+                        },
+                        "m_fOnset": 500,
+                        "m_durationStyle": 0,
+                        "m_fDuration": 2000,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sResponseKeyOverride": "",
+                        "m_sConnectedResourceName": "Incongruent right"
+                    },
+                    "m_endTrialNode": {
+                        "OnsetBounds": [
+                            0,
+                            3500
+                        ],
+                        "m_sTrialName": "ResourceMappingRoot_BasicRtTemplate",
+                        "m_fOnset": 2500,
+                        "m_fDuration": 0
+                    },
+                    "m_trialTemplate": 2
+                }
+            },
+            {
+                "rid": 1013,
+                "type": {
+                    "class": "TrialTemplateRoot",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_basicRtTemplate": {
+                        "rid": 1012
+                    },
+                    "m_instructionsTemplate": {
+                        "rid": -2
+                    },
+                    "m_basicCompundTemplate": {
+                        "rid": -2
+                    },
+                    "m_cuedRtTemplate": {
+                        "rid": -2
+                    },
+                    "m_maskedRtTemplate": {
+                        "rid": -2
+                    },
+                    "m_complexRT": {
+                        "rid": -2
+                    },
+                    "m_cuedDualMask": {
+                        "rid": -2
+                    },
+                    "m_continousTemplate": {
+                        "rid": -2
+                    },
+                    "m_trialTemplate": 2,
+                    "m_sName": "ResourceMappingRoot_BasicRtTemplate"
+                }
+            },
+            {
+                "rid": 1014,
+                "type": {
+                    "class": "InstructionsTemplate",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "trialName": "Welcome",
+                    "m_instructionsVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Welcome",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 0
+                        },
+                        "m_fOnset": 0,
+                        "m_durationStyle": 0,
+                        "m_fDuration": 600000,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sConnectedResourceName": "Welcome"
+                    },
+                    "m_trialNodeEndTrial": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Welcome",
+                        "m_fOnset": 600000,
+                        "m_fDuration": 0
+                    },
+                    "m_trialTemplate": 8
+                }
+            },
+            {
+                "rid": 1015,
+                "type": {
+                    "class": "InstructionsTemplate",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "trialName": "Ready",
+                    "m_instructionsVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Ready",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 0
+                        },
+                        "m_fOnset": 0,
+                        "m_durationStyle": 0,
+                        "m_fDuration": 600000,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sConnectedResourceName": "Ready"
+                    },
+                    "m_trialNodeEndTrial": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "Ready",
+                        "m_fOnset": 600000,
+                        "m_fDuration": 0
+                    },
+                    "m_trialTemplate": 8
+                }
+            },
+            {
+                "rid": 1016,
+                "type": {
+                    "class": "InstructionsTemplate",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "trialName": "End",
+                    "m_instructionsVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "End",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                ""
+                            ],
+                            "m_resourceSetType": 0
+                        },
+                        "m_fOnset": 0,
+                        "m_durationStyle": 0,
+                        "m_fDuration": 600000,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sConnectedResourceName": "End"
+                    },
+                    "m_trialNodeEndTrial": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "End",
+                        "m_fOnset": 600000,
+                        "m_fDuration": 0
+                    },
+                    "m_trialTemplate": 8
+                }
+            },
+            {
+                "rid": 1017,
+                "type": {
+                    "class": "InstructionsTemplate",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "trialName": "ResourceMappingRoot_InstructionsTemplate",
+                    "m_instructionsVariables": {
+                        "OnsetBounds": [
+                            0,
+                            1
+                        ],
+                        "m_sTrialName": "ResourceMappingRoot_InstructionsTemplate",
+                        "m_storedSelectedResources": {
+                            "m_listSelectedResourceNames": [
+                                "Welcome",
+                                "Ready",
+                                "End"
+                            ],
+                            "m_resourceSetType": 0
+                        },
+                        "m_fOnset": 0,
+                        "m_durationStyle": 0,
+                        "m_fDuration": 600000,
+                        "m_fOpacity": 1,
+                        "m_iLayer": 1,
+                        "m_sConnectedResourceName": "End"
+                    },
+                    "m_trialNodeEndTrial": {
+                        "OnsetBounds": [
+                            0,
+                            601000
+                        ],
+                        "m_sTrialName": "ResourceMappingRoot_InstructionsTemplate",
+                        "m_fOnset": 600000,
+                        "m_fDuration": 0
+                    },
+                    "m_trialTemplate": 8
+                }
+            },
+            {
+                "rid": 1018,
+                "type": {
+                    "class": "TrialTemplateRoot",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_basicRtTemplate": {
+                        "rid": -2
+                    },
+                    "m_instructionsTemplate": {
+                        "rid": 1017
+                    },
+                    "m_basicCompundTemplate": {
+                        "rid": -2
+                    },
+                    "m_cuedRtTemplate": {
+                        "rid": -2
+                    },
+                    "m_maskedRtTemplate": {
+                        "rid": -2
+                    },
+                    "m_complexRT": {
+                        "rid": -2
+                    },
+                    "m_cuedDualMask": {
+                        "rid": -2
+                    },
+                    "m_continousTemplate": {
+                        "rid": -2
+                    },
+                    "m_trialTemplate": 8,
+                    "m_sName": "ResourceMappingRoot_InstructionsTemplate"
+                }
+            },
+            {
+                "rid": 1019,
+                "type": {
+                    "class": "StartNode",
+                    "ns": "MERIT.SharedCore.TaskComponents",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_gridObjectData": {
+                        "rid": 1028
+                    },
+                    "m_sName": "StartNode",
+                    "m_blockNodeConnected": {
+                        "rid": 1021
+                    }
+                }
+            },
+            {
+                "rid": 1020,
+                "type": {
+                    "class": "EndNode",
+                    "ns": "MERIT.SharedCore.TaskComponents",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_gridObjectData": {
+                        "rid": 1029
+                    },
+                    "m_sName": "EndNode"
+                }
+            },
+            {
+                "rid": 1021,
+                "type": {
+                    "class": "Task2dBlockNode",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_gridObjectData": {
+                        "rid": 1030
+                    },
+                    "m_sName": "Welcome",
+                    "m_bIsConnectedToLSL": false,
+                    "m_sLSLConnectionID": "",
+                    "m_blockNodeConnected": {
+                        "rid": 1022
+                    },
+                    "m_sequencerSource": 0,
+                    "m_trialTemplateType": 8,
+                    "m_iterationsType": 2,
+                    "m_listTrialConfigHolders": [
+                        {
+                            "m_trial2DTemplate": {
+                                "rid": 1014
+                            },
+                            "m_iCount": 1,
+                            "m_sSetName": "Messages"
+                        }
+                    ],
+                    "m_iMaxRepeat": 2,
+                    "m_iIterations": 10,
+                    "m_fCorrectnessPercent": 0.5,
+                    "m_listTrialIndexList": [
+                        {
+                            "m_sName": "IterationCount_0",
+                            "m_listTrialIndexList": [
+                                0
+                            ]
+                        }
+                    ],
+                    "m_sEndEvent": "",
+                    "m_listConnectedBlockName": [],
+                    "m_listCSVTrialTemplateInfo": [],
+                    "m_sBlockTypeName": "InstructionsTemplate",
+                    "m_bCSVOverride": false,
+                    "m_trialTemplateSet": []
+                }
+            },
+            {
+                "rid": 1022,
+                "type": {
+                    "class": "RepeatStartNode",
+                    "ns": "MERIT.SharedCore.TaskComponents",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_gridObjectData": {
+                        "rid": 1031
+                    },
+                    "m_sName": "Repeat Section Start",
+                    "m_nodePair": 0,
+                    "m_blockNodeConnected": {
+                        "rid": 1024
+                    }
+                }
+            },
+            {
+                "rid": 1023,
+                "type": {
+                    "class": "RepeatEndNode",
+                    "ns": "MERIT.SharedCore.TaskComponents",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_gridObjectData": {
+                        "rid": 1032
+                    },
+                    "m_sName": "Repeat Section End",
+                    "m_blockNodeConnected": {
+                        "rid": 1025
+                    },
+                    "m_nodePair": 0,
+                    "m_repeatMode": 1,
+                    "m_nodeLogic": {
+                        "rid": 1033
+                    },
+                    "m_iRepeatCount": 3
+                }
+            },
+            {
+                "rid": 1024,
+                "type": {
+                    "class": "Task2dBlockNode",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_gridObjectData": {
+                        "rid": 1034
+                    },
+                    "m_sName": "Practice",
+                    "m_bIsConnectedToLSL": false,
+                    "m_sLSLConnectionID": "",
+                    "m_blockNodeConnected": {
+                        "rid": 1023
+                    },
+                    "m_sequencerSource": 0,
+                    "m_trialTemplateType": 2,
+                    "m_iterationsType": 1,
+                    "m_listTrialConfigHolders": [
+                        {
+                            "m_trial2DTemplate": {
+                                "rid": 1008
+                            },
+                            "m_iCount": 2,
+                            "m_sSetName": "Flanker"
+                        },
+                        {
+                            "m_trial2DTemplate": {
+                                "rid": 1009
+                            },
+                            "m_iCount": 2,
+                            "m_sSetName": "Flanker"
+                        },
+                        {
+                            "m_trial2DTemplate": {
+                                "rid": 1010
+                            },
+                            "m_iCount": 2,
+                            "m_sSetName": "Flanker"
+                        },
+                        {
+                            "m_trial2DTemplate": {
+                                "rid": 1011
+                            },
+                            "m_iCount": 2,
+                            "m_sSetName": "Flanker"
+                        }
+                    ],
+                    "m_iMaxRepeat": 2,
+                    "m_iIterations": 10,
+                    "m_fCorrectnessPercent": 0.5,
+                    "m_listTrialIndexList": [
+                        {
+                            "m_sName": "IterationCount_0",
+                            "m_listTrialIndexList": [
+                                1,
+                                2,
+                                2,
+                                1,
+                                3,
+                                0,
+                                0,
+                                3
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_1",
+                            "m_listTrialIndexList": [
+                                3,
+                                1,
+                                3,
+                                0,
+                                2,
+                                1,
+                                2,
+                                0
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_2",
+                            "m_listTrialIndexList": [
+                                0,
+                                2,
+                                1,
+                                2,
+                                1,
+                                0,
+                                3,
+                                3
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_3",
+                            "m_listTrialIndexList": [
+                                1,
+                                0,
+                                1,
+                                2,
+                                2,
+                                0,
+                                3,
+                                3
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_4",
+                            "m_listTrialIndexList": [
+                                2,
+                                1,
+                                0,
+                                3,
+                                1,
+                                0,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_5",
+                            "m_listTrialIndexList": [
+                                2,
+                                2,
+                                0,
+                                3,
+                                1,
+                                0,
+                                1,
+                                3
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_6",
+                            "m_listTrialIndexList": [
+                                2,
+                                1,
+                                1,
+                                3,
+                                3,
+                                0,
+                                2,
+                                0
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_7",
+                            "m_listTrialIndexList": [
+                                0,
+                                1,
+                                0,
+                                1,
+                                2,
+                                2,
+                                3,
+                                3
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_8",
+                            "m_listTrialIndexList": [
+                                2,
+                                3,
+                                2,
+                                3,
+                                0,
+                                0,
+                                1,
+                                1
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_9",
+                            "m_listTrialIndexList": [
+                                3,
+                                1,
+                                0,
+                                3,
+                                1,
+                                2,
+                                0,
+                                2
+                            ]
+                        }
+                    ],
+                    "m_sEndEvent": "",
+                    "m_listConnectedBlockName": [],
+                    "m_listCSVTrialTemplateInfo": [],
+                    "m_sBlockTypeName": "BasicRtTemplate",
+                    "m_bCSVOverride": false,
+                    "m_trialTemplateSet": []
+                }
+            },
+            {
+                "rid": 1025,
+                "type": {
+                    "class": "Task2dBlockNode",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_gridObjectData": {
+                        "rid": 1035
+                    },
+                    "m_sName": "Ready",
+                    "m_bIsConnectedToLSL": false,
+                    "m_sLSLConnectionID": "",
+                    "m_blockNodeConnected": {
+                        "rid": 1026
+                    },
+                    "m_sequencerSource": 0,
+                    "m_trialTemplateType": 8,
+                    "m_iterationsType": 2,
+                    "m_listTrialConfigHolders": [
+                        {
+                            "m_trial2DTemplate": {
+                                "rid": 1015
+                            },
+                            "m_iCount": 1,
+                            "m_sSetName": "Messages"
+                        }
+                    ],
+                    "m_iMaxRepeat": 2,
+                    "m_iIterations": 10,
+                    "m_fCorrectnessPercent": 0.5,
+                    "m_listTrialIndexList": [
+                        {
+                            "m_sName": "IterationCount_0",
+                            "m_listTrialIndexList": [
+                                0
+                            ]
+                        }
+                    ],
+                    "m_sEndEvent": "",
+                    "m_listConnectedBlockName": [],
+                    "m_listCSVTrialTemplateInfo": [],
+                    "m_sBlockTypeName": "InstructionsTemplate",
+                    "m_bCSVOverride": false,
+                    "m_trialTemplateSet": []
+                }
+            },
+            {
+                "rid": 1026,
+                "type": {
+                    "class": "Task2dBlockNode",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_gridObjectData": {
+                        "rid": 1036
+                    },
+                    "m_sName": "Main",
+                    "m_bIsConnectedToLSL": false,
+                    "m_sLSLConnectionID": "",
+                    "m_blockNodeConnected": {
+                        "rid": 1027
+                    },
+                    "m_sequencerSource": 0,
+                    "m_trialTemplateType": 2,
+                    "m_iterationsType": 1,
+                    "m_listTrialConfigHolders": [
+                        {
+                            "m_trial2DTemplate": {
+                                "rid": 1008
+                            },
+                            "m_iCount": 12,
+                            "m_sSetName": "Flanker"
+                        },
+                        {
+                            "m_trial2DTemplate": {
+                                "rid": 1009
+                            },
+                            "m_iCount": 12,
+                            "m_sSetName": "Flanker"
+                        },
+                        {
+                            "m_trial2DTemplate": {
+                                "rid": 1010
+                            },
+                            "m_iCount": 12,
+                            "m_sSetName": "Flanker"
+                        },
+                        {
+                            "m_trial2DTemplate": {
+                                "rid": 1011
+                            },
+                            "m_iCount": 12,
+                            "m_sSetName": "Flanker"
+                        }
+                    ],
+                    "m_iMaxRepeat": 3,
+                    "m_iIterations": 10,
+                    "m_fCorrectnessPercent": 0.5,
+                    "m_listTrialIndexList": [
+                        {
+                            "m_sName": "IterationCount_0",
+                            "m_listTrialIndexList": [
+                                1,
+                                2,
+                                2,
+                                1,
+                                2,
+                                1,
+                                1,
+                                2,
+                                0,
+                                3,
+                                3,
+                                2,
+                                1,
+                                0,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                2,
+                                0,
+                                1,
+                                0,
+                                1,
+                                1,
+                                1,
+                                0,
+                                2,
+                                1,
+                                3,
+                                1,
+                                1,
+                                0,
+                                0,
+                                3,
+                                3,
+                                0,
+                                0,
+                                0,
+                                3,
+                                0,
+                                2,
+                                0,
+                                3,
+                                2,
+                                3,
+                                3,
+                                3
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_1",
+                            "m_listTrialIndexList": [
+                                3,
+                                3,
+                                3,
+                                1,
+                                3,
+                                3,
+                                0,
+                                2,
+                                1,
+                                3,
+                                3,
+                                0,
+                                3,
+                                3,
+                                3,
+                                1,
+                                1,
+                                3,
+                                1,
+                                1,
+                                2,
+                                1,
+                                0,
+                                3,
+                                2,
+                                2,
+                                0,
+                                2,
+                                2,
+                                0,
+                                0,
+                                1,
+                                0,
+                                1,
+                                0,
+                                2,
+                                1,
+                                1,
+                                0,
+                                0,
+                                0,
+                                2,
+                                0,
+                                2,
+                                2,
+                                1,
+                                2,
+                                2
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_2",
+                            "m_listTrialIndexList": [
+                                0,
+                                3,
+                                1,
+                                1,
+                                3,
+                                3,
+                                0,
+                                2,
+                                3,
+                                0,
+                                2,
+                                1,
+                                3,
+                                1,
+                                0,
+                                3,
+                                0,
+                                0,
+                                2,
+                                2,
+                                2,
+                                0,
+                                1,
+                                3,
+                                2,
+                                2,
+                                1,
+                                0,
+                                2,
+                                3,
+                                3,
+                                1,
+                                2,
+                                3,
+                                1,
+                                3,
+                                2,
+                                2,
+                                3,
+                                2,
+                                0,
+                                0,
+                                1,
+                                1,
+                                1,
+                                0,
+                                1,
+                                0
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_3",
+                            "m_listTrialIndexList": [
+                                0,
+                                0,
+                                2,
+                                3,
+                                3,
+                                1,
+                                0,
+                                3,
+                                0,
+                                3,
+                                0,
+                                2,
+                                1,
+                                3,
+                                1,
+                                0,
+                                3,
+                                3,
+                                2,
+                                1,
+                                2,
+                                2,
+                                0,
+                                0,
+                                2,
+                                1,
+                                1,
+                                3,
+                                3,
+                                2,
+                                2,
+                                2,
+                                0,
+                                2,
+                                1,
+                                0,
+                                1,
+                                0,
+                                3,
+                                3,
+                                2,
+                                1,
+                                1,
+                                2,
+                                0,
+                                1,
+                                1,
+                                3
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_4",
+                            "m_listTrialIndexList": [
+                                1,
+                                1,
+                                2,
+                                1,
+                                3,
+                                3,
+                                0,
+                                2,
+                                1,
+                                2,
+                                3,
+                                2,
+                                1,
+                                3,
+                                3,
+                                0,
+                                0,
+                                2,
+                                1,
+                                0,
+                                3,
+                                3,
+                                3,
+                                2,
+                                3,
+                                1,
+                                1,
+                                0,
+                                0,
+                                1,
+                                0,
+                                1,
+                                2,
+                                0,
+                                1,
+                                2,
+                                1,
+                                0,
+                                2,
+                                0,
+                                0,
+                                0,
+                                2,
+                                3,
+                                2,
+                                3,
+                                2,
+                                3
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_5",
+                            "m_listTrialIndexList": [
+                                0,
+                                2,
+                                2,
+                                1,
+                                1,
+                                0,
+                                2,
+                                2,
+                                0,
+                                2,
+                                2,
+                                2,
+                                0,
+                                2,
+                                3,
+                                3,
+                                0,
+                                0,
+                                2,
+                                1,
+                                0,
+                                2,
+                                2,
+                                1,
+                                2,
+                                3,
+                                1,
+                                0,
+                                0,
+                                1,
+                                0,
+                                0,
+                                3,
+                                3,
+                                0,
+                                3,
+                                1,
+                                3,
+                                3,
+                                3,
+                                1,
+                                3,
+                                1,
+                                1,
+                                1,
+                                3,
+                                3,
+                                1
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_6",
+                            "m_listTrialIndexList": [
+                                1,
+                                0,
+                                0,
+                                1,
+                                1,
+                                3,
+                                2,
+                                2,
+                                3,
+                                0,
+                                3,
+                                1,
+                                3,
+                                3,
+                                1,
+                                0,
+                                1,
+                                0,
+                                2,
+                                1,
+                                3,
+                                3,
+                                0,
+                                0,
+                                3,
+                                0,
+                                0,
+                                3,
+                                2,
+                                1,
+                                0,
+                                0,
+                                2,
+                                0,
+                                2,
+                                1,
+                                2,
+                                1,
+                                3,
+                                1,
+                                2,
+                                1,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                2
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_7",
+                            "m_listTrialIndexList": [
+                                2,
+                                2,
+                                1,
+                                2,
+                                0,
+                                1,
+                                1,
+                                2,
+                                3,
+                                3,
+                                3,
+                                2,
+                                2,
+                                2,
+                                1,
+                                2,
+                                0,
+                                2,
+                                0,
+                                1,
+                                2,
+                                0,
+                                1,
+                                3,
+                                2,
+                                1,
+                                0,
+                                3,
+                                3,
+                                3,
+                                1,
+                                1,
+                                1,
+                                2,
+                                3,
+                                0,
+                                1,
+                                0,
+                                3,
+                                0,
+                                3,
+                                3,
+                                1,
+                                0,
+                                0,
+                                3,
+                                0,
+                                0
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_8",
+                            "m_listTrialIndexList": [
+                                3,
+                                0,
+                                0,
+                                1,
+                                0,
+                                2,
+                                2,
+                                2,
+                                0,
+                                1,
+                                3,
+                                0,
+                                1,
+                                3,
+                                2,
+                                0,
+                                2,
+                                0,
+                                2,
+                                3,
+                                1,
+                                0,
+                                2,
+                                1,
+                                3,
+                                0,
+                                0,
+                                2,
+                                1,
+                                2,
+                                0,
+                                0,
+                                3,
+                                2,
+                                2,
+                                1,
+                                3,
+                                1,
+                                2,
+                                1,
+                                3,
+                                3,
+                                3,
+                                1,
+                                3,
+                                3,
+                                1,
+                                1
+                            ]
+                        },
+                        {
+                            "m_sName": "IterationCount_9",
+                            "m_listTrialIndexList": [
+                                3,
+                                0,
+                                3,
+                                1,
+                                3,
+                                0,
+                                3,
+                                0,
+                                2,
+                                1,
+                                3,
+                                0,
+                                2,
+                                2,
+                                3,
+                                0,
+                                2,
+                                2,
+                                1,
+                                2,
+                                1,
+                                0,
+                                3,
+                                0,
+                                1,
+                                3,
+                                3,
+                                1,
+                                2,
+                                2,
+                                3,
+                                3,
+                                2,
+                                3,
+                                2,
+                                0,
+                                1,
+                                1,
+                                0,
+                                1,
+                                1,
+                                2,
+                                1,
+                                2,
+                                0,
+                                1,
+                                0,
+                                0
+                            ]
+                        }
+                    ],
+                    "m_sEndEvent": "",
+                    "m_listConnectedBlockName": [],
+                    "m_listCSVTrialTemplateInfo": [],
+                    "m_sBlockTypeName": "BasicRtTemplate",
+                    "m_bCSVOverride": false,
+                    "m_trialTemplateSet": []
+                }
+            },
+            {
+                "rid": 1027,
+                "type": {
+                    "class": "Task2dBlockNode",
+                    "ns": "MERIT.SharedCore.TaskComponents.Task2D",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_gridObjectData": {
+                        "rid": 1037
+                    },
+                    "m_sName": "End",
+                    "m_bIsConnectedToLSL": false,
+                    "m_sLSLConnectionID": "",
+                    "m_blockNodeConnected": {
+                        "rid": 1020
+                    },
+                    "m_sequencerSource": 0,
+                    "m_trialTemplateType": 8,
+                    "m_iterationsType": 2,
+                    "m_listTrialConfigHolders": [
+                        {
+                            "m_trial2DTemplate": {
+                                "rid": 1016
+                            },
+                            "m_iCount": 1,
+                            "m_sSetName": "Messages"
+                        }
+                    ],
+                    "m_iMaxRepeat": 2,
+                    "m_iIterations": 10,
+                    "m_fCorrectnessPercent": 0.5,
+                    "m_listTrialIndexList": [
+                        {
+                            "m_sName": "IterationCount_0",
+                            "m_listTrialIndexList": [
+                                0
+                            ]
+                        }
+                    ],
+                    "m_sEndEvent": "",
+                    "m_listConnectedBlockName": [],
+                    "m_listCSVTrialTemplateInfo": [],
+                    "m_sBlockTypeName": "InstructionsTemplate",
+                    "m_bCSVOverride": false,
+                    "m_trialTemplateSet": []
+                }
+            },
+            {
+                "rid": 1028,
+                "type": {
+                    "class": "GridObjectData",
+                    "ns": "MERIT.SharedCore.BaseUtilities",
+                    "asm": "MERIT.SharedCore.BaseUtilities"
+                },
+                "data": {
+                    "m_listV2CornerLocations": [
+                        {
+                            "x": 0,
+                            "y": 5
+                        },
+                        {
+                            "x": 9,
+                            "y": 5
+                        },
+                        {
+                            "x": 9,
+                            "y": 0
+                        },
+                        {
+                            "x": 0,
+                            "y": 0
+                        }
+                    ]
+                }
+            },
+            {
+                "rid": 1029,
+                "type": {
+                    "class": "GridObjectData",
+                    "ns": "MERIT.SharedCore.BaseUtilities",
+                    "asm": "MERIT.SharedCore.BaseUtilities"
+                },
+                "data": {
+                    "m_listV2CornerLocations": [
+                        {
+                            "x": 15,
+                            "y": -5
+                        },
+                        {
+                            "x": 24,
+                            "y": -5
+                        },
+                        {
+                            "x": 24,
+                            "y": -10
+                        },
+                        {
+                            "x": 15,
+                            "y": -10
+                        }
+                    ]
+                }
+            },
+            {
+                "rid": 1030,
+                "type": {
+                    "class": "GridObjectData",
+                    "ns": "MERIT.SharedCore.BaseUtilities",
+                    "asm": "MERIT.SharedCore.BaseUtilities"
+                },
+                "data": {
+                    "m_listV2CornerLocations": [
+                        {
+                            "x": 5,
+                            "y": 5
+                        },
+                        {
+                            "x": 14,
+                            "y": 5
+                        },
+                        {
+                            "x": 14,
+                            "y": 0
+                        },
+                        {
+                            "x": 5,
+                            "y": 0
+                        }
+                    ]
+                }
+            },
+            {
+                "rid": 1031,
+                "type": {
+                    "class": "GridObjectData",
+                    "ns": "MERIT.SharedCore.BaseUtilities",
+                    "asm": "MERIT.SharedCore.BaseUtilities"
+                },
+                "data": {
+                    "m_listV2CornerLocations": [
+                        {
+                            "x": 12,
+                            "y": 5
+                        },
+                        {
+                            "x": 21,
+                            "y": 5
+                        },
+                        {
+                            "x": 21,
+                            "y": 0
+                        },
+                        {
+                            "x": 12,
+                            "y": 0
+                        }
+                    ]
+                }
+            },
+            {
+                "rid": 1032,
+                "type": {
+                    "class": "GridObjectData",
+                    "ns": "MERIT.SharedCore.BaseUtilities",
+                    "asm": "MERIT.SharedCore.BaseUtilities"
+                },
+                "data": {
+                    "m_listV2CornerLocations": [
+                        {
+                            "x": 7,
+                            "y": 0
+                        },
+                        {
+                            "x": 16,
+                            "y": 0
+                        },
+                        {
+                            "x": 16,
+                            "y": -5
+                        },
+                        {
+                            "x": 7,
+                            "y": -5
+                        }
+                    ]
+                }
+            },
+            {
+                "rid": 1033,
+                "type": {
+                    "class": "NodeConditionalLogic",
+                    "ns": "MERIT.SharedCore.TaskComponents",
+                    "asm": "MERIT.SharedCore.TaskComponents"
+                },
+                "data": {
+                    "m_nodeVariable": 1,
+                    "m_nodeOperator": 1,
+                    "m_fComparisionValue": 75,
+                    "m_sStoredVar": ""
+                }
+            },
+            {
+                "rid": 1034,
+                "type": {
+                    "class": "GridObjectData",
+                    "ns": "MERIT.SharedCore.BaseUtilities",
+                    "asm": "MERIT.SharedCore.BaseUtilities"
+                },
+                "data": {
+                    "m_listV2CornerLocations": [
+                        {
+                            "x": 0,
+                            "y": 0
+                        },
+                        {
+                            "x": 9,
+                            "y": 0
+                        },
+                        {
+                            "x": 9,
+                            "y": -5
+                        },
+                        {
+                            "x": 0,
+                            "y": -5
+                        }
+                    ]
+                }
+            },
+            {
+                "rid": 1035,
+                "type": {
+                    "class": "GridObjectData",
+                    "ns": "MERIT.SharedCore.BaseUtilities",
+                    "asm": "MERIT.SharedCore.BaseUtilities"
+                },
+                "data": {
+                    "m_listV2CornerLocations": [
+                        {
+                            "x": 11,
+                            "y": 0
+                        },
+                        {
+                            "x": 20,
+                            "y": 0
+                        },
+                        {
+                            "x": 20,
+                            "y": -5
+                        },
+                        {
+                            "x": 11,
+                            "y": -5
+                        }
+                    ]
+                }
+            },
+            {
+                "rid": 1036,
+                "type": {
+                    "class": "GridObjectData",
+                    "ns": "MERIT.SharedCore.BaseUtilities",
+                    "asm": "MERIT.SharedCore.BaseUtilities"
+                },
+                "data": {
+                    "m_listV2CornerLocations": [
+                        {
+                            "x": 0,
+                            "y": -5
+                        },
+                        {
+                            "x": 9,
+                            "y": -5
+                        },
+                        {
+                            "x": 9,
+                            "y": -10
+                        },
+                        {
+                            "x": 0,
+                            "y": -10
+                        }
+                    ]
+                }
+            },
+            {
+                "rid": 1037,
+                "type": {
+                    "class": "GridObjectData",
+                    "ns": "MERIT.SharedCore.BaseUtilities",
+                    "asm": "MERIT.SharedCore.BaseUtilities"
+                },
+                "data": {
+                    "m_listV2CornerLocations": [
+                        {
+                            "x": 7,
+                            "y": -5
+                        },
+                        {
+                            "x": 16,
+                            "y": -5
+                        },
+                        {
+                            "x": 16,
+                            "y": -10
+                        },
+                        {
+                            "x": 7,
+                            "y": -10
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,185 @@
+{
+	"id": "flanker",
+	"summary": "The flanker task measures how well someone attends to one thing while ignoring what is next to it. Five arrows appear in a row; the participant answers which way the middle one points. When the flanking arrows point the other way (incongruent), answers are slower and less accurate than when all five agree (congruent), and the size of that difference is the measure.",
+	"design": [
+		{
+			"what": "Trial types",
+			"value": "4: congruent left, congruent right, incongruent left, incongruent right",
+			"why": "Crossing congruence with direction keeps left and right answers equally common, so a bias to one side cannot pass for accuracy."
+		},
+		{
+			"what": "Stimuli",
+			"value": "Text arrows, e.g. < < > < <",
+			"why": "Text needs no image files, so the task runs anywhere the file goes."
+		},
+		{
+			"what": "Fixation",
+			"value": "+ for 500 ms",
+			"why": "Long enough to bring the eyes to the centre, short enough that the wait does not drag."
+		},
+		{
+			"what": "Arrows",
+			"value": "Until a response, up to 2000 ms",
+			"why": "Most answers come well inside 1 s; 2 s leaves room for slow ones without letting a missed trial stall the task."
+		},
+		{
+			"what": "Practice",
+			"value": "8 trials (2 of each type)",
+			"why": "Enough to show every trial type twice; short enough that people who get it are not bored before the real thing."
+		},
+		{
+			"what": "Practice: max repeat in a row",
+			"value": "2",
+			"why": "In 8 trials, a run of three of a kind would leave too few of the others."
+		},
+		{
+			"what": "Practice pass mark",
+			"value": "75% correct",
+			"why": "Most people who understood the task reach it in one pass; below it, the instructions didn't land."
+		},
+		{
+			"what": "Practice passes",
+			"value": "At most 3",
+			"why": "Someone who has not passed after three tries is unlikely to on one more; the task moves on so the session still ends."
+		},
+		{
+			"what": "Main block",
+			"value": "48 trials (12 of each type)",
+			"why": "Twelve per type gives a stable average reaction time per condition in a few minutes."
+		},
+		{
+			"what": "Main block: max repeat in a row",
+			"value": "3",
+			"why": "Stops long runs of one type, which people learn to expect, while leaving the order hard to predict."
+		},
+		{
+			"what": "Messages",
+			"value": "Welcome, Ready, End; each waits for a tap",
+			"why": "The first tap also lets the browser player start sound and full screen."
+		}
+	],
+	"file": "Flanker.txt",
+	"meritJsSha": "4244e8aca13bd7aead115c44fbe4cb14f801fde8",
+	"steps": [
+		{
+			"title": "Start a new task",
+			"text": "Open the builder. The Load a New Task window opens by itself: click New Task From Scratch. (The same window holds this tutorial's finished task as the Basic Flanker Task template; the Curious mark at the top of the rail opens it again.)",
+			"image": "tutorials/flanker/01-new-task.png"
+		},
+		{
+			"title": "Name the task",
+			"text": "At the top, click the task name (Untitled Task), type Flanker and press Enter. The exported file takes this name.",
+			"image": "tutorials/flanker/02-name.png"
+		},
+		{
+			"title": "Make the arrows set",
+			"text": "In the rail on the left, click Resources, then New Resource Set. In Resource Set Name, type Arrows. Leave Resource Set Type at Critical Stimulus: these are what the participant answers.",
+			"image": "tutorials/flanker/03-arrows-set.png"
+		},
+		{
+			"title": "Add the first arrow",
+			"text": "Click Add Resource. In Resource Name, type Congruent left. Click Add Text and type < < < < < (arrows with spaces between). In Correct Response, type left: the direction of the middle arrow.",
+			"image": "tutorials/flanker/04-first-arrow.png"
+		},
+		{
+			"title": "Add the other three arrows",
+			"text": "For each of these, click Add Resource at the bottom of the list, then fill in its name, text and correct response the same way. Congruent right: text > > > > >, correct response right. Incongruent left: text > > < > >, correct response left. Incongruent right: text < < > < <, correct response right.",
+			"image": "tutorials/flanker/05-all-arrows.png"
+		},
+		{
+			"title": "Make the fixation set",
+			"text": "Click Back twice to return to the Resource Manager, then New Resource Set. Name it Fixation and set Resource Set Type to Fixation. Click Add Resource, name it Plus, click Add Text and type +. Leave Correct Response empty: nobody answers a fixation.",
+			"image": "tutorials/flanker/06-fixation.png"
+		},
+		{
+			"title": "Make the messages set",
+			"text": "Click Back twice, then New Resource Set. Name it Messages and set Resource Set Type to Message. Add three resources, each with a name and a text and no correct response: Welcome (\"Welcome. You will see five arrows in a row. Tap the button on the side the MIDDLE arrow points to, and ignore the others. Answer as fast as you can without making mistakes. First, a short practice. Tap either button to start.\"), Ready (\"Practice done. The real task works the same way: tap the side the middle arrow points to. Tap either button to begin.\") and End (\"All done. Thank you!\").",
+			"image": "tutorials/flanker/07-messages.png"
+		},
+		{
+			"title": "Check the three sets",
+			"text": "Click Back twice. The Resource Manager shows Arrows with 4 resources, Fixation with 1 and Messages with 3.",
+			"image": "tutorials/flanker/08-resource-sets.png"
+		},
+		{
+			"title": "Add the Left button",
+			"text": "Click Done, then Inputs in the rail. Click Add Input. In Button Label Text, type Left. In Response Key, type left, which matches the arrows' correct responses. Set Active Slot to 4, the bottom of the left column, under the participant's left thumb.",
+			"image": "tutorials/flanker/09-input-left.png"
+		},
+		{
+			"title": "Add the Right button",
+			"text": "Click Add Input. In Button Label Text, type Right. In Response Key, type right, which matches the arrows' correct responses. Set Active Slot to 8, the bottom of the right column.",
+			"image": "tutorials/flanker/10-input-right.png"
+		},
+		{
+			"title": "Make the flanker trial template",
+			"text": "Click Done, then Trials in the rail. Click New Trial Template. Name it Flanker, set Trial Template Type to Basic RT (a fixation, then a stimulus to answer), and click Create.",
+			"image": "tutorials/flanker/11-template.png"
+		},
+		{
+			"title": "Map the fixation",
+			"text": "Click the Fixation card, tick Plus and click Save. On the right, set Duration Type to Fixed duration and Duration (ms) to 500.",
+			"image": "tutorials/flanker/12-map-fixation.png"
+		},
+		{
+			"title": "Map the arrows",
+			"text": "Click the Critical Stimulus card, tick all four arrows and click Save. On the right, set Duration Type to Self paced (until response) and Duration (ms) to 2000: the arrows stay until the participant answers, or 2 s.",
+			"image": "tutorials/flanker/13-map-arrows.png"
+		},
+		{
+			"title": "Generate the four trial types",
+			"text": "Trial Type Combinations reads 4. Click Generate Trial Types. The list below shows one trial type per arrow, each a fixation then the arrows.",
+			"image": "tutorials/flanker/14-trial-types.png"
+		},
+		{
+			"title": "Make the messages trial template",
+			"text": "Click Back, then New Trial Template. Name it Messages, set Trial Template Type to Instructions, and click Create. Click the Message card, tick all three messages and click Save. Leave Duration Type at Self paced: each message waits for a tap. Click Generate Trial Types.",
+			"image": "tutorials/flanker/15-messages-template.png"
+		},
+		{
+			"title": "Open the Block Sequencer",
+			"text": "Click Done, then Blocks in the rail. A new task starts with Start connected to Stop. Drag Start to the top left of the canvas and Stop to the bottom right; Stop ends the task, so everything else goes between them.",
+			"image": "tutorials/flanker/16-sequencer.png"
+		},
+		{
+			"title": "Add the Welcome block",
+			"text": "Click Add Block. In Block Name, type Welcome, and drag the block to the right of Start. Leave Block Type at Instructions. Click + Add Trial Types, tick Welcome and click Add. Set Randomization to Fixed Order. Then drag from the dot on the right of Start to the dot on the left of Welcome; this replaces the line to Stop.",
+			"image": "tutorials/flanker/17-welcome-block.png"
+		},
+		{
+			"title": "Add the practice loop",
+			"text": "Click Add Repeat Section Start. It adds a loop: an A start and an A end. Drag the A start to the right of Welcome and the A end to the second row. Connect Welcome to the A start. The box at the bottom of the canvas lists what is not connected yet; it clears once End connects to Stop.",
+			"image": "tutorials/flanker/18-loop.png"
+		},
+		{
+			"title": "Add the Practice block",
+			"text": "Click Add Block, name it Practice and drag it to the left of the A end. Set Block Type to Basic RT. Click + Add Trial Types, tick the four Flanker trial types and click Add. Set each Count to 2 and Max repeat in a row to 2. The panel reads 8 trials per session. Connect the A start to Practice, and Practice to the A end.",
+			"image": "tutorials/flanker/19-practice.png"
+		},
+		{
+			"title": "Repeat the practice until it is passed",
+			"text": "Click the A end. Set Repeat to Until a condition holds, Measure to Percent correct and Is to at least. In Value (percent, 0 to 100), type 75. In At most (passes), type 3. The practice now repeats while fewer than 75% of answers are right, and runs 3 times at most.",
+			"image": "tutorials/flanker/20-repeat-until.png"
+		},
+		{
+			"title": "Add the Ready message",
+			"text": "Click Add Block, name it Ready and drag it to the right of the A end. Click + Add Trial Types, tick Ready and click Add. Set Randomization to Fixed Order. Connect the A end to Ready.",
+			"image": "tutorials/flanker/21-ready.png"
+		},
+		{
+			"title": "Add the Main block",
+			"text": "Click Add Block, name it Main and drag it to the start of the third row. Set Block Type to Basic RT, add the four Flanker trial types, set each Count to 12 and Max repeat in a row to 3. The panel reads 48 trials per session. Connect Ready to Main.",
+			"image": "tutorials/flanker/22-main.png"
+		},
+		{
+			"title": "Add the End message",
+			"text": "Click Add Block, name it End and drag it between Main and Stop. Add the End trial type and set Randomization to Fixed Order. Connect Main to End, and End to Stop. Click Fit View (the last button at the bottom left of the canvas) to see the whole sequence. No problem box shows, so the sequence will play.",
+			"image": "tutorials/flanker/23-sequence.png"
+		},
+		{
+			"title": "Export the task",
+			"text": "Click Done, then Export. The builder saves Flanker.txt, the config file Unity and the JS player load.",
+			"image": "tutorials/flanker/24-export.png"
+		}
+	]
+}
