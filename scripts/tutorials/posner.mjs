@@ -199,10 +199,14 @@ export const checkFile = (text) => {
 		: [`the practice repeat holds on variable ${variable}, operator ${operator}, value ${value}; expected percent correct (1), at least (1), ${PASS_PERCENT}`];
 };
 const other = (k) => (k === LEFT.key ? RIGHT.key : LEFT.key);
-/** The harness answers with (n, expected key, what the trial shows); each play's press reads the trial type from that. */
+/**
+ * The harness answers with (n, expected key, what the trial has shown, by field); each play's press reads the cue and the
+ * target from that, apart, so a cue the player never drew reaches the press as no cue at all. The results check below
+ * then scores every row against the cue the file records, and a play that follows the cue goes red there.
+ */
 const play = (name, press, visits, tally) => ({
 	name,
-	answer: (n, key, shown) => press(n, TYPES.find((t) => t.cue.name === shown.mask && t.target.name === shown.compound)),
+	answer: (n, key, shown) => press(n, { cue: CUES.find((c) => c.name === shown.m_maskVar) ?? {}, target: TARGETS.find((x) => x.name === shown.m_compoundObjectVar) }),
 	visits: { Practice: visits, Main: 1 },
 	check: expect(press, visits, tally),
 });
