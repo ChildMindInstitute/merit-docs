@@ -100,12 +100,20 @@ const addTextResource = async (h, r) => {
 	await h.type('Text', r.text, props);
 	if (r.response) await h.type('Correct Response', r.response, props);
 };
-/** Checks a labelled select already shows the value a step says to leave it at, so a changed builder default fails the
- * step instead of quietly building something else (codex tu-r2 P2). */
+/**
+ * Checks a labelled select already shows the value a step says to leave it at, so a changed builder default fails the
+ * step instead of quietly building something else (codex tu-r2 P2). The select is found through the one label whose whole
+ * text is `label`, and its value must be `value` itself or `value (…)`, as in "Self paced (until response)" (codex tu-r3s).
+ */
 const leftAt = async (h, label, value, scope = h.page) => {
-	const box = scope.getByRole('combobox', { name: new RegExp(`^${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`) });
-	const shown = (await box.textContent()) ?? '';
-	if (!shown.includes(value)) throw new Error(`${label} shows "${shown}", the step says to leave it at ${value}`);
+	const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	const labels = scope.locator('label').filter({ hasText: new RegExp(`^${esc(label)}$`) });
+	if ((await labels.count()) !== 1) throw new Error(`expected one "${label}" label, found ${await labels.count()}`);
+	const id = await labels.getAttribute('id');
+	const box = scope.locator(`[role="combobox"][aria-labelledby~="${id}"]`);
+	if (!id || (await box.count()) !== 1) throw new Error(`expected one select labelled "${label}" (label id ${id}), found ${id ? await box.count() : 0}`);
+	const shown = ((await box.textContent()) ?? '').trim();
+	if (shown !== value && !shown.startsWith(`${value} (`)) throw new Error(`${label} shows "${shown}", the step says to leave it at ${value}`);
 };
 const newSet = async (h, name, type) => {
 	await h.click('New Resource Set');
