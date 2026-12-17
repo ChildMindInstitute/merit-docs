@@ -1,0 +1,29 @@
+---
+title: Posner cueing
+description: The Posner cueing task, built in the MERIT builder; its design, how to score it, and the finished config file to play or download.
+kind: guide
+sidebar: { order: 9 }
+---
+
+import TutorialOverview from '../../../../components/TutorialOverview.astro';
+
+<TutorialOverview id="posner" />
+
+## Scoring
+
+Every trial wants a press, so MERIT's scores mean what they say: the button on the X's side is `Correct`, the other button is `Incorrect`, and no press by the time the target hides is `Null`, a miss. The block's percent correct is the share of right answers, which is why the practice can use a pass mark.
+
+Score from the results file. In the Main block, each row names the cue (`ObjectName_Mask_2`: Cue left, Cue right or Cue both) and the target (`ObjectName_CompCrit_4`: Target left or Target right), and scores the press in `ResponseCorrectness_CompCrit_4`. After `Repeat_Count`, each trial-object column name ends in the object's place in the trial: the + is `_0`, the cue `_2` and the target `_4` here; [Player output](../../reference/player-output/) explains the suffix under *Header row*. The cue is written as a Mask column because MERIT has no Cue set type.
+
+- **Validity** is not a column: read it from the two names on each row. Cue left with Target left, or Cue right with Target right, is valid (40 of the 60 Main rows); a cue naming the other side is invalid (10); Cue both is neutral (10).
+- **Response time** (`ResponseTime_CompCrit_4`, seconds from the target's show request to the press): average it on the rows scored `Correct`, by validity. The cueing effect is the invalid mean minus the valid mean. Against the neutral mean, valid faster than neutral is the benefit of a right cue, and invalid slower than neutral is the cost of a wrong one.
+- **Errors and misses:** the rows scored `Incorrect` and `Null`, by validity. Errors that rise on invalid rows are the same effect showing up in accuracy.
+
+## Unity glyph check
+
+This tutorial's stimuli are plain ASCII (LEFT, RIGHT, BOTH, and X and O) because the classic Posner display, arrows and filled and empty boxes, depends on a font setting in the Unity player that no Unity run has settled yet. [Posner-Unity-glyph-check.txt](../../unity-checks/Posner-Unity-glyph-check.txt) is a two-trial file to load in Unity and settle it. It needs no input and runs about 26 s: a cue of `← → ↔ ■□`, then targets `■      +      □` and `□      +      ■`.
+
+- **Pass:** the cue shows three arrows, a filled square and an empty square, all distinct; each target shows a filled box and an empty box with the + between them on one line, where the fixation + was.
+- **Fail:** arrows or the filled square drawn as empty squares (a missing glyph); the + and a box on separate lines (the text wrapped); a box missing.
+
+If it passes, the tutorial can switch to arrows and boxes in one change.

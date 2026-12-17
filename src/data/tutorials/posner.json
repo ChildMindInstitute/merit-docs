@@ -1,0 +1,221 @@
+{
+	"id": "posner",
+	"summary": "The Posner cueing task measures how attention follows a hint. A word in the middle of the screen, LEFT or RIGHT, says where an X will appear, and then the X appears on one side of the centre; the participant presses the button on the X's side. Most cues are right, so attention moves before the X appears: answers are faster when the cue was right (valid) than when it was wrong (invalid), and the size of that difference is the measure.",
+	"design": [
+		{
+			"what": "Trial types",
+			"value": "6: each cue (LEFT, RIGHT and BOTH) with each target side",
+			"why": "Two cues that name a side and one that names neither, crossed with the two sides. LEFT then the X on the left and RIGHT then the X on the right are valid; LEFT then the X on the right and RIGHT then the X on the left are invalid; BOTH with either side is neutral. Every side is the answer equally often, so a bias to one button cannot pass for speed."
+		},
+		{
+			"what": "Cues",
+			"value": "LEFT, RIGHT and BOTH, as text, in a Mask set",
+			"why": "MERIT has no Cue set type: a cue is a mask object, and takes resources from a Mask set. Words, not arrow characters: Unity may draw arrows as empty boxes, and < and > are read by both players as the start of a rich-text tag. BOTH names both sides, so it tells nothing about where the X will be."
+		},
+		{
+			"what": "Targets",
+			"value": "X, six spaces, +, six spaces, O (target left); O, six spaces, +, six spaces, X (target right), as text, in a Compound Stimulus set",
+			"why": "The X is the target and the O fills the other side, so the display is the same both ways but for which side the X is on, and the + stays at the centre where the fixation was: the eyes have no reason to move. X and O are about the same width, so the + sits at the same place in both. The Cued Compound RT template answers on a compound stimulus, so the targets go in a Compound Stimulus set; each one's correct response is the X's side."
+		},
+		{
+			"what": "Buttons",
+			"value": "Two: Left in slot 4 (bottom of the left column), key left; Right in slot 8 (bottom of the right column), key right",
+			"why": "One under each thumb, on the side it answers. The same buttons as in the Flanker tutorial; the keyboard's 4 and 8 press them too."
+		},
+		{
+			"what": "Fixation",
+			"value": "+ for 500 ms",
+			"why": "Long enough to bring the eyes to the centre, short enough that the wait does not drag."
+		},
+		{
+			"what": "Cue",
+			"value": "Fixed, 400 ms",
+			"why": "Long enough to read the word and move attention before the target, short enough that the eyes stay put. Fixed, so every trial gives the cue the same time."
+		},
+		{
+			"what": "Target",
+			"value": "From the cue's end (400 ms after the cue starts), until a press, up to 1500 ms",
+			"why": "The time from cue to target (400 ms) is what lets attention move first. A press ends the trial at once; no press within 1.5 s is a miss."
+		},
+		{
+			"what": "Early presses",
+			"value": "Not recorded",
+			"why": "Only a stimulus on screen takes a press, and the + and the cue are fixed, so a press before the target does nothing and is not in the file. When scoring, drop response times too fast to be a reaction to the target (under about 100 ms)."
+		},
+		{
+			"what": "Cue validity",
+			"value": "80% of LEFT and RIGHT cues valid; 17% of trials neutral",
+			"why": "The cue has to be worth following, or people learn to ignore it and there is no effect to measure. The invalid trials are the ones that show what following it costs; rarer than valid, so the cue stays worth following."
+		},
+		{
+			"what": "Practice",
+			"value": "12 trials: each valid pair 4 times, each invalid pair once, each neutral pair once",
+			"why": "The same split as the real task (80% of side cues valid), so the practice shows a cue naming the wrong side before it counts."
+		},
+		{
+			"what": "Practice: max repeat in a row",
+			"value": "2",
+			"why": "Keeps one trial type from running long in so short a block."
+		},
+		{
+			"what": "Practice pass mark",
+			"value": "80% correct: 10 of 12",
+			"why": "Every trial wants a press on one side, so a percent-correct loop is sound. 80% of 12 means 10 right presses in time out of 12. Someone who presses the cue's side instead of the X's gets the two invalid trials wrong, and only just passes."
+		},
+		{
+			"what": "Practice passes",
+			"value": "At most 3",
+			"why": "Someone who has not passed after three tries is unlikely to on one more; the task moves on so the session still ends."
+		},
+		{
+			"what": "Main block",
+			"value": "60 trials: each valid pair 20 times, each invalid pair 5 times, each neutral pair 5 times",
+			"why": "50 trials with a side cue, 80% of them valid, and 10 neutral. 10 invalid trials is few for an average; a study that wants a steadier one adds trials in the same split."
+		},
+		{
+			"what": "Main block: max repeat in a row",
+			"value": "2",
+			"why": "Stops long runs of one trial type, which people learn to expect, while leaving the order hard to predict."
+		},
+		{
+			"what": "Messages",
+			"value": "Welcome, Ready, End; each waits for a tap",
+			"why": "The first tap also lets the browser player start sound and full screen."
+		},
+		{
+			"what": "Scoring",
+			"value": "From the results file: mean response time by cue validity",
+			"why": "In the Main block's rows, take the response times of the rows scored Correct and average them by validity, which each row's cue and target names give. The cueing effect is the mean on invalid rows minus the mean on valid rows. The neutral rows are the baseline: valid faster than neutral is what the cue helps, invalid slower than neutral is what it costs. Accuracy by validity is read the same way."
+		}
+	],
+	"file": "Posner Cueing.txt",
+	"fileSha256": "eca6e3aa7da0bcdf0789cac21ea29d4414f4a4d6ded73e5a4e5c94419fafd135",
+	"meritJsSha": "19b0e0ca54bf9d3c3d151c694c9c2f591ea14dd9",
+	"steps": [
+		{
+			"title": "Start a new task",
+			"text": "Open the builder. The Load a New Task window opens by itself: click New Task From Scratch. (The Curious mark at the top of the rail opens the window again.)",
+			"image": "tutorials/posner/01-new-task.png"
+		},
+		{
+			"title": "Name the task",
+			"text": "At the top, click the task name (Untitled Task), type Posner Cueing and press Enter. The exported file takes this name.",
+			"image": "tutorials/posner/02-name.png"
+		},
+		{
+			"title": "Make the targets set",
+			"text": "In the rail on the left, click Resources, then New Resource Set. In Resource Set Name, type Targets, and set Resource Set Type to Compound Stimulus Object: the Cued Compound RT template answers on a compound stimulus. Click Add Resource. In Resource Name, type Target left. Click Add Text and type X, six spaces, +, six spaces, O, with no space at either end. In Correct Response, type left: the X is on the left, and left is the key the Left button will send.",
+			"image": "tutorials/posner/03-targets.png"
+		},
+		{
+			"title": "Add the right target",
+			"text": "Click Add Resource at the bottom of the list. Name it Target right, add the text O, six spaces, +, six spaces, X (the same, mirrored), and in Correct Response type right. In both, the + sits in the middle, where the fixation + was.",
+			"image": "tutorials/posner/04-right-target.png"
+		},
+		{
+			"title": "Make the cues set",
+			"text": "Click Back twice, then New Resource Set. Name it Cues and set Resource Set Type to Mask: MERIT has no Cue set type, and a cue takes its resources from a Mask set. Add three resources, each with a name and a text and nothing else: Cue left (LEFT), Cue right (RIGHT) and Cue both (BOTH). Leave Layer at 0.",
+			"image": "tutorials/posner/05-cues.png"
+		},
+		{
+			"title": "Make the fixation set",
+			"text": "Click Back twice, then New Resource Set. Name it Fixation and set Resource Set Type to Fixation. Click Add Resource, name it Plus, click Add Text and type +. Leave Correct Response empty: nobody answers a fixation.",
+			"image": "tutorials/posner/06-fixation.png"
+		},
+		{
+			"title": "Make the messages set",
+			"text": "Click Back twice, then New Resource Set. Name it Messages and set Resource Set Type to Message. Add three resources, each with a name and a text and no correct response: Welcome (\"Welcome. A + will appear in the middle, then a word, LEFT, RIGHT or BOTH, then an X and an O on either side of the +. Tap the button on the side the X is on, Left or Right. The word usually says where the X will be, but not always: answer for the X. Answer as fast as you can without making mistakes. First, a short practice. Tap either button to start.\"), Ready (\"Practice done. The real task works the same way: tap the side the X is on. Tap either button to begin.\") and End (\"All done. Thank you!\").",
+			"image": "tutorials/posner/07-messages.png"
+		},
+		{
+			"title": "Check the four sets",
+			"text": "Click Back twice. The Resource Manager shows Targets with 2 resources, Cues with 3, Fixation with 1 and Messages with 3.",
+			"image": "tutorials/posner/08-resource-sets.png"
+		},
+		{
+			"title": "Add the Left button",
+			"text": "Click Done, then Inputs in the rail. Click Add Input. In Button Label Text, type Left. In Response Key, type left, which matches the left target's correct response. Set Active Slot to 4, the bottom of the left column, under the participant's left thumb.",
+			"image": "tutorials/posner/09-input-left.png"
+		},
+		{
+			"title": "Add the Right button",
+			"text": "Click Add Input. In Button Label Text, type Right. In Response Key, type right, which matches the right target's correct response. Set Active Slot to 8, the bottom of the right column.",
+			"image": "tutorials/posner/10-input-right.png"
+		},
+		{
+			"title": "Make the Posner trial template",
+			"text": "Click Done, then Trials in the rail. Click New Trial Template. Name it Posner, set Trial Template Type to Cued Compound RT (a fixation, then a cue, then a compound stimulus to respond to), and click Create.",
+			"image": "tutorials/posner/11-template.png"
+		},
+		{
+			"title": "Map the fixation",
+			"text": "Click the Fixation card, tick Plus and click Save. On the right, set Duration Type to Fixed duration and Duration (ms) to 500.",
+			"image": "tutorials/posner/12-map-fixation.png"
+		},
+		{
+			"title": "Map the cues",
+			"text": "Click the Cue card, tick all three cues (Cue left, Cue right and Cue both, in that order) and click Save. On the right, set Duration Type to Fixed duration and Duration (ms) to 400. Leave Object Onset empty: the cue starts when the + ends, at 500 ms.",
+			"image": "tutorials/posner/13-map-cues.png"
+		},
+		{
+			"title": "Map the targets",
+			"text": "Click the Compound Stimulus card, tick both targets (Target left and Target right) and click Save. On the right, set Duration Type to Self paced (until response) and Duration (ms) to 1500. Leave Object Onset empty: the target starts when the cue ends, at 900 ms, 400 ms after the cue. The card reads Until response (up to 1.5s) from 900 ms.",
+			"image": "tutorials/posner/14-map-targets.png"
+		},
+		{
+			"title": "Generate the six trial types",
+			"text": "Trial Type Combinations reads 6: one + times three cues times two targets. Click Generate Trial Types. The list below shows every cue with every target, each named for its three resources, from Plus + Cue left + Target left to Plus + Cue both + Target right. Which are valid, invalid or neutral follows from the pair: see Trial types in the design.",
+			"image": "tutorials/posner/15-trial-types.png"
+		},
+		{
+			"title": "Make the messages trial template",
+			"text": "Click Back, then New Trial Template. Name it Messages, set Trial Template Type to Instructions, and click Create. Click the Message card, tick all three messages and click Save. Leave Duration Type at Self paced: each message waits for a tap. Click Generate Trial Types.",
+			"image": "tutorials/posner/16-messages-template.png"
+		},
+		{
+			"title": "Open the Block Sequencer",
+			"text": "Click Done, then Blocks in the rail. A new task starts with Start connected to Stop. Drag Start to the top left of the canvas and Stop to the bottom right; Stop ends the task, so everything else goes between them.",
+			"image": "tutorials/posner/17-sequencer.png"
+		},
+		{
+			"title": "Add the Welcome block",
+			"text": "Click Add Block. In Block Name, type Welcome, and drag the block to the right of Start. Leave Block Type at Instructions. Click + Add Trial Types, tick Welcome and click Add. Set Randomization to Fixed Order. Then drag from the dot on the right of Start to the dot on the left of Welcome; this replaces the line to Stop.",
+			"image": "tutorials/posner/18-welcome-block.png"
+		},
+		{
+			"title": "Add the practice loop",
+			"text": "Click Add Repeat Section Start. It adds a loop: an A start and an A end. Drag the A start to the right of Welcome and the A end to the second row. Connect Welcome to the A start. The box at the bottom of the canvas lists what is not connected yet; it clears once End connects to Stop.",
+			"image": "tutorials/posner/19-loop.png"
+		},
+		{
+			"title": "Add the Practice block",
+			"text": "Click Add Block, name it Practice and drag it to the left of the A end. Set Block Type to Cued Compound RT. Click + Add Trial Types and tick all six Posner trial types. Click Add. Set the Count of each valid trial type (Cue left + Target left and Cue right + Target right) to 4, of each invalid one (Cue left + Target right and Cue right + Target left) to 1, and of each neutral one to 1, and Max repeat in a row to 2. The panel reads 12 trials per session. Connect the A start to Practice, and Practice to the A end.",
+			"image": "tutorials/posner/20-practice.png"
+		},
+		{
+			"title": "Repeat the practice until it is passed",
+			"text": "Click the A end. Set Repeat to Until a condition holds, Measure to Percent correct and Is to at least. In Value (percent, 0 to 100), type 80. In At most (passes), type 3. The practice now repeats until at least 80% of the targets get a press on their side in time (10 of 12), and runs 3 times at most.",
+			"image": "tutorials/posner/21-repeat-until.png"
+		},
+		{
+			"title": "Add the Ready message",
+			"text": "Click Add Block, name it Ready and drag it to the right of the A end. Click + Add Trial Types, tick Ready and click Add. Set Randomization to Fixed Order. Connect the A end to Ready.",
+			"image": "tutorials/posner/22-ready.png"
+		},
+		{
+			"title": "Add the Main block",
+			"text": "Click Add Block, name it Main and drag it to the start of the third row. Set Block Type to Cued Compound RT and add all six Posner trial types. Set the Count of each valid trial type (Cue left + Target left and Cue right + Target right) to 20, of each invalid one (Cue left + Target right and Cue right + Target left) to 5, and of each neutral one to 5, and Max repeat in a row to 2. The panel reads 60 trials per session. Connect Ready to Main.",
+			"image": "tutorials/posner/23-main.png"
+		},
+		{
+			"title": "Add the End message",
+			"text": "Click Add Block, name it End and drag it between Main and Stop. Add the End trial type and set Randomization to Fixed Order. Connect Main to End, and End to Stop. Click Fit View (the last button at the bottom left of the canvas) to see the whole sequence. No problem box shows, so the sequence will play.",
+			"image": "tutorials/posner/24-sequence.png"
+		},
+		{
+			"title": "Export the task",
+			"text": "Click Done, then Export. The builder saves Posner Cueing.txt, the config file Unity and the JS player load.",
+			"image": "tutorials/posner/25-export.png"
+		}
+	]
+}

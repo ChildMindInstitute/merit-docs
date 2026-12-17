@@ -1,0 +1,14 @@
+---
+title: "Posner cueing: step by step"
+description: Build the Posner cueing task in the MERIT builder, one screen at a time.
+kind: guide
+sidebar: { order: 10, label: Step by step }
+---
+
+import TutorialSteps from '../../../../components/TutorialSteps.astro';
+
+Open the [builder](https://childmindinstitute.github.io/merit-js/) and follow along. Your work saves in your browser as you go. The [Posner page](../) has the design these numbers come from, how to score it, and the finished file.
+
+Two things are new here. The trial template is Cued Compound RT, so the cue sits in a Mask set: MERIT has no Cue set type, and a cue is the same object as a mask. And the builder cannot place a stimulus on the screen, so the target's side is written into its text: the X and an O sit on either side of the +, the same width from it.
+
+<TutorialSteps id="posner" />
