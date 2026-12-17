@@ -113,6 +113,20 @@ const expect = (mainCorrect, practicePasses) => (results) => {
 	if (correct !== mainCorrect) problems.push(`Main: ${correct} rows scored Correct, expected ${mainCorrect}`);
 	return problems;
 };
+/**
+ * The pass mark, read off the exported file (codex srt-r2 P2): the plays pass at 5 of 6 (83.3%) and repeat at 4 of 6
+ * (66.7%), so a mark anywhere from 67% to 83% passes them all. The file's one condition must be percent correct, at
+ * least, PASS_PERCENT: Unity's NodeConditionalLogic writes the variable and operator as numbers, and merit-core's
+ * serializer and the JS player both read percentCorrectness as 1 and gte as 1.
+ */
+export const checkFile = (text) => {
+	const logic = [...text.matchAll(/"class": "NodeConditionalLogic"[\s\S]*?"m_nodeVariable": (-?[\d.]+),\s*"m_nodeOperator": (-?[\d.]+),\s*"m_fComparisionValue": (-?[\d.]+)/g)];
+	if (logic.length !== 1) return [`${logic.length} conditions in the file, expected 1 (the practice repeat)`];
+	const [, variable, operator, value] = logic[0].map(Number);
+	return variable === 1 && operator === 1 && value === PASS_PERCENT
+		? []
+		: [`the practice repeat holds on variable ${variable}, operator ${operator}, value ${value}; expected percent correct (1), at least (1), ${PASS_PERCENT}`];
+};
 const press = BUTTON.key;
 export const plays = [
 	{ name: 'press on every O', answer: () => press, visits: { Practice: 1, Main: 1 }, check: expect(MAIN_TRIALS, 1) },
