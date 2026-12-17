@@ -22,7 +22,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PORT = 4803;
 const BASE = '/merit-js/';
-const ALL = ['flanker', 'stroop', 'gonogo'];
+const ALL = ['flanker', 'stroop', 'gonogo', 'simplert'];
 
 function need(name, what) {
   const v = process.env[name];
@@ -123,6 +123,8 @@ function checkInPlayer(P, text, tutorial) {
     if (run.check && r.done) for (const p of run.check(r.results)) problems.push(`play "${run.name}": ${p}`);
     played.push(`${run.name}: ${JSON.stringify(visits)}`);
   }
+  // A tutorial may also check the exported file itself, for what no play can tell apart (Simple RT's exact pass mark).
+  if (tutorial.checkFile) for (const p of tutorial.checkFile(text)) problems.push(`file: ${p}`);
   if (problems.length) throw new Error(`the JS player refused ${tutorial.file}:\n  ${problems.join('\n  ')}`);
   return { trials, loadIssues: loadIssues.length, buildIssues: buildIssues.length, played };
 }

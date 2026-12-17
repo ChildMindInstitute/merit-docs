@@ -1,0 +1,176 @@
+{
+	"id": "simplert",
+	"summary": "The Simple RT task measures plain speed: how fast someone responds when there is only one thing to see and one thing to do. A + appears, then after a short wait an O, and the participant presses as fast as they can. The wait varies, so the press follows the O, not a rhythm; the measure is the response time, and how often the press does not come at all.",
+	"design": [
+		{
+			"what": "Stimulus",
+			"value": "O, in black text",
+			"why": "Simple RT times the response to one thing, so there is nothing to tell apart. A letter needs no image file, and draws the same in Unity and the browser."
+		},
+		{
+			"what": "Button",
+			"value": "One, Press, in slot 8 (bottom of the right column); key go",
+			"why": "The O expects go. The keyboard's 8 presses it too. The same button as in the Go/No-Go tutorial."
+		},
+		{
+			"what": "Wait before the O",
+			"value": "A +, for 500, 1000 and 1500 ms, in random order",
+			"why": "With one fixed wait, people press on the rhythm instead of on the O. The builder sets a duration per trial template, so each wait is its own template (and its own + resource, so the results file names the wait on every row)."
+		},
+		{
+			"what": "O on screen",
+			"value": "Until a press, up to 1500 ms",
+			"why": "A press ends the trial at once; there is nothing to hold back here. No press within 1.5 s is a miss."
+		},
+		{
+			"what": "Early presses",
+			"value": "Not recorded",
+			"why": "Only a stimulus on screen takes a press, and the + is fixed, so a press during the wait does nothing and is not in the file. When scoring, drop response times too fast to be a reaction to the O (under about 100 ms)."
+		},
+		{
+			"what": "Practice",
+			"value": "6 trials: each wait 2 times",
+			"why": "Every wait shows up in practice before it counts."
+		},
+		{
+			"what": "Practice: max repeat in a row",
+			"value": "2",
+			"why": "Keeps one wait from running long in so short a block."
+		},
+		{
+			"what": "Practice pass mark",
+			"value": "80% correct: 5 of 6",
+			"why": "Here every trial wants a press, so a missed O is a real miss, and a percent-correct loop is sound (unlike Go/No-Go, where a correct stop scores as a miss). 80% of 6 means 5 presses in time out of 6."
+		},
+		{
+			"what": "Practice passes",
+			"value": "At most 3",
+			"why": "Someone who has not passed after three tries is unlikely to on one more; the task moves on so the session still ends."
+		},
+		{
+			"what": "Main block",
+			"value": "30 trials: each wait 10 times",
+			"why": "Enough response times for a steady average, short enough to keep attention."
+		},
+		{
+			"what": "Main block: max repeat in a row",
+			"value": "2",
+			"why": "Stops long runs of one wait, which people learn to expect, while leaving the order hard to predict."
+		},
+		{
+			"what": "Messages",
+			"value": "Welcome, Ready, End; each waits for a tap",
+			"why": "The first tap also lets the browser player start sound and full screen."
+		},
+		{
+			"what": "Scoring",
+			"value": "From the results file: response times, and misses as a count",
+			"why": "In the Main block's rows: the response time (ResponseTime_Crit_2) of each row scored Correct in ResponseCorrectness_Crit_2, as a mean or median; misses are the rows scored Null, out of 30. ObjectName_Fix_0 names the wait, so the times can be split by wait too. The block percent is just the response rate."
+		}
+	],
+	"file": "Simple RT.txt",
+	"fileSha256": "74035c623c2b1812537f5a293bacbb4b04c444c9bf344312dca8724c33af5a41",
+	"meritJsSha": "19b0e0ca54bf9d3c3d151c694c9c2f591ea14dd9",
+	"steps": [
+		{
+			"title": "Start a new task",
+			"text": "Open the builder. The Load a New Task window opens by itself: click New Task From Scratch. (The Curious mark at the top of the rail opens the window again.)",
+			"image": "tutorials/simplert/01-new-task.png"
+		},
+		{
+			"title": "Name the task",
+			"text": "At the top, click the task name (Untitled Task), type Simple RT and press Enter. The exported file takes this name.",
+			"image": "tutorials/simplert/02-name.png"
+		},
+		{
+			"title": "Make the target set",
+			"text": "In the rail on the left, click Resources, then New Resource Set. In Resource Set Name, type Target. Leave Resource Set Type at Critical Stimulus. Click Add Resource. In Resource Name, type O. Click Add Text and type O. In Correct Response, type go: the key the Press button will send.",
+			"image": "tutorials/simplert/03-target.png"
+		},
+		{
+			"title": "Make the waits set",
+			"text": "Click Back twice, then New Resource Set. Name it Waits and set Resource Set Type to Fixation. Add three resources, each with the text + and no correct response: Wait 500, Wait 1000 and Wait 1500. They look the same; the names tell the waits apart, in the builder and in the results file.",
+			"image": "tutorials/simplert/04-waits.png"
+		},
+		{
+			"title": "Make the messages set",
+			"text": "Click Back twice, then New Resource Set. Name it Messages and set Resource Set Type to Message. Add three resources, each with a name and a text and no correct response: Welcome (\"Welcome. A + will appear, then an O. Tap Press as fast as you can each time the O appears. Wait for it: pressing before it shows does nothing. First, a short practice. Tap Press to start.\"), Ready (\"Practice done. The real task works the same way: tap Press as soon as the O appears. Tap Press to begin.\") and End (\"All done. Thank you!\").",
+			"image": "tutorials/simplert/05-messages.png"
+		},
+		{
+			"title": "Check the three sets",
+			"text": "Click Back twice. The Resource Manager shows Target with 1 resource, Waits with 3 and Messages with 3.",
+			"image": "tutorials/simplert/06-resource-sets.png"
+		},
+		{
+			"title": "Add the Press button",
+			"text": "Click Done, then Inputs in the rail. Click Add Input. In Button Label Text, type Press. In Response Key, type go, which matches the O's correct response. Set Active Slot to 8, the bottom of the right column. This is the only button.",
+			"image": "tutorials/simplert/07-input.png"
+		},
+		{
+			"title": "Make the Wait 500 trial template",
+			"text": "Click Done, then Trials in the rail. Click New Trial Template. Name it Wait 500, set Trial Template Type to Basic RT (a fixation, then a stimulus to respond to), and click Create. Click the Fixation card, tick Wait 500 and click Save, then set Duration Type to Fixed duration and Duration (ms) to 500. Click the Critical Stimulus card, tick O and click Save, then set Duration Type to Self paced (until response) and Duration (ms) to 1500. Click Generate Trial Types. A duration belongs to a template, not to a trial type, so each wait needs a template of its own.",
+			"image": "tutorials/simplert/08-template-500.png"
+		},
+		{
+			"title": "Make the Wait 1000 trial template",
+			"text": "Click Back. Click New Trial Template. Name it Wait 1000, set Trial Template Type to Basic RT (a fixation, then a stimulus to respond to), and click Create. Click the Fixation card, tick Wait 1000 and click Save, then set Duration Type to Fixed duration and Duration (ms) to 1000. Click the Critical Stimulus card, tick O and click Save, then set Duration Type to Self paced (until response) and Duration (ms) to 1500. Click Generate Trial Types.",
+			"image": "tutorials/simplert/09-template-1000.png"
+		},
+		{
+			"title": "Make the Wait 1500 trial template",
+			"text": "Click Back. Click New Trial Template. Name it Wait 1500, set Trial Template Type to Basic RT (a fixation, then a stimulus to respond to), and click Create. Click the Fixation card, tick Wait 1500 and click Save, then set Duration Type to Fixed duration and Duration (ms) to 1500. Click the Critical Stimulus card, tick O and click Save, then set Duration Type to Self paced (until response) and Duration (ms) to 1500. Click Generate Trial Types.",
+			"image": "tutorials/simplert/10-template-1500.png"
+		},
+		{
+			"title": "Make the messages trial template",
+			"text": "Click Back, then New Trial Template. Name it Messages, set Trial Template Type to Instructions, and click Create. Click the Message card, tick all three messages and click Save. Leave Duration Type at Self paced: each message waits for a tap. Click Generate Trial Types.",
+			"image": "tutorials/simplert/11-messages-template.png"
+		},
+		{
+			"title": "Open the Block Sequencer",
+			"text": "Click Done, then Blocks in the rail. A new task starts with Start connected to Stop. Drag Start to the top left of the canvas and Stop to the bottom right; Stop ends the task, so everything else goes between them.",
+			"image": "tutorials/simplert/12-sequencer.png"
+		},
+		{
+			"title": "Add the Welcome block",
+			"text": "Click Add Block. In Block Name, type Welcome, and drag the block to the right of Start. Leave Block Type at Instructions. Click + Add Trial Types, tick Welcome and click Add. Set Randomization to Fixed Order. Then drag from the dot on the right of Start to the dot on the left of Welcome; this replaces the line to Stop.",
+			"image": "tutorials/simplert/13-welcome-block.png"
+		},
+		{
+			"title": "Add the practice loop",
+			"text": "Click Add Repeat Section Start. It adds a loop: an A start and an A end. Drag the A start to the right of Welcome and the A end to the second row. Connect Welcome to the A start. The box at the bottom of the canvas lists what is not connected yet; it clears once End connects to Stop.",
+			"image": "tutorials/simplert/14-loop.png"
+		},
+		{
+			"title": "Add the Practice block",
+			"text": "Click Add Block, name it Practice and drag it to the left of the A end. Set Block Type to Basic RT. Click + Add Trial Types and tick the three wait trial types (Wait 500 + O, Wait 1000 + O and Wait 1500 + O). Click Add. Set each Count to 2 and Max repeat in a row to 2. The panel reads 6 trials per session. Connect the A start to Practice, and Practice to the A end.",
+			"image": "tutorials/simplert/15-practice.png"
+		},
+		{
+			"title": "Repeat the practice until it is passed",
+			"text": "Click the A end. Set Repeat to Until a condition holds, Measure to Percent correct and Is to at least. In Value (percent, 0 to 100), type 80. In At most (passes), type 3. The practice now repeats until at least 80% of the O's get a press in time (5 of 6), and runs 3 times at most.",
+			"image": "tutorials/simplert/16-repeat-until.png"
+		},
+		{
+			"title": "Add the Ready message",
+			"text": "Click Add Block, name it Ready and drag it to the right of the A end. Click + Add Trial Types, tick Ready and click Add. Set Randomization to Fixed Order. Connect the A end to Ready.",
+			"image": "tutorials/simplert/17-ready.png"
+		},
+		{
+			"title": "Add the Main block",
+			"text": "Click Add Block, name it Main and drag it to the start of the third row. Set Block Type to Basic RT and add the three wait trial types. Set each Count to 10 and Max repeat in a row to 2. The panel reads 30 trials per session. Connect Ready to Main.",
+			"image": "tutorials/simplert/18-main.png"
+		},
+		{
+			"title": "Add the End message",
+			"text": "Click Add Block, name it End and drag it between Main and Stop. Add the End trial type and set Randomization to Fixed Order. Connect Main to End, and End to Stop. Click Fit View (the last button at the bottom left of the canvas) to see the whole sequence. No problem box shows, so the sequence will play.",
+			"image": "tutorials/simplert/19-sequence.png"
+		},
+		{
+			"title": "Export the task",
+			"text": "Click Done, then Export. The builder saves Simple RT.txt, the config file Unity and the JS player load.",
+			"image": "tutorials/simplert/20-export.png"
+		}
+	]
+}
