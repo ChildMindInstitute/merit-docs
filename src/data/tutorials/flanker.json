@@ -59,7 +59,8 @@
 		}
 	],
 	"file": "Flanker.txt",
-	"meritJsSha": "4244e8aca13bd7aead115c44fbe4cb14f801fde8",
+	"fileSha256": "2f836acf5663227086b9957919ddaa56df73405ef8852eb6123c64a8f724f19f",
+	"meritJsSha": "ae78ca443059dcb4e98bebd5354cc6438c4689ea",
 	"steps": [
 		{
 			"title": "Start a new task",

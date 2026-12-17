@@ -1,0 +1,21 @@
+---
+// A tutorial's finished task, two ways: play that exact file in the JS player, or download it. The same pair at the top
+// of the overview and at the end of the how-to, for every tutorial (Mike, dm-alisse 176802). The file and its sha256 come
+// from src/data/tutorials/<id>.json, which `npm run tutorials` writes after the JS player has accepted the export.
+interface Props { id: string }
+const { id } = Astro.props;
+const all = import.meta.glob<{ default: any }>('../data/tutorials/*.json', { eager: true });
+const t = all[`../data/tutorials/${id}.json`]?.default;
+if (!t) throw new Error(`<TutorialLinks id="${id}">: src/data/tutorials/${id}.json is missing; run npm run tutorials`);
+if (!/^[0-9a-f]{64}$/.test(String(t.fileSha256))) throw new Error(`<TutorialLinks id="${id}">: the data has no fileSha256; run npm run tutorials`);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const fileUrl = `${base}tutorials/${id}/${t.file}`;
+// /play/ resolves ?src= against its own page, so the path is relative to /play/.
+const playUrl = `${base}play/?src=../tutorials/${id}/${t.file}`;
+---
+
+<div class="merit-tutorial-links" role="group" aria-label="The finished task">
+	<a class="merit-tutorial-link" href={playUrl}>Play this task</a>
+	<a class="merit-tutorial-link" href={fileUrl} download>Download {t.file}</a>
+	<p class="merit-tutorial-sha">sha256 <code>{t.fileSha256}</code></p>
+</div>

@@ -1,15 +1,13 @@
 ---
 // A tutorial's overview: what the task measures, its design as a starting point, and the finished file to download or play.
 // Everything comes from src/data/tutorials/<id>.json, which `npm run tutorials` writes after the JS player has accepted the export.
+import TutorialLinks from './TutorialLinks.astro';
+
 interface Props { id: string }
 const { id } = Astro.props;
 const all = import.meta.glob<{ default: any }>('../data/tutorials/*.json', { eager: true });
 const t = all[`../data/tutorials/${id}.json`]?.default;
 if (!t) throw new Error(`<TutorialOverview id="${id}">: src/data/tutorials/${id}.json is missing; run npm run tutorials`);
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const fileUrl = `${base}tutorials/${id}/${t.file}`;
-// /play/ resolves ?src= against its own page, so the path is relative to /play/.
-const playUrl = `${base}play/?src=../tutorials/${id}/${t.file}`;
 ---
 
 <p>{t.summary}</p>
@@ -22,9 +20,7 @@ const playUrl = `${base}play/?src=../tutorials/${id}/${t.file}`;
 </table>
 
 <h2 id="try-it">Try it</h2>
-<ul>
-	<li><a href={playUrl}>Play it in the browser</a>, with the JS player. It starts on a tap.</li>
-	<li><a href={fileUrl} download>Download {t.file}</a>, the config file the builder exported, to load in Unity or the player.</li>
-	<li><a href="how-to/">Build it yourself, step by step</a>.</li>
-</ul>
+<p>Play the finished task in the browser with the JS player (it starts on a tap), or download the config file the builder exported, to load in Unity or the player.</p>
+<TutorialLinks id={id} />
+<p><a href="how-to/">Build it yourself, step by step</a>.</p>
 <p class="merit-tutorial-source">Built and exported by <code>npm run tutorials</code> from merit-js <code>{String(t.meritJsSha).slice(0, 7)}</code>; the export was checked in the JS player before it was published.</p>
