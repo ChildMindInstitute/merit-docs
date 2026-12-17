@@ -22,7 +22,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PORT = 4803;
 const BASE = '/merit-js/';
-const ALL = ['flanker', 'stroop', 'gonogo', 'simplert'];
+const ALL = ['flanker', 'stroop', 'gonogo', 'simplert', 'posner'];
 
 function need(name, what) {
   const v = process.env[name];
@@ -130,9 +130,10 @@ function checkInPlayer(P, text, tutorial) {
 }
 
 /**
- * Plays the task on a fake 60 Hz clock. Every message is tapped after 1 s; every response stimulus is answered after
- * 0.4 s with answer(n, expectedKey), n counting answers from 0. An answer of null presses nothing: the stimulus runs to
- * its hide. Returns the blocks visited, in order, and the results the player recorded.
+ * Plays the task on a fake 60 Hz clock. Every message is tapped after 1 s; every response stimulus (critical or compound)
+ * is answered after 0.4 s with answer(n, expectedKey, shown), n counting answers from 0 and shown naming the resource on
+ * each of the trial's objects by kind (Posner's cue is shown.mask). An answer of null presses nothing: the stimulus runs
+ * to its hide. Returns the blocks visited, in order, and the results the player recorded.
  */
 function playThrough(P, record, answer) {
   const task = P.buildTask(record, { pick: () => 0 });
@@ -148,9 +149,9 @@ function playThrough(P, record, answer) {
     const objs = run.current?.objs ?? [];
     const message = objs.find((o) => o.b.kind === 'instructions' && o.visible);
     if (message && clock.t - message.requestTime >= 1) run.press(task.buttons[0].m_sResponseKey, clock.t);
-    const s = objs.find((o) => o.b.kind === 'criticalStim' && o.visible && !o.responseSet);
+    const s = objs.find((o) => (o.b.kind === 'criticalStim' || o.b.kind === 'compound') && o.visible && !o.responseSet);
     if (s && clock.t - s.requestTime >= 0.4 && withheld.get(s) !== s.requestTime) {
-      const key = answer(n++, s.expectedKey);
+      const key = answer(n++, s.expectedKey, Object.fromEntries(objs.map((o) => [o.b.kind, o.b.resourceName])));
       if (key === null) withheld.set(s, s.requestTime);
       else run.press(key, clock.t);
     }
