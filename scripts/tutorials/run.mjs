@@ -150,7 +150,7 @@ function playThrough(P, record, answer) {
 // ---- driving the builder -------------------------------------------------------------------------------------------
 
 /** The verbs the tutorial steps use. Each one is something a reader does with a mouse and keyboard. */
-function helpers(page, stage) {
+function helpers(page, stage, layout) {
   const h = {
     page,
     goto: async (path = '') => { await page.goto(`http://127.0.0.1:${PORT}${BASE}${path}`); await page.waitForLoadState('networkidle'); },
@@ -191,7 +191,7 @@ function helpers(page, stage) {
     /** Saves the export the builder hands the browser; set by the Export step. */
     exported: null,
     exportFile: async () => {
-      await normalise(page);
+      await normalise(page, layout);
       // The task as the builder holds it when it exports: the builder's template for this tutorial (merit-js PR B).
       await writeFile(join(stage, 'task.json'), (await page.evaluate(() => localStorage.getItem('merit-builder/task'))) + '\n');
       const [download] = await Promise.all([page.waitForEvent('download'), h.click('Export')]);
@@ -203,19 +203,27 @@ function helpers(page, stage) {
   return h;
 }
 /**
- * Makes the export and the saved task byte-stable. Two runs of the same steps differed in exactly these places; each is
+ * Makes the export and the saved task byte-stable. Runs of the same steps differed in exactly these places; each is
  * rewritten in the saved task, and the builder reloads it before Export.
  */
-async function normalise(page) {
-  await page.evaluate((KEY) => {
+async function normalise(page, layout) {
+  const unplaced = await page.evaluate(([KEY, layout]) => {
     const t = JSON.parse(localStorage.getItem(KEY));
     // m_sButtonID: Add Input gives each input a random id (crypto.randomUUID); the file writes it as the button's id.
     t.inputs.forEach((input, i) => { input.id = `00000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`; });
     // m_listTrialIndexList: Add Block gives each block a random seed (Math.random), which shuffles its written trial orders.
     t.blocks.forEach((b, i) => { if (b.block) b.block.seed = 1000 + i; });
+    // Positions: a dragged node lands where it was aimed or up to 1.5 px off, and which one varies between runs on one
+    // build (measured: two landing states, merit-docs #10). The file writes positions in grid units, so every node is
+    // set exactly to the place its step aims it at (the tutorial's layout). A node the layout does not place is named.
+    const unplaced = [];
+    for (const b of t.blocks) {
+      const at = layout[b.name];
+      if (at) b.position = { x: at[0], y: at[1] };
+      else unplaced.push(b.name);
+    }
     // The saved task (flanker.task.json, the builder's template) as well as the file: every other id is random too, so
-    // each is renumbered by first appearance, apart from the inputs' above (upper, alisse-internal 176616). Canvas
-    // positions are left as dragged: the file writes them in grid units, so snapping them changes the file.
+    // each is renumbered by first appearance, apart from the inputs' above (upper, alisse-internal 176616).
     // Only a string that is a whole UUID, as a value or a key, in the order JSON writes them; a UUID-shaped run inside
     // other text is left alone (codex tu-r1 P1).
     const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -227,7 +235,9 @@ async function normalise(page) {
           : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [id(k), walk(x)]))
             : v;
     localStorage.setItem(KEY, JSON.stringify(walk(t)));
-  }, 'merit-builder/task');
+    return unplaced;
+  }, ['merit-builder/task', layout ?? {}]);
+  if (unplaced.length) throw new Error(`the tutorial's layout does not place ${unplaced.join(', ')}`);
   await page.reload();
   await page.waitForLoadState('networkidle');
   // The builder must have opened the rewritten save, not set it aside as damaged and started a new task.
@@ -246,7 +256,7 @@ async function runTutorial(browser, P, sha, t) {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
-    const h = helpers(page, stage);
+    const h = helpers(page, stage, t.layout);
     await h.goto('');
     const steps = [];
     for (const [i, s] of t.steps.entries()) {
